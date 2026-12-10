@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { CatalogProvider } from './context/CatalogContext';
 import { ImageProvider } from './context/ImageContext';
 import { ToastProvider } from './components/Toast';
@@ -15,7 +15,7 @@ export default function App() {
     <ImageProvider>
       <CatalogProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <HashRouter>
             <Routes>
               <Route element={<DashboardLayout />}>
                 <Route index element={<Dashboard />} />
@@ -28,7 +28,7 @@ export default function App() {
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>
-          </BrowserRouter>
+          </HashRouter>
         </ToastProvider>
       </CatalogProvider>
     </ImageProvider>
