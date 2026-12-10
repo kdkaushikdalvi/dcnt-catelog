@@ -23,9 +23,9 @@ export default function CatalogPage({ pageNumber, stage = false }) {
       }}
     >
       {pageNumber === 1 ? (
-        <CoverPage cover={cover} settings={settings} />
+        <CoverPage cover={cover} settings={settings} pages={pages} products={products} />
       ) : page ? (
-        <TechnicalPage page={page} products={getPageProducts(products, pageNumber)} settings={settings} />
+        <TechnicalPage page={page} products={getPageProducts(products, pageNumber)} settings={settings} totalPages={pages.length} />
       ) : null}
     </div>
   );

@@ -2,27 +2,23 @@ import BeldingLogo from '../BeldingLogo';
 import BatteryIllustration from '../BatteryIllustration';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage, bundledCover, bundledShape } from '../../utils/assets';
+import { getIcon } from '../../utils/icons';
+import { byVoltage } from '../../utils/catalogRenderer';
+import { IconTile, PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
 function HeroBattery({ shape, voltage, capacity, illo }) {
   const productId = `BLD-${voltage.replace('.', '')}-${capacity.replace(/\D/g, '')}`;
   const src = bundledBatteryImage(productId) || bundledShape(shape);
   if (!src) return <BatteryIllustration voltage={voltage} capacity={capacity} {...illo} />;
-  return (
-    <img
-      src={src}
-      alt={`${voltage} ${capacity} battery pack`}
-      style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom', display: 'block', filter: 'drop-shadow(0 18px 24px rgba(0,0,0,0.35))' }}
-    />
-  );
+  return <ReflectedImage src={src} alt={`${voltage} ${capacity} battery pack`} reflection={0} />;
 }
-import { getIcon } from '../../utils/icons';
 
 /**
  * Page 1. When an official cover image is supplied (uploaded, or placed in
  * src/assets/cover/) it is used as-is, full-bleed, preserving its design.
- * Otherwise a built-in cover in the BELDING style is rendered.
+ * Otherwise the built-in BELDING cover is rendered.
  */
-export default function CoverPage({ cover, settings }) {
+export default function CoverPage({ cover, settings, pages = [], products = [] }) {
   const { resolve } = useImages();
   const src = resolve(cover.image) || bundledCover;
 
@@ -33,95 +29,112 @@ export default function CoverPage({ cover, settings }) {
       </div>
     );
   }
-  return <DefaultCover cover={cover} settings={settings} />;
+  return <DefaultCover cover={cover} settings={settings} pages={pages} products={products} />;
 }
 
-function DefaultCover({ cover, settings }) {
+function DefaultCover({ cover, settings, pages, products }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
   const illo = { navy, yellow, brand: brandSettings.companyName };
+  const voltages = [...new Set(pages.map((p) => p.voltage))].sort(byVoltage);
+  const modelCount = products.filter((p) => p.active && p.pageNumber).length;
+  const year = new Date().getFullYear();
 
   return (
     <div
       style={{
         position: 'relative', width: '100%', height: '100%', overflow: 'hidden', color: '#FFFFFF',
-        background: `radial-gradient(ellipse at 80% 18%, #1C4F86 0%, ${navy} 52%, #041A33 100%)`,
+        background: `radial-gradient(120% 70% at 75% 8%, #1F548F 0%, ${navy} 45%, #031326 100%)`,
         display: 'flex', flexDirection: 'column',
       }}
     >
-      {/* grid texture */}
-      <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.07 }} aria-hidden>
-        <defs>
-          <pattern id="cover-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M36 0H0V36" fill="none" stroke="#fff" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#cover-grid)" />
-      </svg>
-      {/* corner stripes */}
-      <svg width="360" height="230" viewBox="0 0 360 230" style={{ position: 'absolute', top: 0, right: 0 }} aria-hidden>
-        <polygon points="150,0 196,0 360,170 360,218" fill={yellow} />
-        <polygon points="226,0 360,0 360,124" fill="#FFFFFF" opacity="0.1" />
-        <polygon points="214,0 238,0 360,112 360,136" fill={yellow} opacity="0.55" />
-      </svg>
+      {/* light beams */}
+      <div style={{ position: 'absolute', top: -200, right: -120, width: 520, height: 900, transform: 'rotate(32deg)', background: 'linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 70%)' }} aria-hidden />
+      <div style={{ position: 'absolute', top: -160, right: 140, width: 90, height: 900, transform: 'rotate(32deg)', background: `linear-gradient(180deg, ${yellow}40 0%, ${yellow}00 60%)` }} aria-hidden />
 
-      {/* header */}
-      <div style={{ position: 'relative', padding: '52px 56px 0' }}>
-        <BeldingLogo settings={brandSettings} variant="light" height={58} />
+      {/* 3D floor under the hero */}
+      <PerspectiveFloor height={300} style={{ bottom: 205 }} />
+
+      {/* top bar */}
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '46px 52px 0' }}>
+        <BeldingLogo settings={brandSettings} variant="light" height={50} showTagline={false} />
+        <div style={{ textAlign: 'right', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
+          <div>Product Catalog</div>
+          <div style={{ color: yellow }}>Edition {year}</div>
+        </div>
       </div>
 
-      {/* title block */}
-      <div style={{ position: 'relative', padding: '64px 56px 0' }}>
-        <div style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 50, lineHeight: 1.04, letterSpacing: '-0.005em', maxWidth: 600 }}>
-          {cover.titleLine1}
-        </div>
-        <div style={{ marginTop: 14, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 34, letterSpacing: '0.12em', color: yellow }}>
-          {cover.titleLine2}
-        </div>
-        <div style={{ marginTop: 20, width: 110, height: 6, background: yellow, borderRadius: 3 }} />
-        <div style={{ marginTop: 18, fontSize: 18, fontWeight: 500, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.85)' }}>
+      {/* title */}
+      <div style={{ position: 'relative', padding: '70px 52px 0' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '6px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+          <span style={{ width: 7, height: 7, borderRadius: 99, background: yellow, boxShadow: `0 0 10px ${yellow}` }} />
           {cover.subtitle}
         </div>
-      </div>
-
-      {/* hero product group */}
-      <div style={{ position: 'relative', flex: 1, minHeight: 0, margin: '10px 40px 0' }}>
-        <div style={{ position: 'absolute', left: '8%', right: '8%', bottom: '6%', height: 90, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,185,0,0.28) 0%, rgba(255,185,0,0) 70%)' }} />
-        <div style={{ position: 'absolute', left: '3%', bottom: '8%', width: '40%', height: '88%', display: 'flex', alignItems: 'flex-end' }}>
-          <HeroBattery shape="battery-tall" voltage="480V" capacity="314Ah" illo={illo} />
-        </div>
-        <div style={{ position: 'absolute', left: '42%', bottom: '8%', width: '24%', height: '72%', display: 'flex', alignItems: 'flex-end' }}>
-          <HeroBattery shape="battery-compact" voltage="51.2V" capacity="200Ah" illo={illo} />
-        </div>
-        <div style={{ position: 'absolute', right: '2%', bottom: '6%', width: '33%', height: '44%', display: 'flex', alignItems: 'flex-end' }}>
-          <HeroBattery shape="battery-slim" voltage="12.8V" capacity="100Ah" illo={illo} />
+        <h1 style={{ margin: '22px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 1.0, letterSpacing: '-0.02em', maxWidth: 620, textShadow: '0 1px 0 #0B2B52, 0 2px 0 #0A2849, 0 3px 0 #092441, 0 4px 0 #082038, 0 14px 30px rgba(0,0,0,0.45)' }}>
+          {cover.titleLine1}
+        </h1>
+        <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ width: 54, height: 4, borderRadius: 2, background: yellow }} />
+          <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 22, letterSpacing: '0.32em', color: yellow }}>{cover.titleLine2}</span>
         </div>
       </div>
 
-      {/* highlights */}
-      <div style={{ position: 'relative', margin: '0 40px 30px', padding: '18px 10px', borderRadius: 14, background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.14)', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
-        {cover.highlights.slice(0, 4).map((h, i) => {
-          const Icon = getIcon(h.icon);
-          return (
-            <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, borderLeft: i ? '1px solid rgba(255,255,255,0.15)' : 'none' }}>
-              <div style={{ width: 48, height: 48, borderRadius: 999, background: yellow, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon size={24} color={navy} strokeWidth={2.2} />
-              </div>
-              <div style={{ fontSize: 14, fontWeight: 700, textAlign: 'center' }}>{`${i + 1}. ${h.label}`}</div>
+      {/* hero: products on a lit podium */}
+      <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 18 }}>
+        <div style={{ position: 'relative', width: 640, height: '100%' }}>
+          <Podium width={640} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
+          <div style={{ position: 'absolute', left: '7%', bottom: 92, width: '30%', height: '46%' }}>
+            <HeroBattery shape="battery-compact" voltage="51.2V" capacity="200Ah" illo={illo} />
+          </div>
+          <div style={{ position: 'absolute', right: '5%', bottom: 88, width: '30%', height: '36%' }}>
+            <HeroBattery shape="battery-slim" voltage="12.8V" capacity="100Ah" illo={illo} />
+          </div>
+          <div style={{ position: 'absolute', left: '29%', bottom: 66, width: '42%', height: '70%' }}>
+            <HeroBattery shape="battery-tall" voltage="480V" capacity="314Ah" illo={illo} />
+          </div>
+        </div>
+      </div>
+
+      {/* series range */}
+      {voltages.length > 0 && (
+        <div style={{ position: 'relative', margin: '0 52px', display: 'flex', alignItems: 'center', gap: 14 }}>
+          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', whiteSpace: 'nowrap' }}>
+            {voltages.length} Series · {modelCount} Models
+          </span>
+          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.18)' }} />
+          <div style={{ display: 'flex', gap: 6 }}>
+            {voltages.map((v) => (
+              <span key={v} style={{ padding: '4px 9px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}>{v}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* highlight cards */}
+      <div style={{ position: 'relative', margin: '16px 52px 0', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
+        {cover.highlights.slice(0, 4).map((h, i) => (
+          <div
+            key={i}
+            style={{
+              padding: '14px 14px 13px', borderRadius: 14,
+              background: 'linear-gradient(160deg, rgba(40,78,124,0.85) 0%, rgba(10,32,62,0.9) 100%)',
+              border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 14px 28px -14px rgba(0,0,0,0.6)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <IconTile Icon={getIcon(h.icon)} size={38} yellow={yellow} navy={navy} />
+              <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 20, fontWeight: 800, color: 'rgba(255,255,255,0.14)' }}>{String(i + 1).padStart(2, '0')}</span>
             </div>
-          );
-        })}
+            <div style={{ marginTop: 12, fontSize: 13, fontWeight: 700, lineHeight: 1.25 }}>{h.label}</div>
+          </div>
+        ))}
       </div>
 
       {/* footer */}
-      <div style={{ position: 'relative', height: 74, background: yellow, display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-        <svg width="150" height="74" viewBox="0 0 150 74" style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden>
-          <polygon points="0,0 96,0 58,74 0,74" fill={navy} />
-          <polygon points="108,0 124,0 86,74 70,74" fill={navy} opacity="0.5" />
-        </svg>
-        <div style={{ marginLeft: 150, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 19, letterSpacing: '0.05em', color: navy }}>
-          {cover.footer}
-        </div>
+      <div style={{ position: 'relative', marginTop: 26, height: 58, flexShrink: 0, display: 'flex', alignItems: 'center', padding: '0 52px', background: 'rgba(0,0,0,0.25)', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 14, letterSpacing: '0.06em' }}>{cover.footer}</span>
+        <span style={{ marginLeft: 'auto', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{cover.tagline}</span>
+        <div style={{ position: 'absolute', left: 0, top: -1, width: 160, height: 3, background: yellow }} />
       </div>
     </div>
   );
