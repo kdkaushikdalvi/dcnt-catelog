@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Files, FileText, Battery, Zap, Pencil, Eye, TriangleAlert, BookOpen, ArrowRight } from 'lucide-react';
 import DashboardCard from '../components/DashboardCard';
 import CatalogPreview from '../components/CatalogPreview';
 import Modal from '../components/Modal';
 import { useCatalog } from '../context/CatalogContext';
 import { useImages } from '../context/ImageContext';
+import { useHomeNav } from '../context/HomeNav';
 import { bundledCover } from '../utils/assets';
 import { getPageProducts, missingSpecCount, padPageNumber, pageLabel, pageTitle, SPEC_FIELDS } from '../utils/catalogRenderer';
 
@@ -13,6 +13,7 @@ export default function Dashboard() {
   const { pages, products, cover } = useCatalog();
   const { resolve } = useImages();
   const [preview, setPreview] = useState(null);
+  const { goTo, editPage } = useHomeNav();
 
   const active = products.filter((p) => p.active && p.pageNumber);
   const voltages = new Set(pages.map((p) => p.voltage));
@@ -36,8 +37,8 @@ export default function Dashboard() {
             Manage battery models, edit specifications and export a print-ready {pages.length + 1}-page A4 catalog.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/catalog" className="btn-accent"><BookOpen size={16} /> View full catalog</Link>
-            <Link to="/models" className="btn border border-white/25 text-white hover:bg-white/10"><Battery size={16} /> Manage models</Link>
+            <button onClick={() => goTo('catalog')} className="btn-accent"><BookOpen size={16} /> View full catalog</button>
+            <button onClick={() => goTo('models')} className="btn border border-white/25 text-white hover:bg-white/10"><Battery size={16} /> Manage models</button>
           </div>
         </div>
       </section>
@@ -64,7 +65,7 @@ export default function Dashboard() {
             {missing ? `${missing} of ${totalSpecs} values are not yet specified and will print as placeholders.` : 'All specification values are filled in.'}
           </p>
         </div>
-        <Link to="/pages/2" className="btn-outline shrink-0">Fill in specifications <ArrowRight size={15} /></Link>
+        <button onClick={() => editPage(2)} className="btn-outline shrink-0">Fill in specifications <ArrowRight size={15} /></button>
       </section>
 
       {/* Pages */}
@@ -88,7 +89,7 @@ export default function Dashboard() {
               </div>
               <p className="mt-1 text-xs text-slate-500">{hasCustomCover ? 'Official cover image' : 'Built-in BELDING cover design'}</p>
               <div className="mt-auto flex gap-2 pt-4">
-                <Link to="/pages/1" className="btn-primary flex-1 !py-1.5 text-xs"><Pencil size={14} /> Edit</Link>
+                <button onClick={() => editPage(1)} className="btn-primary flex-1 !py-1.5 text-xs"><Pencil size={14} /> Edit</button>
                 <button className="btn-outline flex-1 !py-1.5 text-xs" onClick={() => setPreview(1)}><Eye size={14} /> Preview</button>
               </div>
             </div>
@@ -120,7 +121,7 @@ export default function Dashboard() {
                     {!list.length && <span className="text-[11px] italic text-slate-400">No active products</span>}
                   </div>
                   <div className="mt-auto flex gap-2 pt-4">
-                    <Link to={`/pages/${page.pageNumber}`} className="btn-primary flex-1 !py-1.5 text-xs"><Pencil size={14} /> Edit</Link>
+                    <button onClick={() => editPage(page.pageNumber)} className="btn-primary flex-1 !py-1.5 text-xs"><Pencil size={14} /> Edit</button>
                     <button className="btn-outline flex-1 !py-1.5 text-xs" onClick={() => setPreview(page.pageNumber)}><Eye size={14} /> Preview</button>
                   </div>
                 </div>

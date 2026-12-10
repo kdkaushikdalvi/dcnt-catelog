@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { FileDown, ImageDown, Printer, Loader2, CircleCheck, TriangleAlert, BookOpen, FileText } from 'lucide-react';
 import CatalogPreview from '../components/CatalogPreview';
 import { useToast } from '../components/Toast';
@@ -8,9 +7,11 @@ import { useImages } from '../context/ImageContext';
 import { bundledCover } from '../utils/assets';
 import { getPageProducts, getPageSize, missingSpecCount, padPageNumber, pageLabel, pageTitle } from '../utils/catalogRenderer';
 import { QUALITY_PRESETS, exportCatalogPDF, exportPagePDF, exportPagePNG, printCatalog } from '../utils/pdfGenerator';
+import { useHomeNav } from '../context/HomeNav';
 
 export default function ExportCatalog() {
   const { pages, products, settings, cover, catalogTitle } = useCatalog();
+  const { editPage } = useHomeNav();
   const { resolve } = useImages();
   const toast = useToast();
   const [quality, setQuality] = useState('high');
@@ -151,7 +152,7 @@ export default function ExportCatalog() {
               </li>
             ))}
           </ul>
-          <Link to="/pages/2" className="mt-5 inline-flex text-xs font-semibold text-navy-700 hover:underline">Open catalog editor →</Link>
+          <button onClick={() => editPage(2)} className="mt-5 inline-flex text-xs font-semibold text-navy-700 hover:underline">Open catalog editor →</button>
         </section>
       </div>
 

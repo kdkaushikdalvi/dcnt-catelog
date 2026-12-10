@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, Pencil, Eye, ChevronDown, ChevronUp, AlignHorizontalJustifyCenter,
   AlignHorizontalSpaceAround, AlignStartVertical, AlignEndVertical, FileDown, ImageDown, Loader2,
@@ -10,6 +9,7 @@ import ImageUpload from '../components/ImageUpload';
 import { SpecFields } from '../components/ProductFormModal';
 import { useToast } from '../components/Toast';
 import { useCatalog } from '../context/CatalogContext';
+import { useHomeNav } from '../context/HomeNav';
 import { getPageProducts, getPageSize, padPageNumber, pageLabel, pageTitle, missingSpecCount } from '../utils/catalogRenderer';
 import { exportPagePDF, exportPagePNG } from '../utils/pdfGenerator';
 import { FEATURE_ICONS } from '../utils/icons';
@@ -48,17 +48,16 @@ function Segmented({ value, onChange, options }) {
 }
 
 export default function CatalogEditor() {
-  const params = useParams();
-  const navigate = useNavigate();
+  const { editorPage, setEditorPage } = useHomeNav();
   const { pages, settings } = useCatalog();
   const toast = useToast();
   const [mode, setMode] = useState('edit');
   const [busy, setBusy] = useState(null);
 
   const order = [1, ...pages.map((p) => p.pageNumber).sort((a, b) => a - b)];
-  const current = order.includes(Number(params.pageNumber)) ? Number(params.pageNumber) : 1;
+  const current = order.includes(editorPage) ? editorPage : 1;
   const idx = order.indexOf(current);
-  const go = (n) => navigate(`/pages/${n}`);
+  const go = setEditorPage;
   const baseName = `${settings.companyName}_Battery_Catalog`;
 
   async function run(kind) {
