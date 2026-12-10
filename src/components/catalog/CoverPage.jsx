@@ -38,7 +38,7 @@ function DefaultCover({ cover, settings, pages, products }) {
   const illo = { navy, yellow, brand: brandSettings.companyName };
   const voltages = [...new Set(pages.map((p) => p.voltage))].sort(byVoltage);
   const modelCount = products.filter((p) => p.active && p.pageNumber).length;
-  const year = new Date().getFullYear();
+  const edition = cover.edition || new Date().getFullYear();
 
   return (
     <div
@@ -60,7 +60,7 @@ function DefaultCover({ cover, settings, pages, products }) {
         <BeldingLogo settings={brandSettings} variant="light" height={50} showTagline={false} />
         <div style={{ textAlign: 'right', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
           <div>Product Catalog</div>
-          <div style={{ color: yellow }}>Edition {year}</div>
+          <div style={{ color: yellow }}>Edition {edition}</div>
         </div>
       </div>
 
