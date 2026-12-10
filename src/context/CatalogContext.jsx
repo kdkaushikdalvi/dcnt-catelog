@@ -1,9 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { createContext, useContext, useMemo, useReducer } from 'react';
 import productsData from '../data/batteryProducts.json';
 import pagesData from '../data/catalogPages.json';
 import defaultSettings from '../data/defaultSettings.json';
 import defaultCover from '../data/coverPage.json';
-import { loadState, saveState, clearState } from '../utils/storage';
+import { clearState } from '../utils/storage';
 
 const EMPTY_SPECS = Object.fromEntries(Object.keys(productsData.products[0].specs).map((k) => [k, '']));
 const PAGE_DEFAULTS = { title: '', subtitle: '', imageScale: 100, spacing: 24, align: 'center', valign: 'end' };
@@ -97,19 +97,14 @@ function reducer(state, action) {
 const CatalogContext = createContext(null);
 
 export function CatalogProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, () => hydrate(loadState()));
-  const [saveStatus, setSaveStatus] = useState('saved');
-  const first = useRef(true);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    setSaveStatus('saving');
-    const t = setTimeout(() => setSaveStatus(saveState(state) ? 'saved' : 'error'), 300);
-    return () => clearTimeout(t);
-  }, [state]);
+  // The catalog is read-only: the data files in src/data are the single source
+  // of truth. Drop any copy the old in-browser editor saved, so it can't hide
+  // changes made to those files.
+  const [state, dispatch] = useReducer(reducer, undefined, () => {
+    clearState();
+    return hydrate(null);
+  });
+  const saveStatus = 'saved';
 
   const actions = useMemo(
     () => ({

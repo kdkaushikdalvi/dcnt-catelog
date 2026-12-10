@@ -177,28 +177,6 @@
       }
     },
     {
-      "id": "BLD-512-150",
-      "voltage": "51.2V",
-      "capacity": "150Ah",
-      "name": "51.2V 150Ah Lithium-ion Battery Pack",
-      "label": "150Ah",
-      "image": null,
-      "imageScale": 100,
-      "active": true,
-      "pageNumber": 5,
-      "order": 8,
-      "specs": {
-        "nominalVoltage": "51.2V",
-        "ratedCapacity": "150Ah",
-        "nominalEnergy": "",
-        "chargingVoltage": "",
-        "dischargeCurrent": "",
-        "dimensions": "",
-        "weight": "",
-        "ipRating": ""
-      }
-    },
-    {
       "id": "BLD-512-200",
       "voltage": "51.2V",
       "capacity": "200Ah",
