@@ -2,9 +2,12 @@ import { useCatalog } from '../../context/CatalogContext';
 import { getPageProducts, getPageSize } from '../../utils/catalogRenderer';
 import CoverPage from './CoverPage';
 import TechnicalPage from './TechnicalPage';
+import IndexPage from './IndexPage';
+import BackCover from './BackCover';
 
 /**
  * A single catalog page at its true print size (A4: 794 × 1123 px @ 96 dpi).
+ * pageNumber: 1 = cover, 'index' = contents, 2… = series pages, 'back' = back cover.
  * Contains no app chrome — this exact DOM is what gets exported.
  */
 export default function CatalogPage({ pageNumber, stage = false }) {
@@ -24,6 +27,10 @@ export default function CatalogPage({ pageNumber, stage = false }) {
     >
       {pageNumber === 1 ? (
         <CoverPage cover={cover} settings={settings} pages={pages} products={products} />
+      ) : pageNumber === 'index' ? (
+        <IndexPage pages={pages} products={products} settings={settings} />
+      ) : pageNumber === 'back' ? (
+        <BackCover cover={cover} settings={settings} pages={pages} products={products} />
       ) : page ? (
         <TechnicalPage page={page} products={getPageProducts(products, pageNumber)} settings={settings} totalPages={pages.length} />
       ) : null}

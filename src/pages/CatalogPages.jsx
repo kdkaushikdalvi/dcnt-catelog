@@ -1,10 +1,10 @@
 import CatalogPreview from '../components/CatalogPreview';
 import { useCatalog } from '../context/CatalogContext';
 
-/** Every catalog page, cover first, shown one below the other. */
+/** Every catalog page in print order, shown one below the other. */
 export default function CatalogPages() {
   const { pages } = useCatalog();
-  const order = [1, ...pages.map((p) => p.pageNumber).sort((a, b) => a - b)];
+  const order = [1, 'index', ...pages.map((p) => p.pageNumber).sort((a, b) => a - b), 'back'];
 
   return (
     <main className="h-full overflow-y-auto bg-[radial-gradient(120%_60%_at_50%_0%,#16345C_0%,#0A1A30_55%,#060F1D_100%)] bg-fixed">
