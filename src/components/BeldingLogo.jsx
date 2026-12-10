@@ -1,5 +1,5 @@
 import { useImages } from '../context/ImageContext';
-import { bundledLogo } from '../utils/assets';
+import { bundledLogo, bundledLogoLight } from '../utils/assets';
 
 /** Default BELDING mark: a stylised "B" with an energy bolt. */
 export function LogoMark({ size = 40, navy = '#082B50', yellow = '#FFB900', inverted = false }) {
@@ -21,7 +21,7 @@ export function LogoMark({ size = 40, navy = '#082B50', yellow = '#FFB900', inve
  */
 export default function BeldingLogo({ settings, variant = 'dark', height = 44, showTagline = true }) {
   const { resolve } = useImages();
-  const src = resolve(settings.logo) || bundledLogo;
+  const src = resolve(settings.logo) || (variant === 'light' && bundledLogoLight) || bundledLogo;
   const { navy, yellow } = settings.colors;
   const textColor = variant === 'light' ? '#FFFFFF' : navy;
 
