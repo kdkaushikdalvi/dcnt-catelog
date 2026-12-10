@@ -1,0 +1,22 @@
+{
+  "companyName": "BELDING",
+  "tagline": "Redefining Engineering",
+  "logo": null,
+  "colors": {
+    "navy": "#082B50",
+    "yellow": "#FFB900",
+    "background": "#FFFFFF",
+    "lightBlue": "#EAF2FC"
+  },
+  "catalogSubtitle": "Lithium-ion Energy Storage Solutions",
+  "footerSlogan": "Reliable Energy. Intelligent Storage.",
+  "features": [
+    { "label": "BMS Protection", "description": "", "icon": "ShieldCheck" },
+    { "label": "Compact Design", "description": "", "icon": "Box" },
+    { "label": "Energy Storage", "description": "", "icon": "BatteryCharging" },
+    { "label": "Easy Installation", "description": "", "icon": "Wrench" }
+  ],
+  "showPageNumbers": true,
+  "pageSize": "A4",
+  "missingValueText": "To be specified"
+}

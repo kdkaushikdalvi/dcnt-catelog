@@ -1,0 +1,16 @@
+{
+  "image": null,
+  "fit": "cover",
+  "brand": "BELDING",
+  "tagline": "Redefining Engineering",
+  "titleLine1": "LOW VOLTAGE BATTERY PACK",
+  "titleLine2": "PRODUCT CATALOG",
+  "subtitle": "Lithium-ion Energy Storage Solutions",
+  "highlights": [
+    { "label": "Safe & Reliable", "icon": "ShieldCheck" },
+    { "label": "Modular & Scalable", "icon": "Layers" },
+    { "label": "High Performance", "icon": "Zap" },
+    { "label": "Long Cycle Life", "icon": "RefreshCw" }
+  ],
+  "footer": "Reliable Energy. Intelligent Storage."
+}
