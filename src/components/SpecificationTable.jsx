@@ -45,14 +45,14 @@ export default function SpecificationTable({ products, settings, sections, fontS
         </colgroup>
         <thead>
           <tr style={{ background: `linear-gradient(135deg, #12457A 0%, ${navy} 55%, #05203D 100%)`, color: '#FFFFFF' }}>
-            <th style={{ ...cell, height: 52, textAlign: 'left', paddingLeft: 14 }}>
+            <th style={{ ...cell, height: 52, textAlign: 'left', paddingLeft: 18 }}>
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: yellow }}>Parameter</div>
               <div style={{ marginTop: 3, fontSize: 11.5, fontWeight: 500, color: 'rgba(255,255,255,0.6)' }}>
                 {n} {n === 1 ? 'model' : 'models'}
               </div>
             </th>
             {products.map((p) => (
-              <th key={p.id} style={{ ...cell, height: 52, textAlign: 'center', borderLeft: headSep }}>
+              <th key={p.id} style={{ ...cell, height: 52, textAlign: 'left', paddingLeft: 18, borderLeft: headSep }}>
                 <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 18, fontWeight: 800, letterSpacing: '-0.01em' }}>{p.label || p.capacity}</div>
                 <span style={{ display: 'inline-block', marginTop: 3, padding: '1px 8px', borderRadius: 999, background: yellow, color: navy, fontSize: 10, fontWeight: 800, letterSpacing: '0.05em' }}>
                   {p.id}
@@ -69,7 +69,7 @@ export default function SpecificationTable({ products, settings, sections, fontS
             const Icon = SECTION_ICONS[section.icon] ?? Tag;
             return [
               <tr key={section.id}>
-                <td colSpan={n + 1} style={{ height: 30, padding: '0 12px', background: 'linear-gradient(90deg, #FFF6DD 0%, #FFFBF0 60%, #FFFFFF 100%)', borderTop: '1px solid #F3E2B3', borderBottom: '1px solid #F3E2B3' }}>
+                <td colSpan={n + 1} style={{ height: 30, padding: '0 18px', background: 'linear-gradient(90deg, #FFF6DD 0%, #FFFBF0 60%, #FFFFFF 100%)', borderTop: '1px solid #F3E2B3', borderBottom: '1px solid #F3E2B3' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ width: 21, height: 21, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(145deg, #FFD45C 0%, ${yellow} 60%, #E89B00 100%)`, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.7), 0 2px 4px -2px rgba(201,138,0,0.6)' }}>
                       <Icon size={13} color={navy} strokeWidth={2.4} />
@@ -83,14 +83,14 @@ export default function SpecificationTable({ products, settings, sections, fontS
                 const merged = n > 1 && values.every((v) => v === values[0]);
                 return (
                   <tr key={`${section.id}-${f.key}`} style={{ background: i % 2 ? '#F8FAFD' : '#FFFFFF' }}>
-                    <td style={{ ...cell, paddingLeft: 14, borderBottom: rule, fontWeight: 600, color: navy }}>{f.label}</td>
+                    <td style={{ ...cell, paddingLeft: 18, borderBottom: rule, fontWeight: 600, color: navy }}>{f.label}</td>
                     {merged ? (
-                      <td colSpan={n} style={{ ...cell, textAlign: 'center', borderBottom: rule, borderLeft: rule }}>
+                      <td colSpan={n} style={{ ...cell, textAlign: 'left', paddingLeft: 18, borderBottom: rule, borderLeft: rule }}>
                         {values[0] == null ? <Missing /> : <Value text={values[0]} emphasis={f.emphasis} />}
                       </td>
                     ) : (
                       values.map((v, j) => (
-                        <td key={products[j].id} style={{ ...cell, textAlign: 'center', borderBottom: rule, borderLeft: rule }}>
+                        <td key={products[j].id} style={{ ...cell, textAlign: 'left', paddingLeft: 18, borderBottom: rule, borderLeft: rule }}>
                           {v == null ? <Missing /> : <Value text={v} emphasis={f.emphasis} />}
                         </td>
                       ))
