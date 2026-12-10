@@ -1,14 +1,13 @@
-import { buildSheets, getPageProducts, padNo, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { buildSheets, getPageProducts, padNo, pageTitle } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 import { PerspectiveFloor } from './Scene3D';
 
-/** Contents page: every series with its page number, plus a model matrix. */
+/** Contents page: every series with its page range. */
 export default function IndexPage({ pages, products, settings }) {
   const { navy, yellow } = settings.colors;
   const series = [...pages].sort((a, b) => a.pageNumber - b.pageNumber).map((page) => ({ page, list: getPageProducts(products, page.pageNumber) }));
   const modelCount = series.reduce((n, s) => n + s.list.length, 0);
-  const capacities = [...new Set(series.flatMap((s) => s.list.map((p) => p.capacity)))].sort((a, b) => parseNumber(a) - parseNumber(b));
   const rule = '1px solid #EDF1F6';
   const sheets = buildSheets(pages);
   const pagesOf = (pageNumber) => sheets.filter((s) => s.kind === 'series' && s.pageNumber === pageNumber).map((s) => s.no);
@@ -40,7 +39,7 @@ export default function IndexPage({ pages, products, settings }) {
       </section>
 
       {/* ---------- SERIES LIST ---------- */}
-      <section style={{ margin: '20px 36px 0', flexShrink: 0, borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E3EAF3', boxShadow: '0 16px 30px -22px rgba(8,43,80,0.5)' }}>
+      <section style={{ margin: '20px 36px 0', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E3EAF3', boxShadow: '0 16px 30px -22px rgba(8,43,80,0.5)' }}>
         {series.map(({ page, list }, i) => {
           const no = padNo(page.pageNumber - 1);
           const nums = pagesOf(page.pageNumber);
@@ -48,66 +47,23 @@ export default function IndexPage({ pages, products, settings }) {
           const title = pageTitle(page);
           const rest = page.voltage && title.includes(page.voltage) ? title.replace(page.voltage, '').trim() : title;
           return (
-            <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, height: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
-              <span style={{ width: 34, fontFamily: 'Montserrat, sans-serif', fontSize: 24, fontWeight: 800, color: 'transparent', WebkitTextStroke: `1.2px ${navy}`, opacity: 0.45 }}>{no}</span>
+            <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minHeight: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
+              <span style={{ width: 42, fontFamily: 'Montserrat, sans-serif', fontSize: 30, fontWeight: 800, color: 'transparent', WebkitTextStroke: `1.2px ${navy}`, opacity: 0.45 }}>{no}</span>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 18, fontWeight: 800, color: navy, whiteSpace: 'nowrap' }}>
+                <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 22, fontWeight: 800, color: navy, whiteSpace: 'nowrap' }}>
                   {page.voltage && title.includes(page.voltage) && <span style={{ color: '#E5A600' }}>{page.voltage} </span>}
                   {rest}
                 </div>
-                <div style={{ marginTop: 3, fontSize: 12.5, fontWeight: 600, color: '#6B7A8F', letterSpacing: '0.02em' }}>
+                <div style={{ marginTop: 4, fontSize: 14, fontWeight: 600, color: '#6B7A8F', letterSpacing: '0.02em' }}>
                   {list.length} {list.length === 1 ? 'model' : 'models'} · {capacityRange(list)}
                 </div>
               </div>
               <div style={{ flex: 1, alignSelf: 'center', height: 0, borderBottom: '1.5px dotted #C9D3E0', margin: '0 4px' }} />
               <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.2em', color: '#8592A3' }}>PAGES</span>
-              <span style={{ width: 70, textAlign: 'center', padding: '4px 0', borderRadius: 8, background: navy, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 14.5, fontWeight: 800, whiteSpace: 'nowrap' }}>{range}</span>
+              <span style={{ width: 84, textAlign: 'center', padding: '6px 0', borderRadius: 9, background: navy, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 17, fontWeight: 800, whiteSpace: 'nowrap' }}>{range}</span>
             </div>
           );
         })}
-      </section>
-
-      {/* ---------- MODEL MATRIX ---------- */}
-      <section style={{ margin: '20px 36px 0', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 10 }}>
-          <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Model Overview</h2>
-          <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
-          <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Voltage × capacity</span>
-        </div>
-        <div style={{ borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E3EAF3', boxShadow: '0 16px 30px -22px rgba(8,43,80,0.5)' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontSize: 13.5 }}>
-            <thead>
-              <tr style={{ background: '#F5F8FC' }}>
-                <th style={{ height: 36, padding: '0 14px', textAlign: 'left', fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3', borderBottom: `2px solid ${yellow}` }}>Series</th>
-                {capacities.map((c) => (
-                  <th key={c} style={{ height: 36, textAlign: 'center', fontFamily: 'Montserrat, sans-serif', fontSize: 14.5, fontWeight: 800, color: navy, borderBottom: `2px solid ${yellow}`, borderLeft: rule }}>{c}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {series.map(({ page, list }, i) => (
-                <tr key={page.pageNumber} style={{ background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
-                  <td style={{ height: 27, padding: '0 14px', fontWeight: 700, color: navy, borderTop: i ? rule : 'none' }}>{page.voltage}</td>
-                  {capacities.map((c) => {
-                    const model = list.find((p) => p.capacity === c);
-                    return (
-                      <td key={c} style={{ textAlign: 'center', borderTop: i ? rule : 'none', borderLeft: rule }}>
-                        {model ? (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 700, color: '#4A5D73', letterSpacing: '0.02em' }}>
-                            <span style={{ width: 8, height: 8, borderRadius: 99, background: yellow, boxShadow: '0 0 0 3px rgba(255,185,0,0.2)' }} />
-                            {model.id}
-                          </span>
-                        ) : (
-                          <span style={{ color: '#C9D3E0' }}>—</span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </section>
 
       <PageFooter settings={settings} />
