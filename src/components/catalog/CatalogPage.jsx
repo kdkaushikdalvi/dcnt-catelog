@@ -5,10 +5,11 @@ import TechnicalPage from './TechnicalPage';
 import DatasheetPage from './DatasheetPage';
 import IndexPage from './IndexPage';
 import BackCover from './BackCover';
+import AboutPage from './AboutPage';
 
 /**
  * A single catalog page at its true print size (A4: 794 × 1123 px @ 96 dpi).
- * `sheet` comes from buildSheets(): cover, index, series (part 1 or 2) or back.
+ * `sheet` comes from buildSheets(): cover, index, series (part 1…n), about or back.
  */
 export default function CatalogPage({ sheet }) {
   const { pages, products, cover, settings } = useCatalog();
@@ -19,6 +20,7 @@ export default function CatalogPage({ sheet }) {
   let content = null;
   if (sheet.kind === 'cover') content = <CoverPage cover={cover} settings={settings} pages={pages} products={products} />;
   else if (sheet.kind === 'index') content = <IndexPage pages={pages} products={products} settings={settings} />;
+  else if (sheet.kind === 'about') content = <AboutPage settings={settings} />;
   else if (sheet.kind === 'back') content = <BackCover cover={cover} settings={settings} pages={pages} products={products} />;
   else if (page) {
     const list = getPageProducts(products, page.pageNumber);

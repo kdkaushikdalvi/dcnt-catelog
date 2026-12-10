@@ -124,7 +124,8 @@ export const getPageSize = (settings) => PAGE_SIZES[settings?.pageSize] ?? PAGE_
 export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
 
 /**
- * The catalog in print order. Cover, contents and back cover are unnumbered;
+ * The catalog in print order. Cover, contents, company profile and back cover
+ * are unnumbered;
  * series pages are numbered 01, 02, … in sequence.
  */
 export function buildSheets(pages) {
@@ -136,6 +137,7 @@ export function buildSheets(pages) {
       sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
     }
   });
+  sheets.push({ id: 'about', kind: 'about' });
   sheets.push({ id: 'back', kind: 'back' });
   return sheets;
 }

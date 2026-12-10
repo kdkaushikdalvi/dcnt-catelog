@@ -1,0 +1,26 @@
+{
+  "title": "WHO WE ARE",
+  "intro": "Belding India Ltd is a diversified engineering-led enterprise operating across infrastructure, manufacturing, energy and defence-focused industries. Through its group companies, the organization operates across Battery Energy Storage Systems (BESS), modular and edge data center infrastructure, containerized data center manufacturing, indigenous X-ray security screening solutions, military-grade mission-critical infrastructure and industrial OEM solutions.",
+  "paragraphs": [
+    "The group’s businesses are designed to function as an integrated infrastructure ecosystem supporting the evolving demands of India’s digital and industrial economy.",
+    "Built on a strong Make in India foundation, Belding India combines engineering capability, manufacturing depth and execution-focused operations to deliver globally aligned infrastructure and industrial solutions at scale."
+  ],
+  "businesses": [
+    { "label": "Battery Energy Storage Systems (BESS)", "icon": "BatteryCharging" },
+    { "label": "Modular & edge data center infrastructure", "icon": "Server" },
+    { "label": "Containerized data center manufacturing", "icon": "Container" },
+    { "label": "Indigenous X-ray security screening", "icon": "ScanLine" },
+    { "label": "Military-grade mission-critical infrastructure", "icon": "Shield" },
+    { "label": "Industrial OEM solutions", "icon": "Cog" }
+  ],
+  "mission": "To build globally competitive engineering, manufacturing and infrastructure capabilities that deliver long-term value, operational excellence and sustainable growth across critical industries.",
+  "vision": "To become a trusted Indian enterprise recognized for shaping future-ready infrastructure and industrial ecosystems through innovation, precision, execution excellence and globally benchmarked capabilities.",
+  "values": [
+    { "tag": "Precision", "title": "Engineering Excellence", "icon": "Crosshair", "text": "We uphold the highest standards of technical precision, quality and performance across every product, system and project we deliver." },
+    { "tag": "", "title": "Execution Discipline", "icon": "ClipboardCheck", "text": "From manufacturing floors to large-scale infrastructure sites, we operate with accountability, efficiency and commitment to delivery." },
+    { "tag": "Integrity", "title": "Integrity & Trust", "icon": "Handshake", "text": "We build long-term relationships through transparency, responsible business practices and unwavering professional ethics." },
+    { "tag": "Innovation", "title": "Innovation with Purpose", "icon": "Lightbulb", "text": "We continuously evolve our capabilities, technologies and processes to create future-ready industrial and infrastructure solutions." },
+    { "tag": "", "title": "Safety & Sustainability", "icon": "Leaf", "text": "We integrate safety, environmental responsibility and sustainable thinking into every stage of operations and project execution." },
+    { "tag": "Make in India", "title": "Make in India Commitment", "icon": "Factory", "text": "We are dedicated to strengthening India's engineering and manufacturing ecosystem through globally competitive indigenous capabilities." }
+  ]
+}
