@@ -34,5 +34,6 @@
   ],
   "showPageNumbers": true,
   "pageSize": "A4",
-  "missingValueText": "Not Specified"
+  "missingValueText": "Not Specified",
+  "useMockData": true
 }

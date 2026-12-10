@@ -3,6 +3,7 @@ import productsData from '../data/batteryProducts.json';
 import pagesData from '../data/catalogPages.json';
 import defaultSettings from '../data/defaultSettings.json';
 import defaultCover from '../data/coverPage.json';
+import mockSpecs from '../data/mockSpecs.json';
 import { clearState } from '../utils/storage';
 import { SPEC_FIELDS } from '../utils/catalogRenderer';
 
@@ -10,11 +11,25 @@ const EMPTY_SPECS = Object.fromEntries(SPEC_FIELDS.map((f) => [f.key, '']));
 const EMPTY_DATASHEET = { revision: '', approvedBy: '', approvalDate: '', status: '' };
 const PAGE_DEFAULTS = { title: '', subtitle: '', imageScale: 100, spacing: 24, align: 'center', valign: 'end' };
 
+/** Fill empty fields from `mock`; real (non-empty) values always win. */
+function fillBlanks(real = {}, mock = {}) {
+  const out = { ...real };
+  for (const [k, v] of Object.entries(mock)) if (!String(out[k] ?? '').trim()) out[k] = v;
+  return out;
+}
+
 export function buildDefaultState() {
+  const useMock = Boolean(defaultSettings.useMockData);
   return {
     catalogTitle: pagesData.catalog.title,
-    products: structuredClone(productsData.products),
-    pages: pagesData.pages.map(({ pageNumber, voltage, datasheet }) => ({ pageNumber, voltage, ...PAGE_DEFAULTS, datasheet: { ...EMPTY_DATASHEET, ...datasheet } })),
+    products: productsData.products.map((p) => ({
+      ...structuredClone(p),
+      specs: useMock ? fillBlanks(p.specs, mockSpecs.products[p.id]) : { ...p.specs },
+    })),
+    pages: pagesData.pages.map(({ pageNumber, voltage, datasheet }) => ({
+      pageNumber, voltage, ...PAGE_DEFAULTS,
+      datasheet: useMock ? fillBlanks({ ...EMPTY_DATASHEET, ...datasheet }, mockSpecs.datasheets[pageNumber]) : { ...EMPTY_DATASHEET, ...datasheet },
+    })),
     cover: structuredClone(defaultCover),
     settings: structuredClone(defaultSettings),
   };
