@@ -4,15 +4,17 @@ import pagesData from '../data/catalogPages.json';
 import defaultSettings from '../data/defaultSettings.json';
 import defaultCover from '../data/coverPage.json';
 import { clearState } from '../utils/storage';
+import { SPEC_FIELDS } from '../utils/catalogRenderer';
 
-const EMPTY_SPECS = Object.fromEntries(Object.keys(productsData.products[0].specs).map((k) => [k, '']));
+const EMPTY_SPECS = Object.fromEntries(SPEC_FIELDS.map((f) => [f.key, '']));
+const EMPTY_DATASHEET = { revision: '', approvedBy: '', approvalDate: '', status: '' };
 const PAGE_DEFAULTS = { title: '', subtitle: '', imageScale: 100, spacing: 24, align: 'center', valign: 'end' };
 
 export function buildDefaultState() {
   return {
     catalogTitle: pagesData.catalog.title,
     products: structuredClone(productsData.products),
-    pages: pagesData.pages.map(({ pageNumber, voltage }) => ({ pageNumber, voltage, ...PAGE_DEFAULTS })),
+    pages: pagesData.pages.map(({ pageNumber, voltage, datasheet }) => ({ pageNumber, voltage, ...PAGE_DEFAULTS, datasheet: { ...EMPTY_DATASHEET, ...datasheet } })),
     cover: structuredClone(defaultCover),
     settings: structuredClone(defaultSettings),
   };

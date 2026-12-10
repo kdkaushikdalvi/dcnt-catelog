@@ -2,16 +2,119 @@
   "catalog": {
     "title": "BELDING Low Voltage Battery Pack Product Catalog",
     "coverPage": true,
-    "totalPages": 9
+    "totalPages": 19
   },
   "pages": [
-    { "pageNumber": 2, "voltage": "12.8V", "capacities": ["100Ah", "200Ah", "314Ah"] },
-    { "pageNumber": 3, "voltage": "25.6V", "capacities": ["100Ah", "314Ah"] },
-    { "pageNumber": 4, "voltage": "48V", "capacities": ["100Ah", "200Ah"] },
-    { "pageNumber": 5, "voltage": "51.2V", "capacities": ["100Ah", "200Ah", "314Ah"] },
-    { "pageNumber": 6, "voltage": "240V", "capacities": ["200Ah", "314Ah"] },
-    { "pageNumber": 7, "voltage": "348V", "capacities": ["314Ah"] },
-    { "pageNumber": 8, "voltage": "480V", "capacities": ["314Ah"] },
-    { "pageNumber": 9, "voltage": "672V", "capacities": ["200Ah"] }
+    {
+      "pageNumber": 2,
+      "voltage": "12.8V",
+      "capacities": [
+        "100Ah",
+        "200Ah",
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 3,
+      "voltage": "25.6V",
+      "capacities": [
+        "100Ah",
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 4,
+      "voltage": "48V",
+      "capacities": [
+        "100Ah",
+        "200Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 5,
+      "voltage": "51.2V",
+      "capacities": [
+        "100Ah",
+        "200Ah",
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 6,
+      "voltage": "240V",
+      "capacities": [
+        "200Ah",
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 7,
+      "voltage": "348V",
+      "capacities": [
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 8,
+      "voltage": "480V",
+      "capacities": [
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    },
+    {
+      "pageNumber": 9,
+      "voltage": "672V",
+      "capacities": [
+        "200Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
+    }
   ]
 }

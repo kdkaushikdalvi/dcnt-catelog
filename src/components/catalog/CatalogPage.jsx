@@ -1,39 +1,42 @@
 import { useCatalog } from '../../context/CatalogContext';
-import { getPageProducts, getPageSize } from '../../utils/catalogRenderer';
+import { getPageProducts, getPageSize, numberedPageCount } from '../../utils/catalogRenderer';
 import CoverPage from './CoverPage';
 import TechnicalPage from './TechnicalPage';
+import DatasheetPage from './DatasheetPage';
 import IndexPage from './IndexPage';
 import BackCover from './BackCover';
 
 /**
  * A single catalog page at its true print size (A4: 794 × 1123 px @ 96 dpi).
- * pageNumber: 1 = cover, 'index' = contents, 2… = series pages, 'back' = back cover.
- * Contains no app chrome — this exact DOM is what gets exported.
+ * `sheet` comes from buildSheets(): cover, index, series (part 1 or 2) or back.
  */
-export default function CatalogPage({ pageNumber, stage = false }) {
+export default function CatalogPage({ sheet }) {
   const { pages, products, cover, settings } = useCatalog();
   const size = getPageSize(settings);
-  const page = pages.find((p) => p.pageNumber === pageNumber);
+  const page = sheet.kind === 'series' ? pages.find((p) => p.pageNumber === sheet.pageNumber) : null;
+  const total = numberedPageCount(pages);
+
+  let content = null;
+  if (sheet.kind === 'cover') content = <CoverPage cover={cover} settings={settings} pages={pages} products={products} />;
+  else if (sheet.kind === 'index') content = <IndexPage pages={pages} products={products} settings={settings} />;
+  else if (sheet.kind === 'back') content = <BackCover cover={cover} settings={settings} pages={pages} products={products} />;
+  else if (page) {
+    const list = getPageProducts(products, page.pageNumber);
+    content = sheet.part === 1
+      ? <TechnicalPage page={page} products={list} settings={settings} pageNo={sheet.no} totalPages={total} />
+      : <DatasheetPage page={page} products={list} settings={settings} pageNo={sheet.no} totalPages={total} />;
+  }
 
   return (
     <div
       className="catalog-page"
-      data-catalog-page={stage ? pageNumber : undefined}
       style={{
         position: 'relative', width: size.width, height: size.height, overflow: 'hidden', flexShrink: 0,
         background: settings.colors.background, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", color: '#14263D',
         WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact',
       }}
     >
-      {pageNumber === 1 ? (
-        <CoverPage cover={cover} settings={settings} pages={pages} products={products} />
-      ) : pageNumber === 'index' ? (
-        <IndexPage pages={pages} products={products} settings={settings} />
-      ) : pageNumber === 'back' ? (
-        <BackCover cover={cover} settings={settings} pages={pages} products={products} />
-      ) : page ? (
-        <TechnicalPage page={page} products={getPageProducts(products, pageNumber)} settings={settings} totalPages={pages.length} />
-      ) : null}
+      {content}
     </div>
   );
 }

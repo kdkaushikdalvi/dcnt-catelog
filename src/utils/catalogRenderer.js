@@ -1,15 +1,115 @@
 /**
  * Pure helpers that turn catalog data into what a page renders.
  */
-export const SPEC_FIELDS = [
-  { key: 'nominalVoltage', label: 'Nominal Voltage', placeholder: 'e.g. 12.8V' },
-  { key: 'ratedCapacity', label: 'Rated Capacity', placeholder: 'e.g. 100Ah' },
-  { key: 'nominalEnergy', label: 'Nominal Energy', placeholder: 'e.g. 1280Wh' },
-  { key: 'chargingVoltage', label: 'Charging Voltage', placeholder: 'e.g. 14.6V' },
-  { key: 'dischargeCurrent', label: 'Discharge Current', placeholder: 'e.g. 100A' },
-  { key: 'dimensions', label: 'Dimensions (L × W × H)', placeholder: 'e.g. 330 × 172 × 215 mm' },
-  { key: 'weight', label: 'Weight', placeholder: 'e.g. 11 kg' },
-  { key: 'ipRating', label: 'IP Rating', placeholder: 'e.g. IP65' },
+/**
+ * Datasheet schema: sections in print order, each with its fields.
+ * `sheet` is the page of a series' two-page spread the section prints on.
+ * Labels follow the technical datasheet wording.
+ */
+export const SPEC_SECTIONS = [
+  {
+    id: 'identification', title: 'Product identification', icon: 'Tag', sheet: 1,
+    fields: [
+      { key: 'productName', label: 'Product name' },
+      { key: 'manufacturer', label: 'Manufacturer' },
+      { key: 'application', label: 'Application' },
+      { key: 'nominalVoltage', label: 'Nominal voltage', emphasis: true },
+      { key: 'ratedCapacity', label: 'Capacity', emphasis: true },
+      { key: 'cellChemistry', label: 'Cell chemistry' },
+      { key: 'packConfiguration', label: 'Pack configuration' },
+      { key: 'nominalEnergy', label: 'Nominal energy (as listed)' },
+    ],
+  },
+  {
+    id: 'electrical', title: 'Electrical specifications', icon: 'Zap', sheet: 1,
+    fields: [
+      { key: 'operatingVoltageRange', label: 'Operating voltage range' },
+      { key: 'maxChargeCurrent', label: 'Maximum continuous charge current' },
+      { key: 'maxDischargeCurrent', label: 'Maximum continuous discharge current' },
+      { key: 'peakCurrent', label: 'Peak charge/discharge current and duration' },
+      { key: 'recommendedRate', label: 'Recommended charge/discharge rate' },
+      { key: 'usableEnergy', label: 'Usable energy' },
+      { key: 'maxPower', label: 'Maximum charge/discharge power' },
+      { key: 'internalResistance', label: 'DC internal resistance' },
+      { key: 'selfDischarge', label: 'Self-discharge' },
+    ],
+  },
+  {
+    id: 'environment', title: 'Operating and environmental conditions', icon: 'Thermometer', sheet: 1,
+    fields: [
+      { key: 'chargeTemperature', label: 'Charge temperature range' },
+      { key: 'dischargeTemperature', label: 'Discharge temperature range' },
+      { key: 'storageTemperature', label: 'Storage temperature range' },
+      { key: 'operatingHumidity', label: 'Operating humidity' },
+      { key: 'storageSoc', label: 'Recommended storage SOC' },
+      { key: 'maxAltitude', label: 'Maximum installation altitude' },
+      { key: 'coolingMethod', label: 'Cooling method' },
+      { key: 'derating', label: 'Temperature/altitude derating' },
+      { key: 'installationEnvironment', label: 'Installation environment' },
+    ],
+  },
+  {
+    id: 'mechanical', title: 'Mechanical and installation data', icon: 'Ruler', sheet: 2,
+    fields: [
+      { key: 'dimensions', label: 'Dimensions (L × W × H)' },
+      { key: 'weight', label: 'Weight' },
+      { key: 'mountingMethod', label: 'Mounting method' },
+      { key: 'installationOrientation', label: 'Installation orientation' },
+      { key: 'powerTerminals', label: 'Power terminals' },
+      { key: 'communicationConnector', label: 'Communication connector' },
+      { key: 'enclosureMaterial', label: 'Enclosure material' },
+      { key: 'ipRating', label: 'IP rating' },
+      { key: 'handlingProvision', label: 'Lifting/handling provision' },
+    ],
+  },
+  {
+    id: 'bms', title: 'BMS, communication and protection', icon: 'Cpu', sheet: 2,
+    fields: [
+      { key: 'bmsModel', label: 'BMS make/model' },
+      { key: 'cellVoltageMonitoring', label: 'Cell voltage monitoring' },
+      { key: 'temperatureSensing', label: 'Temperature sensing' },
+      { key: 'protectionFunctions', label: 'Protection functions' },
+      { key: 'isolationDevices', label: 'Isolation/switching devices' },
+      { key: 'communicationInterfaces', label: 'Communication interfaces' },
+      { key: 'protocolSettings', label: 'Protocol and settings' },
+      { key: 'statusSignals', label: 'Available status/alarm signals' },
+      { key: 'emergencyIsolation', label: 'Emergency isolation method' },
+    ],
+  },
+  {
+    id: 'performance', title: 'Performance and service life', icon: 'RefreshCw', sheet: 2,
+    fields: [
+      { key: 'cycleLife', label: 'Cycle life' },
+      { key: 'calendarLife', label: 'Calendar life' },
+      { key: 'roundTripEfficiency', label: 'Round-trip efficiency' },
+      { key: 'eolCriterion', label: 'End-of-life capacity criterion' },
+      { key: 'recommendedDod', label: 'Recommended depth of discharge' },
+      { key: 'capacityRetention', label: 'Capacity retention' },
+      { key: 'performanceTest', label: 'Performance test reference' },
+    ],
+  },
+  {
+    id: 'compliance', title: 'Safety, compliance and documentation', icon: 'ShieldCheck', sheet: 2,
+    fields: [
+      { key: 'productStandards', label: 'Applicable product standards' },
+      { key: 'certifications', label: 'Certifications/approvals' },
+      { key: 'transportCompliance', label: 'Transport compliance' },
+      { key: 'safetyDataSheet', label: 'Safety data sheet' },
+      { key: 'manual', label: 'Installation/operation manual' },
+      { key: 'warranty', label: 'Warranty' },
+      { key: 'recyclingGuidance', label: 'Recycling guidance' },
+    ],
+  },
+];
+
+export const SPEC_FIELDS = SPEC_SECTIONS.flatMap((s) => s.fields);
+
+/** Datasheet control fields stored per series (revision / approval). */
+export const DATASHEET_FIELDS = [
+  { key: 'revision', label: 'Revision' },
+  { key: 'approvedBy', label: 'Approved by' },
+  { key: 'approvalDate', label: 'Approval date' },
+  { key: 'status', label: 'Approval status' },
 ];
 
 /** Pixel size at 96 dpi plus the physical size used for PDF/print. */
@@ -20,14 +120,30 @@ export const PAGE_SIZES = {
 
 export const getPageSize = (settings) => PAGE_SIZES[settings?.pageSize] ?? PAGE_SIZES.A4;
 
-/**
- * Printed page number. Internally the cover is page 1 and technical pages are
- * 2–9; in print the cover is unnumbered and the next page is page 01.
- */
-export const padPageNumber = (n) => (Number(n) <= 1 ? 'Cover' : String(Number(n) - 1).padStart(2, '0'));
+/** Number of printed pages each series occupies. */
+export const SERIES_SHEETS = 2;
 
-/** "Cover page" or "Page 01". */
-export const pageLabel = (n) => (Number(n) <= 1 ? 'Cover page' : `Page ${padPageNumber(n)}`);
+/**
+ * The catalog in print order. Cover, contents and back cover are unnumbered;
+ * series pages are numbered 01, 02, … in sequence.
+ */
+export function buildSheets(pages) {
+  const sheets = [{ id: 'cover', kind: 'cover' }, { id: 'index', kind: 'index' }];
+  let no = 0;
+  [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
+    for (let part = 1; part <= SERIES_SHEETS; part += 1) {
+      no += 1;
+      sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
+    }
+  });
+  sheets.push({ id: 'back', kind: 'back' });
+  return sheets;
+}
+
+/** Total of numbered pages, for "03 / 16" badges. */
+export const numberedPageCount = (pages) => pages.length * SERIES_SHEETS;
+
+export const padNo = (n) => String(n).padStart(2, '0');
 
 export const pageTitle = (page) => page.title?.trim() || `${page.voltage} Battery Series`;
 
@@ -43,28 +159,13 @@ export function getPageProducts(products, pageNumber, { includeInactive = false 
 
 export function specValue(product, key, settings) {
   const v = product.specs?.[key];
-  return v != null && String(v).trim() !== '' ? String(v) : settings.missingValueText || 'To be specified';
+  return v != null && String(v).trim() !== '' ? String(v) : settings.missingValueText || 'Not Specified';
 }
 
 export const isSpecMissing = (product, key) => !String(product.specs?.[key] ?? '').trim();
 
 export function missingSpecCount(product) {
   return SPEC_FIELDS.filter((f) => isSpecMissing(product, f.key)).length;
-}
-
-/** Layout tuning per number of products on a page. */
-export function layoutFor(count) {
-  switch (count) {
-    case 0:
-    case 1:
-      return { itemWidth: 62, imageHeight: 330, labelSize: 22, tableFont: 13.5, firstCol: 40 };
-    case 2:
-      return { itemWidth: 42, imageHeight: 290, labelSize: 20, tableFont: 13, firstCol: 34 };
-    case 3:
-      return { itemWidth: 30, imageHeight: 250, labelSize: 18, tableFont: 12.5, firstCol: 28 };
-    default:
-      return { itemWidth: 23, imageHeight: 215, labelSize: 16, tableFont: 11.5, firstCol: 24 };
-  }
 }
 
 /** Parses "12.8V" → 12.8 and "100Ah" → 100; returns NaN when not numeric. */

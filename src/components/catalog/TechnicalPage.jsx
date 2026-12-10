@@ -2,7 +2,7 @@ import BatteryImage from '../BatteryImage';
 import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
-import { layoutFor, padPageNumber, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { SPEC_SECTIONS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { PerspectiveFloor, ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
@@ -35,62 +35,56 @@ function HeroProduct({ product, settings, scale, maxWidth }) {
   );
 }
 
-/** One technical specification page (printed as pages 01–08). */
-export default function TechnicalPage({ page, products, settings, totalPages }) {
+/** First page of a series: 3D product stage plus the first datasheet sections. */
+export default function TechnicalPage({ page, products, settings, pageNo, totalPages }) {
   const { navy, yellow } = settings.colors;
   const n = products.length;
-  const layout = layoutFor(n);
   const { lead, rest } = splitTitle(page);
-  const pageNo = padPageNumber(page.pageNumber);
   const stats = [
     { label: 'Models', value: String(n) },
     { label: 'Capacity', value: capacityRange(products) },
-    { label: 'Nominal', value: page.voltage || '—' },
   ];
-  const gap = Math.max(8, 40 - n * 6);
-  const maxWidth = n === 1 ? 330 : n === 2 ? 270 : undefined;
+  const gap = Math.max(8, 30 - n * 5);
+  const maxWidth = n === 1 ? 300 : n === 2 ? 200 : undefined;
+  const sections = SPEC_SECTIONS.filter((s) => s.sheet === 1);
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
       <PageHeader
         settings={settings}
         label={pageSubtitle(page, settings)}
-        badge={settings.showPageNumbers ? pageNo : null}
-        badgeTotal={totalPages ? String(totalPages).padStart(2, '0') : null}
+        badge={settings.showPageNumbers ? padNo(pageNo) : null}
+        badgeTotal={totalPages ? padNo(totalPages) : null}
       />
 
       {/* ---------- HERO STAGE ---------- */}
       <section
         style={{
-          position: 'relative', margin: '0 36px', flex: 1, minHeight: 360, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
-          background: `radial-gradient(110% 80% at 85% 0%, #24589A 0%, ${navy} 50%, #041A33 100%)`,
+          position: 'relative', margin: '0 36px', flex: 1, minHeight: 240, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
+          background: `radial-gradient(110% 100% at 85% 0%, #24589A 0%, ${navy} 50%, #041A33 100%)`,
           boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
       >
-        {/* outlined watermark */}
-        <div style={{ position: 'absolute', right: -10, top: -26, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 190, lineHeight: 1, letterSpacing: '-0.04em', color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.08)', whiteSpace: 'nowrap' }} aria-hidden>
+        <div style={{ position: 'absolute', right: -10, top: -30, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 170, lineHeight: 1, letterSpacing: '-0.04em', color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.07)', whiteSpace: 'nowrap' }} aria-hidden>
           {page.voltage}
         </div>
-        <div style={{ position: 'absolute', top: -120, left: 220, width: 70, height: 600, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
+        <div style={{ position: 'absolute', top: -120, left: 260, width: 70, height: 600, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
+        <PerspectiveFloor height={130} cell={36} glow={yellow} />
 
-        <PerspectiveFloor height={190} cell={40} glow={yellow} />
-
-        {/* heading */}
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', padding: '28px 30px 0' }}>
-          <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Series {pageNo}</div>
-            {lead && (
-              <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 64, lineHeight: 0.95, letterSpacing: '-0.03em', color: yellow, textShadow: '0 1px 0 #D99A00, 0 2px 0 #C78C00, 0 3px 0 #B47F00, 0 4px 0 #9E6F00, 0 16px 26px rgba(0,0,0,0.45)' }}>
-                {lead}
-              </div>
-            )}
-            <div style={{ marginTop: lead ? 8 : 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: lead ? 26 : 34, letterSpacing: '-0.01em' }}>{rest}</div>
-          </div>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, marginTop: 4 }}>
+        {/* heading + stats */}
+        <div style={{ position: 'absolute', left: 28, top: 24, width: 250 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Series {padNo(page.pageNumber - 1)}</div>
+          {lead && (
+            <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.03em', color: yellow, textShadow: '0 1px 0 #D99A00, 0 2px 0 #C78C00, 0 3px 0 #B47F00, 0 4px 0 #9E6F00, 0 16px 26px rgba(0,0,0,0.45)' }}>
+              {lead}
+            </div>
+          )}
+          <div style={{ marginTop: lead ? 8 : 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: lead ? 22 : 30, letterSpacing: '-0.01em' }}>{rest}</div>
+          <div style={{ marginTop: 16, display: 'flex', gap: 8 }}>
             {stats.map((s) => (
-              <div key={s.label} style={{ minWidth: 76, padding: '9px 12px', borderRadius: 12, background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}>
-                <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{s.label}</div>
-                <div style={{ marginTop: 3, fontFamily: 'Montserrat, sans-serif', fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap' }}>{s.value}</div>
+              <div key={s.label} style={{ padding: '8px 12px', borderRadius: 12, background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}>
+                <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{s.label}</div>
+                <div style={{ marginTop: 2, fontFamily: 'Montserrat, sans-serif', fontSize: 14, fontWeight: 800, whiteSpace: 'nowrap' }}>{s.value}</div>
               </div>
             ))}
           </div>
@@ -98,22 +92,22 @@ export default function TechnicalPage({ page, products, settings, totalPages }) 
 
         {/* products on the floor */}
         {n === 0 ? (
-          <div style={{ position: 'absolute', inset: '170px 30px 30px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: 14 }}>
+          <div style={{ position: 'absolute', left: 300, right: 24, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: 13 }}>
             No active products are assigned to this page.
           </div>
         ) : (
           <>
-            <div style={{ position: 'absolute', left: 30, right: 30, top: 168, bottom: 70, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 300, right: 24, top: 30, bottom: 56, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <HeroProduct key={p.id} product={p} settings={settings} maxWidth={maxWidth} scale={(page.imageScale ?? 100) / 100} />
               ))}
             </div>
-            <div style={{ position: 'absolute', left: 30, right: 30, bottom: 18, display: 'flex', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 300, right: 24, bottom: 16, display: 'flex', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <div key={p.id} style={{ flex: 1, minWidth: 0, maxWidth, display: 'flex', justifyContent: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 6px 5px 12px', borderRadius: 999, background: 'rgba(4,22,44,0.7)', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 8px 18px -8px rgba(0,0,0,0.7)' }}>
-                    <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 13, fontWeight: 800 }}>{p.label || p.capacity}</span>
-                    <span style={{ padding: '2px 7px', borderRadius: 999, background: yellow, color: navy, fontSize: 9, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: 'rgba(4,22,44,0.7)', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 8px 18px -8px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{p.label || p.capacity}</span>
+                    <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
                   </div>
                 </div>
               ))}
@@ -122,19 +116,26 @@ export default function TechnicalPage({ page, products, settings, totalPages }) 
         )}
       </section>
 
-      {/* ---------- SPECIFICATIONS ---------- */}
+      {/* ---------- SPECIFICATIONS (part 1) ---------- */}
       {n > 0 && (
-        <section style={{ margin: '22px 36px 0', flexShrink: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 10 }}>
-            <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Technical Specifications</h2>
-            <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
-            <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Model comparison</span>
-          </div>
-          <SpecificationTable products={products} settings={settings} fontSize={layout.tableFont - 0.5} firstColWidth={layout.firstCol} rowHeight={30} />
+        <section style={{ margin: '16px 36px 0', flexShrink: 0 }}>
+          <SpecHeading navy={navy} part={1} />
+          <SpecificationTable products={products} settings={settings} sections={sections} />
         </section>
       )}
 
       <PageFooter settings={settings} />
+    </div>
+  );
+}
+
+/** "Technical specifications" heading with the part marker. */
+export function SpecHeading({ navy, part }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 8 }}>
+      <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 14, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Technical Specifications</h2>
+      <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
+      <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Part {part} of 2</span>
     </div>
   );
 }

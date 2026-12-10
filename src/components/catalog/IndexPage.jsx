@@ -1,7 +1,7 @@
 import BatteryImage from '../BatteryImage';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
-import { getPageProducts, padPageNumber, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { buildSheets, getPageProducts, padNo, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 import { PerspectiveFloor } from './Scene3D';
@@ -26,6 +26,8 @@ export default function IndexPage({ pages, products, settings }) {
   const modelCount = series.reduce((n, s) => n + s.list.length, 0);
   const capacities = [...new Set(series.flatMap((s) => s.list.map((p) => p.capacity)))].sort((a, b) => parseNumber(a) - parseNumber(b));
   const rule = '1px solid #EDF1F6';
+  const sheets = buildSheets(pages);
+  const pagesOf = (pageNumber) => sheets.filter((s) => s.kind === 'series' && s.pageNumber === pageNumber).map((s) => s.no);
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
@@ -56,7 +58,9 @@ export default function IndexPage({ pages, products, settings }) {
       {/* ---------- SERIES LIST ---------- */}
       <section style={{ margin: '20px 36px 0', flexShrink: 0, borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E3EAF3', boxShadow: '0 16px 30px -22px rgba(8,43,80,0.5)' }}>
         {series.map(({ page, list }, i) => {
-          const no = padPageNumber(page.pageNumber);
+          const no = padNo(page.pageNumber - 1);
+          const nums = pagesOf(page.pageNumber);
+          const range = nums.length > 1 ? `${padNo(nums[0])}–${padNo(nums[nums.length - 1])}` : padNo(nums[0] ?? 0);
           const title = pageTitle(page);
           const rest = page.voltage && title.includes(page.voltage) ? title.replace(page.voltage, '').trim() : title;
           return (
@@ -75,8 +79,8 @@ export default function IndexPage({ pages, products, settings }) {
                 </div>
               </div>
               <div style={{ flex: 1, alignSelf: 'center', height: 0, borderBottom: '1.5px dotted #C9D3E0', margin: '0 4px' }} />
-              <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.2em', color: '#8592A3' }}>PAGE</span>
-              <span style={{ minWidth: 34, textAlign: 'center', padding: '4px 0', borderRadius: 8, background: navy, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 13, fontWeight: 800 }}>{no}</span>
+              <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.2em', color: '#8592A3' }}>PAGES</span>
+              <span style={{ minWidth: 58, textAlign: 'center', padding: '4px 8px', borderRadius: 8, background: navy, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 12.5, fontWeight: 800, whiteSpace: 'nowrap' }}>{range}</span>
             </div>
           );
         })}

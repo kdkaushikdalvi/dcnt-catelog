@@ -11,12 +11,28 @@
   "catalogSubtitle": "Lithium-ion Energy Storage Solutions",
   "footerSlogan": "Reliable Energy. Intelligent Storage.",
   "features": [
-    { "label": "BMS Protection", "description": "", "icon": "ShieldCheck" },
-    { "label": "Compact Design", "description": "", "icon": "Box" },
-    { "label": "Energy Storage", "description": "", "icon": "BatteryCharging" },
-    { "label": "Easy Installation", "description": "", "icon": "Wrench" }
+    {
+      "label": "BMS Protection",
+      "description": "",
+      "icon": "ShieldCheck"
+    },
+    {
+      "label": "Compact Design",
+      "description": "",
+      "icon": "Box"
+    },
+    {
+      "label": "Energy Storage",
+      "description": "",
+      "icon": "BatteryCharging"
+    },
+    {
+      "label": "Easy Installation",
+      "description": "",
+      "icon": "Wrench"
+    }
   ],
   "showPageNumbers": true,
   "pageSize": "A4",
-  "missingValueText": "To be specified"
+  "missingValueText": "Not Specified"
 }

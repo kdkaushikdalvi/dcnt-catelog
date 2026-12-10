@@ -8,7 +8,7 @@ import CatalogPage from './catalog/CatalogPage';
  * height). The page itself is laid out at full print size, so the preview is
  * pixel-identical to the export — only visually scaled.
  */
-export default function CatalogPreview({ pageNumber, fitHeight = false, className = '', shadow = true }) {
+export default function CatalogPreview({ sheet, fitHeight = false, className = '', shadow = true }) {
   const { settings } = useCatalog();
   const size = getPageSize(settings);
   const ref = useRef(null);
@@ -37,7 +37,7 @@ export default function CatalogPreview({ pageNumber, fitHeight = false, classNam
         style={{ width: size.width * scale, height: size.height * scale, overflow: 'hidden', flexShrink: 0, background: '#fff' }}
       >
         <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: size.width, height: size.height }}>
-          <CatalogPage pageNumber={pageNumber} />
+          <CatalogPage sheet={sheet} />
         </div>
       </div>
     </div>
