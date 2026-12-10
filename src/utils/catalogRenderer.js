@@ -3,7 +3,7 @@
  */
 /**
  * Datasheet schema: sections in print order, each with its fields.
- * `sheet` is the page of a series' two-page spread the section prints on.
+ * `sheet` is the page of a series' spread (1, 2, 3 …) the section prints on.
  * Labels follow the technical datasheet wording.
  */
 export const SPEC_SECTIONS = [
@@ -35,7 +35,7 @@ export const SPEC_SECTIONS = [
     ],
   },
   {
-    id: 'environment', title: 'Operating and environmental conditions', icon: 'Thermometer', sheet: 1,
+    id: 'environment', title: 'Operating and environmental conditions', icon: 'Thermometer', sheet: 2,
     fields: [
       { key: 'chargeTemperature', label: 'Charge temperature range' },
       { key: 'dischargeTemperature', label: 'Discharge temperature range' },
@@ -63,7 +63,7 @@ export const SPEC_SECTIONS = [
     ],
   },
   {
-    id: 'bms', title: 'BMS, communication and protection', icon: 'Cpu', sheet: 2,
+    id: 'bms', title: 'BMS, communication and protection', icon: 'Cpu', sheet: 3,
     fields: [
       { key: 'bmsModel', label: 'BMS make/model' },
       { key: 'cellVoltageMonitoring', label: 'Cell voltage monitoring' },
@@ -77,7 +77,7 @@ export const SPEC_SECTIONS = [
     ],
   },
   {
-    id: 'performance', title: 'Performance and service life', icon: 'RefreshCw', sheet: 2,
+    id: 'performance', title: 'Performance and service life', icon: 'RefreshCw', sheet: 3,
     fields: [
       { key: 'cycleLife', label: 'Cycle life' },
       { key: 'calendarLife', label: 'Calendar life' },
@@ -89,7 +89,7 @@ export const SPEC_SECTIONS = [
     ],
   },
   {
-    id: 'compliance', title: 'Safety, compliance and documentation', icon: 'ShieldCheck', sheet: 2,
+    id: 'compliance', title: 'Safety, compliance and documentation', icon: 'ShieldCheck', sheet: 3,
     fields: [
       { key: 'productStandards', label: 'Applicable product standards' },
       { key: 'certifications', label: 'Certifications/approvals' },
@@ -120,8 +120,8 @@ export const PAGE_SIZES = {
 
 export const getPageSize = (settings) => PAGE_SIZES[settings?.pageSize] ?? PAGE_SIZES.A4;
 
-/** Number of printed pages each series occupies. */
-export const SERIES_SHEETS = 2;
+/** Number of printed pages each series occupies (follows the schema). */
+export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
 
 /**
  * The catalog in print order. Cover, contents and back cover are unnumbered;

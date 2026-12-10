@@ -24,7 +24,7 @@ export default function CatalogPage({ sheet }) {
     const list = getPageProducts(products, page.pageNumber);
     content = sheet.part === 1
       ? <TechnicalPage page={page} products={list} settings={settings} pageNo={sheet.no} totalPages={total} />
-      : <DatasheetPage page={page} products={list} settings={settings} pageNo={sheet.no} totalPages={total} />;
+      : <DatasheetPage page={page} products={list} settings={settings} part={sheet.part} pageNo={sheet.no} totalPages={total} />;
   }
 
   return (

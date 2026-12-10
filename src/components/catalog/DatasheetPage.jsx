@@ -1,13 +1,17 @@
 import { FileCheck2 } from 'lucide-react';
 import SpecificationTable from '../SpecificationTable';
-import { DATASHEET_FIELDS, SPEC_SECTIONS, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
+import { DATASHEET_FIELDS, SERIES_SHEETS, SPEC_SECTIONS, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
 import { SpecHeading } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 
-/** Second page of a series: remaining datasheet sections and datasheet control. */
-export default function DatasheetPage({ page, products, settings, pageNo, totalPages }) {
+/** Follow-on page of a series: its datasheet sections; the last part adds datasheet control. */
+export default function DatasheetPage({ page, products, settings, part, pageNo, totalPages }) {
   const { navy, yellow } = settings.colors;
-  const sections = SPEC_SECTIONS.filter((s) => s.sheet === 2);
+  const sections = SPEC_SECTIONS.filter((s) => s.sheet === part);
+  const lastPart = part === SERIES_SHEETS;
+  const rowCount = sections.reduce((n, s) => n + s.fields.length, 0);
+  // spread the rows over the page when a part has fewer of them
+  const rowHeight = Math.min(34, Math.max(24, Math.floor((lastPart ? 640 : 690) / Math.max(rowCount, 1))));
   const title = pageTitle(page);
   const rest = page.voltage && title.includes(page.voltage) ? title.replace(page.voltage, '').trim() : title;
   const sheet = page.datasheet ?? {};
@@ -44,8 +48,8 @@ export default function DatasheetPage({ page, products, settings, pageNo, totalP
       {/* specifications (part 2) */}
       {products.length > 0 ? (
         <section style={{ margin: '14px 36px 0', flexShrink: 0 }}>
-          <SpecHeading navy={navy} part={2} />
-          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={20} />
+          <SpecHeading navy={navy} part={part} />
+          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={rowHeight} />
         </section>
       ) : (
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#8592A3', fontStyle: 'italic', fontSize: 14 }}>
@@ -54,6 +58,7 @@ export default function DatasheetPage({ page, products, settings, pageNo, totalP
       )}
 
       {/* datasheet control */}
+      {lastPart && (
       <section style={{ margin: '12px 36px 0', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 14, padding: '9px 14px', borderRadius: 12, background: '#FFFFFF', border: '1px solid #E1E8F1' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 9, fontWeight: 800, letterSpacing: '0.18em', textTransform: 'uppercase', color: navy, whiteSpace: 'nowrap' }}>
           <FileCheck2 size={14} color="#B57A00" strokeWidth={2.3} /> Datasheet control
@@ -72,6 +77,7 @@ export default function DatasheetPage({ page, products, settings, pageNo, totalP
           })}
         </div>
       </section>
+      )}
 
       <div style={{ flex: 1 }} />
       <PageFooter settings={settings} />

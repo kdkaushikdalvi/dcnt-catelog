@@ -2,7 +2,7 @@ import BatteryImage from '../BatteryImage';
 import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
-import { SPEC_SECTIONS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { SERIES_SHEETS, SPEC_SECTIONS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { PerspectiveFloor, ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
@@ -120,7 +120,7 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
       {n > 0 && (
         <section style={{ margin: '16px 36px 0', flexShrink: 0 }}>
           <SpecHeading navy={navy} part={1} />
-          <SpecificationTable products={products} settings={settings} sections={sections} />
+          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={24} />
         </section>
       )}
 
@@ -135,7 +135,7 @@ export function SpecHeading({ navy, part }) {
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 8 }}>
       <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 14, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Technical Specifications</h2>
       <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
-      <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Part {part} of 2</span>
+      <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Part {part} of {SERIES_SHEETS}</span>
     </div>
   );
 }
