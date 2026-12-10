@@ -2,9 +2,8 @@ import BatteryImage from '../BatteryImage';
 import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
-import { getIcon } from '../../utils/icons';
 import { layoutFor, padPageNumber, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
-import { IconTile, PerspectiveFloor, ReflectedImage } from './Scene3D';
+import { PerspectiveFloor, ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
 /** Title with the voltage split out so it can be set large. */
@@ -134,19 +133,6 @@ export default function TechnicalPage({ page, products, settings, totalPages }) 
           <SpecificationTable products={products} settings={settings} fontSize={layout.tableFont - 0.5} firstColWidth={layout.firstCol} rowHeight={30} />
         </section>
       )}
-
-      {/* ---------- KEY FEATURES ---------- */}
-      <section style={{ margin: '18px 36px 0', flexShrink: 0, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
-        {settings.features.slice(0, 4).map((f, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, background: '#FFFFFF', border: '1px solid #E3EAF3', boxShadow: '0 10px 20px -16px rgba(8,43,80,0.45)' }}>
-            <IconTile Icon={getIcon(f.icon)} size={34} yellow={yellow} navy={navy} />
-            <div style={{ lineHeight: 1.2, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: 12, color: navy }}>{f.label}</div>
-              {f.description && <div style={{ fontSize: 9.5, color: '#6B7A8F', marginTop: 2 }}>{f.description}</div>}
-            </div>
-          </div>
-        ))}
-      </section>
 
       <PageFooter settings={settings} />
     </div>
