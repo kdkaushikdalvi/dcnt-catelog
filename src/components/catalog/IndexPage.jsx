@@ -1,23 +1,7 @@
-import BatteryImage from '../BatteryImage';
-import { useImages } from '../../context/ImageContext';
-import { bundledBatteryImage } from '../../utils/assets';
 import { buildSheets, getPageProducts, padNo, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 import { PerspectiveFloor } from './Scene3D';
-
-/** The series' largest model, used as its thumbnail. */
-function Thumb({ products, settings }) {
-  const { resolve } = useImages();
-  const hero = [...products].sort((a, b) => parseNumber(b.capacity) - parseNumber(a.capacity))[0];
-  if (!hero) return null;
-  const src = resolve(hero.image) || bundledBatteryImage(hero.id);
-  return src ? (
-    <img src={src} alt="" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', filter: 'drop-shadow(0 6px 6px rgba(0,0,0,0.45))' }} />
-  ) : (
-    <BatteryImage product={hero} settings={settings} valign="center" />
-  );
-}
 
 /** Contents page: every series with its page number, plus a model matrix. */
 export default function IndexPage({ pages, products, settings }) {
@@ -66,9 +50,6 @@ export default function IndexPage({ pages, products, settings }) {
           return (
             <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, height: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
               <span style={{ width: 30, fontFamily: 'Montserrat, sans-serif', fontSize: 20, fontWeight: 800, color: 'transparent', WebkitTextStroke: `1.2px ${navy}`, opacity: 0.45 }}>{no}</span>
-              <div style={{ width: 66, height: 40, borderRadius: 9, background: `linear-gradient(145deg, #1F4A7C 0%, ${navy} 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px 6px', flexShrink: 0, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2)' }}>
-                <Thumb products={list} settings={settings} />
-              </div>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 15, fontWeight: 800, color: navy, whiteSpace: 'nowrap' }}>
                   {page.voltage && title.includes(page.voltage) && <span style={{ color: '#E5A600' }}>{page.voltage} </span>}
