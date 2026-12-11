@@ -8,6 +8,7 @@ import BackCover from './BackCover';
 import AboutPage from './AboutPage';
 import HomeStoragePage from './HomeStoragePage';
 import HomeViewVillaPage from './HomeViewVillaPage';
+import HomeViewApartmentPage from './HomeViewApartmentPage';
 import OurProductsPage from './OurProductsPage';
 import WallMountProductPage from './WallMountProductPage';
 
@@ -28,6 +29,7 @@ export default function CatalogPage({ sheet }) {
   else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} />;
   else if (sheet.kind === 'home-storage') content = <HomeStoragePage settings={settings} />;
   else if (sheet.kind === 'home-view-villa') content = <HomeViewVillaPage settings={settings} />;
+  else if (sheet.kind === 'home-view-apartment') content = <HomeViewApartmentPage settings={settings} />;
   else if (sheet.kind === 'wall-mount' && page) content = <WallMountProductPage page={page} products={getPageProducts(products, page.pageNumber)} settings={settings} pageNo={sheet.no} totalPages={total} />;
   else if (sheet.kind === 'back') content = <BackCover cover={cover} settings={settings} pages={pages} products={products} />;
   else if (page) {

@@ -47,7 +47,7 @@ export default function IndexPage({ pages, products, settings }) {
           const title = pageTitle(page);
           const rest = page.voltage && title.includes(page.voltage) ? title.replace(page.voltage, '').trim() : title;
           return (
-            <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minHeight: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
+            <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minHeight: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#EAF1F8' : '#FFFFFF' }}>
               <span style={{ width: 48, height: 48, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 13, background: `linear-gradient(145deg, #12457A 0%, ${navy} 72%, #05203D 100%)`, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 21, lineHeight: 1, fontWeight: 900, letterSpacing: '-0.04em', boxShadow: '0 8px 16px -9px rgba(8,43,80,0.75), inset 0 1px 0 rgba(255,255,255,0.22)' }}>{no}</span>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 22, fontWeight: 800, color: navy, whiteSpace: 'nowrap' }}>

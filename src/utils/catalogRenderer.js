@@ -152,6 +152,7 @@ export function buildSheets(pages) {
   // Keep one Home View after all numbered product pages.
   sheets.push(homeStorage);
   sheets.push({ id: 'home-view-villa', kind: 'home-view-villa' });
+  sheets.push({ id: 'home-view-apartment', kind: 'home-view-apartment' });
   sheets.push({ id: 'back', kind: 'back' });
   return sheets;
 }

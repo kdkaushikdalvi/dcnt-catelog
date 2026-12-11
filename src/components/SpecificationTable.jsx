@@ -114,13 +114,13 @@ export default function SpecificationTable({ products, settings, sections, fontS
                 });
                 const merged = n > 1 && values.every((v) => v === values[0]);
                 const fieldCell = f.key === 'dimensions' ? { ...cell, height: Math.max(rowHeight, 56), paddingTop: 8, paddingBottom: 8, lineHeight: 1.4 } : cell;
-                const zebra = i % 2 ? '#2D5281' : '#264A76';
+                const zebra = i % 2 ? '#355E89' : '#233F63';
                 return (
                   <tr key={`${section.id}-${f.key}`} style={{ background: zebra }}>
                     <td
                       style={{
                         ...fieldCell, paddingLeft: 18, borderBottom: rule, borderRight: colRule, fontWeight: 600, color: 'rgba(255,255,255,0.85)',
-                        background: i % 2 ? '#284B78' : '#21426B',
+                        background: i % 2 ? '#2E5882' : '#1C385A',
                       }}
                     >
                       {f.label}
