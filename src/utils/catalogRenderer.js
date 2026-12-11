@@ -140,8 +140,6 @@ export function buildSheets(pages) {
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
     if (page.wallMount) {
-      // the home-storage visual sits just before the wall mount page
-      if (!sheets.includes(homeStorage)) sheets.push(homeStorage);
       no += 1;
       sheets.push({ id: `wall-mount-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
       return;
@@ -151,7 +149,9 @@ export function buildSheets(pages) {
       sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
     }
   });
-  if (!sheets.includes(homeStorage)) sheets.push(homeStorage);
+  // Keep one Home View after all numbered product pages.
+  sheets.push(homeStorage);
+  sheets.push({ id: 'home-view-villa', kind: 'home-view-villa' });
   sheets.push({ id: 'back', kind: 'back' });
   return sheets;
 }
