@@ -115,6 +115,19 @@
         "approvalDate": "",
         "status": ""
       }
+    },
+    {
+      "pageNumber": 10,
+      "voltage": "",
+      "title": "Wall Mount Battery",
+      "wallMount": true,
+      "capacities": ["100Ah"],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      }
     }
   ]
 }

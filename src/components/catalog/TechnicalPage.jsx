@@ -16,7 +16,10 @@ function splitTitle(page) {
 
 export function capacityRange(products) {
   const caps = products.map((p) => parseNumber(p.capacity)).filter(Number.isFinite);
-  if (!caps.length) return '—';
+  if (!caps.length) {
+    const labels = [...new Set(products.map((p) => String(p.label || p.capacity || '').trim()).filter(Boolean))];
+    return labels.length ? labels.join(', ') : '—';
+  }
   const lo = Math.min(...caps);
   const hi = Math.max(...caps);
   return lo === hi ? `${lo}Ah` : `${lo}–${hi}Ah`;
@@ -44,8 +47,8 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
     { label: 'Models', value: String(n) },
     { label: 'Capacity', value: capacityRange(products) },
   ];
-  const gap = Math.max(8, 30 - n * 5);
-  const maxWidth = n === 1 ? 300 : n === 2 ? 200 : undefined;
+  const gap = Math.max(14, 40 - n * 6);
+  const maxWidth = n === 1 ? 420 : n === 2 ? 300 : undefined;
   const sections = SPEC_SECTIONS.filter((s) => s.sheet === 1);
 
   return (
@@ -71,8 +74,9 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
         <div style={{ position: 'absolute', top: -120, left: 260, width: 70, height: 600, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
         <PerspectiveFloor height={130} cell={36} glow={yellow} />
 
-        {/* heading + stats */}
-        <div style={{ position: 'absolute', left: 28, top: 24, width: 250 }}>
+        {/* heading + stats, across the top */}
+        <div style={{ position: 'absolute', left: 28, right: 28, top: 22, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
+          <div>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Series {padNo(page.pageNumber - 1)}</div>
           {lead && (
             <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.03em', color: yellow, textShadow: '0 1px 0 #D99A00, 0 2px 0 #C78C00, 0 3px 0 #B47F00, 0 4px 0 #9E6F00, 0 16px 26px rgba(0,0,0,0.45)' }}>
@@ -80,7 +84,8 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
             </div>
           )}
           <div style={{ marginTop: lead ? 8 : 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: lead ? 22 : 30, letterSpacing: '-0.01em' }}>{rest}</div>
-          <div style={{ marginTop: 16, display: 'flex', gap: 8 }}>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
             {stats.map((s) => (
               <div key={s.label} style={{ padding: '8px 12px', borderRadius: 12, background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}>
                 <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{s.label}</div>
@@ -92,17 +97,17 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
 
         {/* products on the floor */}
         {n === 0 ? (
-          <div style={{ position: 'absolute', left: 300, right: 24, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: 13 }}>
+          <div style={{ position: 'absolute', left: 24, right: 24, top: 150, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: 13 }}>
             No active products are assigned to this page.
           </div>
         ) : (
           <>
-            <div style={{ position: 'absolute', left: 300, right: 24, top: 30, bottom: 56, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 28, right: 28, top: 158, bottom: 56, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <HeroProduct key={p.id} product={p} settings={settings} maxWidth={maxWidth} scale={(page.imageScale ?? 100) / 100} />
               ))}
             </div>
-            <div style={{ position: 'absolute', left: 300, right: 24, bottom: 16, display: 'flex', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 28, right: 28, bottom: 16, display: 'flex', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <div key={p.id} style={{ flex: 1, minWidth: 0, maxWidth, display: 'flex', justifyContent: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: 'rgba(4,22,44,0.7)', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 8px 18px -8px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>

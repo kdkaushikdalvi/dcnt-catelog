@@ -124,26 +124,40 @@ export const getPageSize = (settings) => PAGE_SIZES[settings?.pageSize] ?? PAGE_
 export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
 
 /**
- * The catalog in print order. Cover, contents, company profile and back cover
+ * The catalog in print order. Cover, contents, a home-storage visual,
+ * company profile, product overview, numbered series and back cover
  * are unnumbered;
  * series pages are numbered 01, 02, … in sequence.
  */
 export function buildSheets(pages) {
-  const sheets = [{ id: 'cover', kind: 'cover' }, { id: 'index', kind: 'index' }];
+  const sheets = [
+    { id: 'cover', kind: 'cover' },
+    { id: 'index', kind: 'index' },
+    { id: 'about', kind: 'about' },
+    { id: 'our-products', kind: 'our-products' },
+  ];
+  const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
+    if (page.wallMount) {
+      // the home-storage visual sits just before the wall mount page
+      if (!sheets.includes(homeStorage)) sheets.push(homeStorage);
+      no += 1;
+      sheets.push({ id: `wall-mount-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
+      return;
+    }
     for (let part = 1; part <= SERIES_SHEETS; part += 1) {
       no += 1;
       sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
     }
   });
-  sheets.push({ id: 'about', kind: 'about' });
+  if (!sheets.includes(homeStorage)) sheets.push(homeStorage);
   sheets.push({ id: 'back', kind: 'back' });
   return sheets;
 }
 
 /** Total of numbered pages, for "03 / 16" badges. */
-export const numberedPageCount = (pages) => pages.length * SERIES_SHEETS;
+export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (page.wallMount ? 1 : SERIES_SHEETS), 0);
 
 export const padNo = (n) => String(n).padStart(2, '0');
 

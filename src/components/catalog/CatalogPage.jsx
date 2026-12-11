@@ -6,6 +6,9 @@ import DatasheetPage from './DatasheetPage';
 import IndexPage from './IndexPage';
 import BackCover from './BackCover';
 import AboutPage from './AboutPage';
+import HomeStoragePage from './HomeStoragePage';
+import OurProductsPage from './OurProductsPage';
+import WallMountProductPage from './WallMountProductPage';
 
 /**
  * A single catalog page at its true print size (A4: 794 × 1123 px @ 96 dpi).
@@ -14,13 +17,16 @@ import AboutPage from './AboutPage';
 export default function CatalogPage({ sheet }) {
   const { pages, products, cover, settings } = useCatalog();
   const size = getPageSize(settings);
-  const page = sheet.kind === 'series' ? pages.find((p) => p.pageNumber === sheet.pageNumber) : null;
+  const page = sheet.kind === 'series' || sheet.kind === 'wall-mount' ? pages.find((p) => p.pageNumber === sheet.pageNumber) : null;
   const total = numberedPageCount(pages);
 
   let content = null;
   if (sheet.kind === 'cover') content = <CoverPage cover={cover} settings={settings} pages={pages} products={products} />;
   else if (sheet.kind === 'index') content = <IndexPage pages={pages} products={products} settings={settings} />;
   else if (sheet.kind === 'about') content = <AboutPage settings={settings} />;
+  else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} />;
+  else if (sheet.kind === 'home-storage') content = <HomeStoragePage settings={settings} />;
+  else if (sheet.kind === 'wall-mount' && page) content = <WallMountProductPage page={page} products={getPageProducts(products, page.pageNumber)} settings={settings} pageNo={sheet.no} totalPages={total} />;
   else if (sheet.kind === 'back') content = <BackCover cover={cover} settings={settings} pages={pages} products={products} />;
   else if (page) {
     const list = getPageProducts(products, page.pageNumber);

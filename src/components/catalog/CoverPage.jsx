@@ -1,19 +1,12 @@
 import BeldingLogo from '../BeldingLogo';
-import BatteryIllustration from '../BatteryIllustration';
+import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.png';
 import { useImages } from '../../context/ImageContext';
-import { bundledBatteryImage, bundledCover, bundledShape } from '../../utils/assets';
+import { bundledCover } from '../../utils/assets';
 import { getIcon } from '../../utils/icons';
 import { byVoltage } from '../../utils/catalogRenderer';
 import { IconTile, PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
 const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
-
-function HeroBattery({ shape, voltage, capacity, illo }) {
-  const productId = `BLD-${voltage.replace('.', '')}-${capacity.replace(/\D/g, '')}`;
-  const src = bundledBatteryImage(productId) || bundledShape(shape);
-  if (!src) return <BatteryIllustration voltage={voltage} capacity={capacity} {...illo} />;
-  return <ReflectedImage src={src} alt={`${voltage} ${capacity} battery pack`} reflection={0} />;
-}
 
 /**
  * Page 1. When an official cover image is supplied (uploaded, or placed in
@@ -37,7 +30,6 @@ export default function CoverPage({ cover, settings, pages = [], products = [] }
 function DefaultCover({ cover, settings, pages, products }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
-  const illo = { navy, yellow, brand: brandSettings.companyName };
   const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
   const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const edition = cover.edition || new Date().getFullYear();
@@ -89,9 +81,9 @@ function DefaultCover({ cover, settings, pages, products }) {
           <div style={{ position: 'absolute', left: '13%', bottom: 76, width: '38%', height: '80%' }}>
             <ReflectedImage src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" reflection={0} />
           </div>
-          {/* 314Ah pack, in front on the right */}
+          {/* white metal enclosure battery, in front on the right */}
           <div style={{ position: 'absolute', left: '49%', bottom: 66, width: '38%', height: '52%' }}>
-            <HeroBattery shape="battery-tall" voltage="480V" capacity="314Ah" illo={illo} />
+            <img src={coverMetalEnclosure} alt="Belding white metal enclosure battery" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.45))' }} />
           </div>
         </div>
       </div>

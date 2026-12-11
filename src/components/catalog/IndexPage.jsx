@@ -10,7 +10,7 @@ export default function IndexPage({ pages, products, settings }) {
   const modelCount = series.reduce((n, s) => n + s.list.length, 0);
   const rule = '1px solid #EDF1F6';
   const sheets = buildSheets(pages);
-  const pagesOf = (pageNumber) => sheets.filter((s) => s.kind === 'series' && s.pageNumber === pageNumber).map((s) => s.no);
+  const pagesOf = (pageNumber) => sheets.filter((s) => (s.kind === 'series' || s.kind === 'wall-mount') && s.pageNumber === pageNumber).map((s) => s.no);
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
@@ -48,7 +48,7 @@ export default function IndexPage({ pages, products, settings }) {
           const rest = page.voltage && title.includes(page.voltage) ? title.replace(page.voltage, '').trim() : title;
           return (
             <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'center', gap: 16, flex: 1, minHeight: 61, padding: '0 18px', borderTop: i ? rule : 'none', background: i % 2 ? '#FAFCFE' : '#FFFFFF' }}>
-              <span style={{ width: 42, fontFamily: 'Montserrat, sans-serif', fontSize: 30, fontWeight: 800, color: 'transparent', WebkitTextStroke: `1.2px ${navy}`, opacity: 0.45 }}>{no}</span>
+              <span style={{ width: 48, height: 48, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 13, background: `linear-gradient(145deg, #12457A 0%, ${navy} 72%, #05203D 100%)`, color: yellow, fontFamily: 'Montserrat, sans-serif', fontSize: 21, lineHeight: 1, fontWeight: 900, letterSpacing: '-0.04em', boxShadow: '0 8px 16px -9px rgba(8,43,80,0.75), inset 0 1px 0 rgba(255,255,255,0.22)' }}>{no}</span>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 22, fontWeight: 800, color: navy, whiteSpace: 'nowrap' }}>
                   {page.voltage && title.includes(page.voltage) && <span style={{ color: '#E5A600' }}>{page.voltage} </span>}

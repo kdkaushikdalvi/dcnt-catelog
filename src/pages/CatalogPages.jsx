@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import CatalogPreview from '../components/CatalogPreview';
+import DownloadButton from '../components/DownloadButton';
 import { useCatalog } from '../context/CatalogContext';
 import { buildSheets } from '../utils/catalogRenderer';
 
@@ -23,6 +24,7 @@ export default function CatalogPages() {
           </div>
         ))}
       </div>
+      <DownloadButton />
     </main>
   );
 }

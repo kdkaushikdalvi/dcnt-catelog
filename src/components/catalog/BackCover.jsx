@@ -3,14 +3,16 @@ import { bundledShape } from '../../utils/assets';
 import { byVoltage } from '../../utils/catalogRenderer';
 import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
+const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
+
 /** Closing page of the catalog. */
 export default function BackCover({ cover, settings, pages = [], products = [] }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
-  const voltages = [...new Set(pages.map((p) => p.voltage))].sort(byVoltage);
+  const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
   const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const hero = bundledShape('battery-tall');
-  const year = new Date().getFullYear();
+  const year = cover.edition || new Date().getFullYear();
 
   return (
     <div
@@ -33,10 +35,11 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
 
       {/* hero product on podium */}
       <div style={{ position: 'relative', height: 420, flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-        <div style={{ position: 'relative', width: 420, height: '100%' }}>
-          <Podium width={420} depth={96} thickness={20} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
+        <div style={{ position: 'relative', width: 600, height: '100%' }}>
+          <Podium width={600} depth={96} thickness={20} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
+          <img src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" style={{ position: 'absolute', left: '6%', bottom: 52, width: '31%', height: '80%', objectFit: 'contain', filter: 'drop-shadow(0 12px 14px rgba(0,0,0,0.45))' }} />
           {hero && (
-            <div style={{ position: 'absolute', left: '19%', right: '19%', bottom: 62, height: '68%' }}>
+            <div style={{ position: 'absolute', left: '47%', right: '5%', bottom: 62, height: '68%' }}>
               <ReflectedImage src={hero} alt="BELDING battery pack" reflection={0} />
             </div>
           )}

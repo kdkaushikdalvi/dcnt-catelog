@@ -1079,6 +1079,48 @@
         "warranty": "",
         "recyclingGuidance": ""
       }
+    },
+    {
+      "id": "BLD-WALL-48-100",
+      "voltage": "48V",
+      "capacity": "100Ah",
+      "name": "48V 100Ah Wall Mount Battery",
+      "label": "48V 100Ah",
+      "image": null,
+      "imageScale": 100,
+      "active": true,
+      "pageNumber": 10,
+      "order": 0,
+      "specs": {
+        "productName": "48V 100Ah Wall Mount Battery",
+        "manufacturer": "Belding India",
+        "application": "Energy Storage",
+        "nominalVoltage": "48V",
+        "ratedCapacity": "100Ah",
+        "dimensions": "650 × 430 × 200",
+        "mountingMethod": "Wall Mount"
+      }
+    },
+    {
+      "id": "BLD-WALL-512-100",
+      "voltage": "51.2V",
+      "capacity": "100Ah",
+      "name": "51.2V 100Ah Wall Mount Battery",
+      "label": "51.2V 100Ah",
+      "image": null,
+      "imageScale": 100,
+      "active": true,
+      "pageNumber": 10,
+      "order": 1,
+      "specs": {
+        "productName": "51.2V 100Ah Wall Mount Battery",
+        "manufacturer": "Belding India",
+        "application": "Energy Storage",
+        "nominalVoltage": "51.2V",
+        "ratedCapacity": "100Ah",
+        "dimensions": "650 × 430 × 200",
+        "mountingMethod": "Wall Mount"
+      }
     }
   ]
 }

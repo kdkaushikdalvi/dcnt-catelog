@@ -43,9 +43,12 @@ export default function DatasheetPage({ page, products, settings, part, pageNo, 
 
       {/* specifications (part 2) */}
       {products.length > 0 ? (
-        <section style={{ margin: '14px 36px 0', flexShrink: 0 }}>
+        <section style={{ margin: '14px 36px 16px', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           <SpecHeading navy={navy} part={part} />
-          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={rowHeight} />
+          {/* the table stretches to the footer, so short parts use the whole page */}
+          <div style={{ flex: 1, minHeight: 0 }}>
+            <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={rowHeight} fill />
+          </div>
         </section>
       ) : (
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#8592A3', fontStyle: 'italic', fontSize: 14 }}>
@@ -53,7 +56,6 @@ export default function DatasheetPage({ page, products, settings, part, pageNo, 
         </div>
       )}
 
-      <div style={{ flex: 1 }} />
       <PageFooter settings={settings} />
     </div>
   );

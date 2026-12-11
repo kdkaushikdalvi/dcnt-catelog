@@ -26,9 +26,10 @@ export function buildDefaultState() {
       ...structuredClone(p),
       specs: useMock ? fillBlanks(p.specs, mockSpecs.products[p.id]) : { ...p.specs },
     })),
-    pages: pagesData.pages.map(({ pageNumber, voltage, datasheet }) => ({
-      pageNumber, voltage, ...PAGE_DEFAULTS,
-      datasheet: useMock ? fillBlanks({ ...EMPTY_DATASHEET, ...datasheet }, mockSpecs.datasheets[pageNumber]) : { ...EMPTY_DATASHEET, ...datasheet },
+    pages: pagesData.pages.map((page) => ({
+      ...PAGE_DEFAULTS,
+      ...page,
+      datasheet: useMock ? fillBlanks({ ...EMPTY_DATASHEET, ...page.datasheet }, mockSpecs.datasheets[page.pageNumber]) : { ...EMPTY_DATASHEET, ...page.datasheet },
     })),
     cover: structuredClone(defaultCover),
     settings: structuredClone(defaultSettings),
