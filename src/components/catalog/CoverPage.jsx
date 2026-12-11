@@ -6,6 +6,8 @@ import { getIcon } from '../../utils/icons';
 import { byVoltage } from '../../utils/catalogRenderer';
 import { IconTile, PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
+const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
+
 function HeroBattery({ shape, voltage, capacity, illo }) {
   const productId = `BLD-${voltage.replace('.', '')}-${capacity.replace(/\D/g, '')}`;
   const src = bundledBatteryImage(productId) || bundledShape(shape);
@@ -36,7 +38,7 @@ function DefaultCover({ cover, settings, pages, products }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
   const illo = { navy, yellow, brand: brandSettings.companyName };
-  const voltages = [...new Set(pages.map((p) => p.voltage))].sort(byVoltage);
+  const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
   const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const edition = cover.edition || new Date().getFullYear();
 
@@ -81,15 +83,14 @@ function DefaultCover({ cover, settings, pages, products }) {
 
       {/* hero: products on a lit podium */}
       <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 18 }}>
-        <div style={{ position: 'relative', width: 640, height: '100%' }}>
-          <Podium width={640} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
-          <div style={{ position: 'absolute', left: '7%', bottom: 92, width: '30%', height: '46%' }}>
-            <HeroBattery shape="battery-compact" voltage="51.2V" capacity="200Ah" illo={illo} />
+        <div style={{ position: 'relative', width: 700, height: '100%' }}>
+          <Podium width={700} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
+          {/* wall mount, standing tall at the back left */}
+          <div style={{ position: 'absolute', left: '13%', bottom: 76, width: '38%', height: '80%' }}>
+            <ReflectedImage src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" reflection={0} />
           </div>
-          <div style={{ position: 'absolute', right: '5%', bottom: 88, width: '30%', height: '36%' }}>
-            <HeroBattery shape="battery-slim" voltage="12.8V" capacity="100Ah" illo={illo} />
-          </div>
-          <div style={{ position: 'absolute', left: '29%', bottom: 66, width: '42%', height: '70%' }}>
+          {/* 314Ah pack, in front on the right */}
+          <div style={{ position: 'absolute', left: '49%', bottom: 66, width: '38%', height: '52%' }}>
             <HeroBattery shape="battery-tall" voltage="480V" capacity="314Ah" illo={illo} />
           </div>
         </div>
