@@ -68,11 +68,12 @@ export default function DownloadButton() {
 
   return (
     <>
+      <div className="fixed right-6 top-6 z-50 flex flex-row-reverse items-center gap-2 print:hidden">
       <button
         type="button"
         onClick={clearCache}
         disabled={clearing || preparing}
-        className="fixed right-6 top-6 z-50 inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70 print:hidden"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
         {clearing ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
         {clearing ? 'Refreshing…' : 'Refresh'}
@@ -81,13 +82,12 @@ export default function DownloadButton() {
         type="button"
         onClick={() => setPreparing(true)}
         disabled={preparing}
-        className="fixed bottom-16 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/40 bg-gradient-to-r from-[#FFD45C] via-brand-yellow to-[#FF8A00] py-2.5 pr-7 pl-2.5 font-display text-[15px] font-bold tracking-wide text-navy-900 shadow-[0_18px_40px_-10px_rgba(255,150,0,0.6),0_8px_20px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.7)] ring-4 ring-navy-950/60 backdrop-blur transition duration-200 hover:-translate-y-1 hover:shadow-[0_24px_48px_-10px_rgba(255,150,0,0.75),0_10px_24px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.7)] active:translate-y-0 disabled:cursor-wait disabled:opacity-90 print:hidden"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-navy-600 to-navy-950 text-brand-yellow shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_10px_-4px_rgba(0,0,0,0.6)]">
-          {preparing ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} strokeWidth={2.5} />}
-        </span>
+        {preparing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} strokeWidth={2.5} />}
         {preparing ? 'Preparing PDF…' : 'Download PDF'}
       </button>
+      </div>
 
       {preparing &&
         createPortal(

@@ -53,8 +53,7 @@ function DefaultCover({ cover, settings, pages, products }) {
       <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '46px 52px 0' }}>
         <BeldingLogo settings={brandSettings} variant="light" height={50} showTagline={false} />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, textAlign: 'right', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
-          <div>Product Catalog</div>
-          <div style={{ padding: '4px 11px', borderRadius: 999, color: yellow, background: 'rgba(255,185,0,0.1)', border: '1px solid rgba(255,185,0,0.55)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)' }}>Edition {edition}</div>
+          <div style={{ padding: '5px 14px', borderRadius: 999, color: yellow, background: 'rgba(3,19,38,0.88)', border: '1px solid rgba(255,185,0,0.55)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)', fontSize: 14, fontWeight: 800, letterSpacing: '0.1em' }}>Edition {edition}</div>
         </div>
       </div>
 

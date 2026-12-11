@@ -21,10 +21,10 @@ export default function CatalogPages() {
 
   return (
     <>
-      <main ref={scrollRef} className="catalog-scroll h-full overflow-y-scroll bg-[radial-gradient(120%_60%_at_50%_0%,#16345C_0%,#0A1A30_55%,#060F1D_100%)] bg-fixed">
+      <main ref={scrollRef} className="catalog-scroll h-full overflow-y-scroll bg-[#D5DDE8]">
         <div className="mx-auto flex max-w-[860px] flex-col gap-10 px-4 pt-10 pb-36 sm:gap-14 sm:pt-14">
           {sheets.map((sheet) => (
-            <div key={sheet.id} id={sheet.id} className="rounded-sm shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.06)]">
+            <div key={sheet.id} id={sheet.id} className="rounded-sm shadow-[0_0_24px_2px_rgba(8,43,80,0.25),0_12px_28px_-10px_rgba(8,43,80,0.3)]">
               <CatalogPreview sheet={sheet} shadow={false} />
             </div>
           ))}
