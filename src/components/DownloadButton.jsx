@@ -14,15 +14,18 @@ async function whenReady(root) {
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
 
+/** Lets the browser paint between pages, so the progress label updates. */
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+
 /**
- * Floating "Download PDF" button, pinned to the bottom center of the window. It mounts every page at full print size in
- * the off-screen #render-stage, then opens the browser print dialog, where
- * "Save as PDF" writes a vector PDF with one catalog page per sheet. The
- * print stylesheet in index.css shows only the stage, never the app.
+ * "Download PDF" button. It mounts every page at full size in the off-screen
+ * #render-stage, captures each one as a high-resolution image and writes them
+ * into a PDF, one catalog page per sheet, which downloads straight away.
  */
 export default function DownloadButton() {
   const { pages, cover, settings } = useCatalog();
   const [preparing, setPreparing] = useState(false);
+  const [progress, setProgress] = useState(null);
   const [clearing, setClearing] = useState(false);
   const size = getPageSize(settings);
   const [wmm, hmm] = size.mm;
@@ -30,25 +33,39 @@ export default function DownloadButton() {
   useEffect(() => {
     if (!preparing) return undefined;
     let cancelled = false;
-    const title = document.title;
-    const done = () => {
-      document.title = title;
-      setPreparing(false);
-    };
     (async () => {
-      const stage = document.getElementById('render-stage');
-      if (stage) await whenReady(stage);
-      if (cancelled) return;
-      // The browser suggests the document title as the PDF's file name.
-      document.title = `${settings.companyName || 'Catalog'} Product Catalog ${cover.edition || new Date().getFullYear()}`;
-      window.addEventListener('afterprint', done, { once: true });
-      window.print();
+      try {
+        const [{ toJpeg }, { jsPDF }] = await Promise.all([import('html-to-image'), import('jspdf')]);
+        const stage = document.getElementById('render-stage');
+        if (!stage) return;
+        await whenReady(stage);
+        const sheets = [...stage.querySelectorAll('.catalog-page')];
+        const pdf = new jsPDF({ unit: 'mm', format: [wmm, hmm], orientation: 'portrait', compress: true });
+        for (let i = 0; i < sheets.length; i += 1) {
+          if (cancelled) return;
+          setProgress({ done: i + 1, total: sheets.length });
+          await nextFrame();
+          // 2.5x the 96 dpi layout is about 240 dpi: sharp in print, still a manageable file.
+          const image = await toJpeg(sheets[i], { pixelRatio: 2.5, quality: 0.92, cacheBust: true, backgroundColor: '#FFFFFF' });
+          if (i > 0) pdf.addPage([wmm, hmm], 'portrait');
+          pdf.addImage(image, 'JPEG', 0, 0, wmm, hmm, undefined, 'FAST');
+        }
+        if (cancelled) return;
+        pdf.save(`${settings.companyName || 'Catalog'} Product Catalog ${cover.edition || new Date().getFullYear()}.pdf`);
+      } catch (error) {
+        console.error('Could not create the catalog PDF', error);
+        window.alert('Sorry, the PDF could not be created. Please try again.');
+      } finally {
+        if (!cancelled) {
+          setPreparing(false);
+          setProgress(null);
+        }
+      }
     })();
     return () => {
       cancelled = true;
-      window.removeEventListener('afterprint', done);
     };
-  }, [preparing, settings.companyName, cover.edition]);
+  }, [preparing, wmm, hmm, settings.companyName, cover.edition]);
 
   const clearCache = async () => {
     setClearing(true);
@@ -85,20 +102,13 @@ export default function DownloadButton() {
         className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
         {preparing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} strokeWidth={2.5} />}
-        {preparing ? 'Preparing PDF…' : 'Download PDF'}
+        {preparing ? (progress ? `Creating PDF… ${progress.done}/${progress.total}` : 'Preparing PDF…') : 'Download PDF'}
       </button>
       </div>
 
       {preparing &&
         createPortal(
           <div id="render-stage" aria-hidden>
-            <style>{`
-              @page { size: ${wmm}mm ${hmm}mm; margin: 0; }
-              @media print {
-                #render-stage .catalog-page { width: ${wmm}mm !important; height: ${hmm}mm !important; }
-                #render-stage, #render-stage * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-              }
-            `}</style>
             {buildSheets(pages).map((sheet) => (
               <div key={sheet.id} className="render-stage-sheet">
                 <CatalogPage sheet={sheet} />

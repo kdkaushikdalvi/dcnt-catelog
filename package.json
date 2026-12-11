@@ -11,7 +11,9 @@
   "dependencies": {
     "@fontsource/inter": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
+    "html-to-image": "^1.11.13",
     "idb-keyval": "^6.3.0",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
