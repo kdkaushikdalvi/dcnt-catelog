@@ -90,7 +90,7 @@ export default function DownloadButton() {
         type="button"
         onClick={clearCache}
         disabled={clearing || preparing}
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
         {clearing ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
         {clearing ? 'Refreshing…' : 'Refresh'}
@@ -99,7 +99,7 @@ export default function DownloadButton() {
         type="button"
         onClick={() => setPreparing(true)}
         disabled={preparing}
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
         {preparing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} strokeWidth={2.5} />}
         {preparing ? (progress ? `Creating PDF… ${progress.done}/${progress.total}` : 'Preparing PDF…') : 'Download PDF'}
