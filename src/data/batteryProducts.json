@@ -1121,6 +1121,48 @@
         "dimensions": "650 × 430 × 200",
         "mountingMethod": "Wall Mount"
       }
+    },
+    {
+      "id": "BLD-RACK-48-100",
+      "voltage": "48V",
+      "capacity": "100Ah",
+      "name": "48V 100Ah Rack Battery",
+      "label": "48V 100Ah",
+      "image": null,
+      "imageScale": 100,
+      "active": true,
+      "pageNumber": 11,
+      "order": 0,
+      "specs": {
+        "productName": "48V 100Ah Rack Battery",
+        "manufacturer": "Belding India",
+        "application": "Energy Storage",
+        "nominalVoltage": "48V",
+        "ratedCapacity": "100Ah",
+        "dimensions": "",
+        "mountingMethod": "Rack Mount"
+      }
+    },
+    {
+      "id": "BLD-RACK-512-100",
+      "voltage": "51.2V",
+      "capacity": "100Ah",
+      "name": "51.2V 100Ah Rack Battery",
+      "label": "51.2V 100Ah",
+      "image": null,
+      "imageScale": 100,
+      "active": true,
+      "pageNumber": 11,
+      "order": 1,
+      "specs": {
+        "productName": "51.2V 100Ah Rack Battery",
+        "manufacturer": "Belding India",
+        "application": "Energy Storage",
+        "nominalVoltage": "51.2V",
+        "ratedCapacity": "100Ah",
+        "dimensions": "",
+        "mountingMethod": "Rack Mount"
+      }
     }
   ]
 }

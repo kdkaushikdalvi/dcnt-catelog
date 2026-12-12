@@ -52,5 +52,7 @@ export function bundledBatteryImage(productId) {
   const capacity = productId.split('-').pop();
   if (batteryByName[`battery-${capacity}`]) return batteryByName[`battery-${capacity}`];
   const code = productId.split('-')[1];
+  // a category render, e.g. BLD-RACK.png for every BLD-RACK-… model
+  if (batteryByName[`BLD-${code}`]) return batteryByName[`BLD-${code}`];
   return batteryByName[SERIES_IMAGE[code]] ?? null;
 }

@@ -90,19 +90,21 @@ export default function DownloadButton() {
         type="button"
         onClick={clearCache}
         disabled={clearing || preparing}
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        aria-label={clearing ? 'Refreshing' : 'Refresh'}
+        title="Refresh"
+        className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-navy-950/90 text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
-        {clearing ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
-        {clearing ? 'Refreshing…' : 'Refresh'}
+        {clearing ? <Loader2 size={20} className="animate-spin" /> : <RefreshCw size={20} />}
       </button>
       <button
         type="button"
         onClick={() => setPreparing(true)}
         disabled={preparing}
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-navy-950/90 px-4 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        aria-label={preparing ? 'Preparing PDF' : 'Download PDF'}
+        title={preparing ? (progress ? `Creating PDF… ${progress.done}/${progress.total}` : 'Preparing PDF…') : 'Download PDF'}
+        className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-navy-950/90 text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
       >
-        {preparing ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} strokeWidth={2.5} />}
-        {preparing ? (progress ? `Creating PDF… ${progress.done}/${progress.total}` : 'Preparing PDF…') : 'Download PDF'}
+        {preparing ? <Loader2 size={20} className="animate-spin" /> : <Download size={20} strokeWidth={2.5} />}
       </button>
       </div>
 

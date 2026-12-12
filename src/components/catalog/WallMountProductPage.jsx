@@ -1,12 +1,12 @@
 import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
-import { bundledBatteryImage } from '../../utils/assets';
+import { bundledBatteryImage, bundledShape } from '../../utils/assets';
 import { SPEC_SECTIONS, byVoltage, isSpecMissing, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
 import { ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
-/** "Wall Mount Battery" → lead "Wall Mount" (set large) + rest "Battery". */
+/** "Wall Mount Battery" → lead "Wall Mount" + rest "Battery", one per line. */
 function splitTitle(text) {
   const words = text.trim().split(/\s+/);
   if (words.length < 2) return { lead: text, rest: '' };
@@ -29,7 +29,10 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
   const n = products.length;
   const { lead, rest } = splitTitle(pageTitle(page));
   const first = products[0];
-  const image = first ? resolve(first.image) || bundledBatteryImage(first.id) : null;
+  // a category can list several bundled renders (page.assets); otherwise the first model's image
+  const pageImages = (page.assets ?? []).map(bundledShape).filter(Boolean);
+  const images = pageImages.length ? pageImages : [first && (resolve(first.image) || bundledBatteryImage(first.id))].filter(Boolean);
+  const image = images[0];
   const stats = [
     { label: 'Voltage', value: voltageRange(products) },
     { label: 'Capacity', value: capacityRange(products) },
@@ -61,11 +64,12 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
 
         {/* heading + stats */}
         <div style={{ position: 'absolute', left: 28, top: 24, width: 300 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Wall Mount Series</div>
-          <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 46, lineHeight: 0.98, letterSpacing: '-0.03em', color: yellow }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{page.eyebrow || 'Wall Mount Series'}</div>
+          {/* the title on two equal lines: "Rack" / "Battery", "Wall Mount" / "Battery" */}
+          <h1 style={{ margin: '8px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 42, lineHeight: 1.04, letterSpacing: '-0.025em', color: yellow }}>
             {lead}
-          </div>
-          {rest && <div style={{ marginTop: 8, fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 22, letterSpacing: '-0.01em' }}>{rest}</div>}
+            {rest && <><br />{rest}</>}
+          </h1>
           <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {stats.map((s) => (
               <div key={s.label} style={{ padding: '8px 12px', borderRadius: 12, background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}>
@@ -77,20 +81,24 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
         </div>
 
         {/* product on the floor: the models share one housing, so it is shown once */}
-        {n === 0 ? (
+        {n === 0 && !image ? (
           <div style={{ position: 'absolute', left: 330, right: 24, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: 13 }}>
             No active products are assigned to this page.
           </div>
         ) : (
           <>
             {image && (
-              <div style={{ position: 'absolute', left: 340, right: 40, top: 26, bottom: 58 }}>
-                <ReflectedImage src={image} alt="Belding wall mount energy storage battery" reflection={0} />
+              <div style={{ position: 'absolute', left: 340, right: 40, top: 26, bottom: 58, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {images.map((src, i) => (
+                  <div key={src} style={{ flex: 1, minHeight: 0 }}>
+                    <ReflectedImage src={src} alt={`Belding ${pageTitle(page).toLowerCase()}, view ${i + 1}`} reflection={0} />
+                  </div>
+                ))}
               </div>
             )}
             <div style={{ position: 'absolute', left: 330, right: 24, bottom: 16, display: 'flex', justifyContent: 'center', gap: 10 }}>
               {products.map((p) => (
-                <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: 'rgba(4,22,44,0.7)', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 8px 18px -8px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>
+                <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
                   <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{p.label || p.capacity}</span>
                   <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
                 </div>

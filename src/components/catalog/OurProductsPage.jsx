@@ -26,7 +26,7 @@ export default function OurProductsPage({ pages, products, settings }) {
 
       <section style={{ margin: '18px 36px 0', flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: `repeat(${Math.ceil(series.length / 2)}, 1fr)`, gap: 12 }}>
         {series.map(({ page, title, models }) => (
-          <article key={page.pageNumber} style={{ minWidth: 0, display: 'flex', flexDirection: 'column', padding: '10px 12px 8px', borderRadius: 15, background: '#FFFFFF', border: '1px solid #E1E8F1', boxShadow: '0 14px 26px -20px rgba(8,43,80,0.5)' }}>
+          <article key={page.pageNumber} style={{ minWidth: 0, display: 'flex', flexDirection: 'column', padding: '10px 2px 4px', borderTop: '1px solid #E1E8F1' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
               <div style={{ width: 25, height: 25, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 8, color: yellow, background: navy }}>
                 <BatteryCharging size={14} strokeWidth={2.1} />

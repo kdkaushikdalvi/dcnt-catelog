@@ -12,6 +12,7 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
   const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
   const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const hero = bundledShape('battery-tall');
+  const rack = bundledShape('BLD-RACK-ANGLE');
   const year = cover.edition || new Date().getFullYear();
 
   return (
@@ -41,6 +42,12 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
           {hero && (
             <div style={{ position: 'absolute', left: '47%', right: '5%', bottom: 62, height: '68%' }}>
               <ReflectedImage src={hero} alt="BELDING battery pack" reflection={0} />
+            </div>
+          )}
+          {/* rack battery, front and centre on the podium */}
+          {rack && (
+            <div style={{ position: 'absolute', left: '26%', bottom: 26, width: '48%', height: '34%', zIndex: 2 }}>
+              <img src={rack} alt="Belding rack battery" style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,0.5))' }} />
             </div>
           )}
         </div>

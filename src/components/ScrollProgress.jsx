@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 
 /**
  * Fixed footer that tracks how far the catalog has been scrolled: a progress
- * bar across the window, the page in view and the percentage read.
+ * bar across the window, the page in view and the percentage read, plus a
+ * floating button back to the top once the reader has scrolled down, and a
+ * vertical page list on the right: click any number to jump to that page.
  */
 export default function ScrollProgress({ scrollRef, sheetIds }) {
   const [progress, setProgress] = useState(0);
   const [current, setCurrent] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -16,6 +21,7 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
       frame = 0;
       const max = el.scrollHeight - el.clientHeight;
       setProgress(max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0);
+      setScrolled(el.scrollTop > el.clientHeight * 0.6);
       // The page in view is the last one whose top has passed the middle of the window.
       const middle = el.getBoundingClientRect().top + el.clientHeight / 2;
       let index = 0;
@@ -38,10 +44,55 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
     };
   }, [scrollRef, sheetIds]);
 
+  // Keep the page in view centred in the side list, so the pages still to
+  // come stay visible below it. Scrolls only the list, never the catalog.
+  useEffect(() => {
+    const nav = navRef.current;
+    const item = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !item) return;
+    nav.scrollTo({ top: item.offsetTop - (nav.clientHeight - item.offsetHeight) / 2, behavior: 'smooth' });
+  }, [current]);
+
+  const jumpTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   const percent = Math.round(progress * 100);
   const total = sheetIds.length;
 
   return (
+    <>
+    <nav
+      ref={navRef}
+      aria-label="Jump to page"
+      className="fixed left-6 top-6 bottom-16 z-40 flex flex-col justify-between gap-0.5 overflow-y-auto rounded-full border border-white/15 bg-navy-950/85 p-1.5 shadow-lg backdrop-blur scrollbar-none print:hidden"
+    >
+      {sheetIds.map((id, i) => {
+        const active = i === current;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => jumpTo(id)}
+            aria-current={active ? 'page' : undefined}
+            title={`Go to page ${i + 1}`}
+            className={`grid min-h-5 w-7 flex-1 max-h-9 cursor-pointer place-items-center rounded-full text-[10.5px] font-bold tabular-nums transition ${
+              active ? 'bg-brand-yellow text-navy-950' : 'text-white/60 hover:bg-white/15 hover:text-white'
+            }`}
+          >
+            {String(i + 1).padStart(2, '0')}
+          </button>
+        );
+      })}
+    </nav>
+    <button
+      type="button"
+      onClick={() => scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label="Scroll to top"
+      title="Back to top"
+      tabIndex={scrolled ? 0 : -1}
+      className={`fixed right-6 bottom-16 z-50 grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 bg-navy-950/90 text-brand-yellow shadow-lg backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:bg-navy-800 print:hidden ${scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+    >
+      <ArrowUp size={20} strokeWidth={2.5} />
+    </button>
     <footer className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-950/85 backdrop-blur print:hidden">
       <div
         className="h-1 w-full bg-white/10"
@@ -66,5 +117,6 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
         </span>
       </div>
     </footer>
+    </>
   );
 }

@@ -1,10 +1,11 @@
 import BeldingLogo from '../BeldingLogo';
 import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.png';
 import { useImages } from '../../context/ImageContext';
-import { bundledCover } from '../../utils/assets';
+import { bundledCover, bundledShape } from '../../utils/assets';
 import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
 const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
+const RACK_IMAGE = bundledShape('BLD-RACK-ANGLE');
 
 /**
  * Page 1. When an official cover image is supplied (uploaded, or placed in
@@ -80,6 +81,12 @@ function DefaultCover({ cover, settings, pages, products }) {
           <div style={{ position: 'absolute', left: '49%', bottom: 66, width: '38%', height: '52%' }}>
             <img src={coverMetalEnclosure} alt="Belding white metal enclosure battery" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.45))' }} />
           </div>
+          {/* rack battery, front and centre on the podium */}
+          {RACK_IMAGE && (
+            <div style={{ position: 'absolute', left: '27%', bottom: 34, width: '46%', height: '32%', zIndex: 2 }}>
+              <img src={RACK_IMAGE} alt="Belding rack battery" style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,0.5))' }} />
+            </div>
+          )}
         </div>
       </div>
 

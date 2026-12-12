@@ -2,7 +2,7 @@
   "catalog": {
     "title": "BELDING Low Voltage Battery Pack Product Catalog",
     "coverPage": true,
-    "totalPages": 19
+    "totalPages": 20
   },
   "pages": [
     {
@@ -121,13 +121,35 @@
       "voltage": "",
       "title": "Wall Mount Battery",
       "wallMount": true,
-      "capacities": ["100Ah"],
+      "capacities": [
+        "100Ah"
+      ],
       "datasheet": {
         "revision": "",
         "approvedBy": "",
         "approvalDate": "",
         "status": ""
       }
+    },
+    {
+      "pageNumber": 11,
+      "voltage": "",
+      "title": "Rack Battery",
+      "rack": true,
+      "eyebrow": "Rack Battery Series",
+      "capacities": [
+        "100Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      },
+      "assets": [
+        "BLD-RACK-ANGLE",
+        "BLD-RACK"
+      ]
     }
   ]
 }

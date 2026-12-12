@@ -29,9 +29,11 @@ export default function IndexPage({ pages, products, settings }) {
                 <span style={{ width: 26, flexShrink: 0, fontFamily: 'Montserrat, sans-serif', fontSize: 13, fontWeight: 700, color: '#999999' }}>{no}</span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 17, fontWeight: 700, whiteSpace: 'nowrap' }}>{pageTitle(page)}</div>
-                  <div style={{ marginTop: 3, fontSize: 11.5, color: '#666666' }}>
-                    {capacityRange(list)}
-                  </div>
+                  {list.length > 0 && (
+                    <div style={{ marginTop: 3, fontSize: 11.5, color: '#666666' }}>
+                      {capacityRange(list)}
+                    </div>
+                  )}
                 </div>
                 <div style={{ flex: 1, borderBottom: '1px dotted #BBBBBB', margin: '0 4px' }} />
                 <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 15, fontWeight: 700, whiteSpace: 'nowrap' }}>{range}</span>

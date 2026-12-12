@@ -1,12 +1,12 @@
 import about from '../../data/aboutPage.json';
 import { PageFooter, PageHeader } from './PageChrome';
 
-const INK = '#111111';
-const MUTED = '#555555';
+const INK = '#082B50';
+const MUTED = '#52657A';
 
 /** Small uppercase label above a heading or block of text. */
 function Label({ children }) {
-  return <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#888888' }}>{children}</div>;
+  return <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#B87800' }}>{children}</div>;
 }
 
 /**
@@ -16,40 +16,45 @@ function Label({ children }) {
 export default function AboutPage({ settings }) {
   const { navy, yellow } = settings.colors;
   return (
-    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: '#FFFFFF', color: INK }}>
+    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(145deg, #FFFFFF 0%, #F2F7FC 100%)', color: INK }}>
       <PageHeader settings={settings} label="Company Profile" badge="About Us" />
 
       <main style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '0 72px' }}>
-        <div style={{ width: '100%', maxWidth: 600 }}>
+        <div style={{ width: '100%', maxWidth: 650 }}>
           {/* who we are */}
-          <div style={{ textAlign: 'center' }}>
-            <Label>Belding India Ltd</Label>
-            <h1 style={{ margin: '12px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 40, lineHeight: 1, letterSpacing: '-0.02em' }}>{about.title}</h1>
-            <div style={{ width: 48, height: 2, background: INK, margin: '24px auto 28px' }} />
-            <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600, lineHeight: 1.8, color: '#333333' }}>{about.intro}</p>
+          <div style={{ position: 'relative', overflow: 'hidden', padding: '24px 0 22px' }}>
+            <div style={{ position: 'absolute', right: -54, top: -70, width: 180, height: 180, borderRadius: '50%', background: `${yellow}12` }} aria-hidden />
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 20 }}>
+              <div>
+                <Label>Who We Are</Label>
+                <h1 style={{ margin: '10px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 40, lineHeight: 1, letterSpacing: '-0.03em', color: INK }}>{about.title}</h1>
+              </div>
+            </div>
+            <div style={{ width: 64, height: 4, margin: '22px 0 18px', borderRadius: 4, background: yellow }} />
+            <p style={{ position: 'relative', margin: 0, fontSize: 14.5, fontWeight: 600, lineHeight: 1.8, color: '#29445E' }}>{about.intro}</p>
           </div>
 
           {/* supporting paragraphs, only when there is text */}
           {about.paragraphs?.map((t, i) => (
-            <p key={i} style={{ margin: '16px 0 0', fontSize: 13, lineHeight: 1.75, color: MUTED, textAlign: 'center' }}>{t}</p>
+            <p key={i} style={{ margin: '18px 12px 0', fontSize: 13, lineHeight: 1.75, color: MUTED, textAlign: 'center' }}>{t}</p>
           ))}
 
           {/* mission & vision */}
-          <div style={{ marginTop: 44, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ marginTop: 34, display: 'flex', flexDirection: 'column' }}>
             {[
-              { word: 'Mission', text: about.mission },
-              { word: 'Vision', text: about.vision },
+              { no: '01', word: 'Mission', text: about.mission },
+              { no: '02', word: 'Vision', text: about.vision },
             ].map((item) => (
               <div
                 key={item.word}
-                style={{ display: 'flex', alignItems: 'center', gap: 24, padding: '20px 24px', borderRadius: 12, background: '#F3F6FA', borderLeft: `4px solid ${yellow}` }}
+                style={{ display: 'grid', gridTemplateColumns: '150px 1fr', alignItems: 'center', columnGap: 28, padding: '24px 4px', borderTop: '1px solid #C9D8E7', background: 'transparent' }}
               >
-                <div style={{ width: 110, flexShrink: 0 }}>
-                  <Label>Our</Label>
-                  <div style={{ marginTop: 4, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '0.04em', textTransform: 'uppercase', color: navy }}>{item.word}</div>
+                <div style={{ position: 'relative', paddingLeft: 18 }}>
+                  <div style={{ position: 'absolute', left: 0, top: 2, bottom: 2, width: 4, borderRadius: 4, background: yellow }} />
+                  <Label>{item.no} · Our</Label>
+                  <div style={{ marginTop: 5, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '0.04em', textTransform: 'uppercase', color: navy }}>{item.word}</div>
                 </div>
-                <div style={{ alignSelf: 'stretch', width: 1, background: '#D5DEE9' }} />
-                <p style={{ margin: 0, fontSize: 13, lineHeight: 1.75, color: MUTED }}>{item.text}</p>
+                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75, color: MUTED }}>{item.text}</p>
               </div>
             ))}
           </div>

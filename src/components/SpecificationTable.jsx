@@ -60,7 +60,7 @@ export default function SpecificationTable({ products, settings, sections, fontS
               <th
                 key={p.id}
                 style={{
-                  ...cell, height: 58, padding: '8px 10px 9px 18px', textAlign: 'left', borderLeft: headSep,
+                  ...cell, height: 58, padding: '8px 10px 9px', textAlign: 'center', borderLeft: headSep,
                   background: j % 2 ? 'transparent' : 'rgba(255,255,255,0.05)',
                 }}
               >
@@ -115,12 +115,12 @@ export default function SpecificationTable({ products, settings, sections, fontS
                       {f.label}
                     </td>
                     {merged ? (
-                      <td colSpan={n} style={{ ...fieldCell, textAlign: 'left', paddingLeft: 18, borderBottom: rule }}>
+                      <td colSpan={n} style={{ ...fieldCell, textAlign: 'center', paddingLeft: 10, paddingRight: 10, borderBottom: rule }}>
                         {values[0] == null ? <Missing /> : <Value text={values[0]} emphasis={f.emphasis} />}
                       </td>
                     ) : (
                       values.map((v, j) => (
-                        <td key={products[j].id} style={{ ...fieldCell, textAlign: 'left', paddingLeft: 18, borderBottom: rule, borderLeft: j ? rule : 'none' }}>
+                        <td key={products[j].id} style={{ ...fieldCell, textAlign: 'center', paddingLeft: 10, paddingRight: 10, borderBottom: rule, borderLeft: j ? rule : 'none' }}>
                           {v == null ? <Missing /> : <Value text={v} emphasis={f.emphasis} />}
                         </td>
                       ))

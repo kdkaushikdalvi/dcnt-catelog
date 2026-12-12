@@ -105,7 +105,7 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
             <div style={{ position: 'absolute', left: 28, right: 28, bottom: 16, display: 'flex', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <div key={p.id} style={{ flex: 1, minWidth: 0, maxWidth, display: 'flex', justifyContent: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: 'rgba(4,22,44,0.7)', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 8px 18px -8px rgba(0,0,0,0.7)', whiteSpace: 'nowrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
                     <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{p.label || p.capacity}</span>
                     <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
                   </div>

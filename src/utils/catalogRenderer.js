@@ -40,8 +40,6 @@ export const SPEC_SECTIONS = [
       { key: 'chargeTemperature', label: 'Charge temperature range' },
       { key: 'dischargeTemperature', label: 'Discharge temperature range' },
       { key: 'storageTemperature', label: 'Storage temperature range' },
-      { key: 'operatingHumidity', label: 'Operating humidity' },
-      { key: 'storageSoc', label: 'Recommended storage SOC' },
       { key: 'maxAltitude', label: 'Maximum installation altitude' },
       { key: 'coolingMethod', label: 'Cooling method' },
       { key: 'derating', label: 'Temperature/altitude derating' },
@@ -55,11 +53,8 @@ export const SPEC_SECTIONS = [
       { key: 'weight', label: 'Weight' },
       { key: 'mountingMethod', label: 'Mounting method' },
       { key: 'installationOrientation', label: 'Installation orientation' },
-      { key: 'powerTerminals', label: 'Power terminals' },
       { key: 'communicationConnector', label: 'Communication connector' },
-      { key: 'enclosureMaterial', label: 'Enclosure material' },
       { key: 'ipRating', label: 'IP rating' },
-      { key: 'handlingProvision', label: 'Lifting/handling provision' },
     ],
   },
   {
@@ -129,6 +124,9 @@ export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
  * are unnumbered;
  * series pages are numbered 01, 02, … in sequence.
  */
+/** Categories laid out on one product page (image + table) instead of a 3-page series. */
+export const isSinglePage = (page) => Boolean(page.wallMount || page.rack);
+
 export function buildSheets(pages) {
   const sheets = [
     { id: 'cover', kind: 'cover' },
@@ -139,7 +137,7 @@ export function buildSheets(pages) {
   const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
-    if (page.wallMount) {
+    if (isSinglePage(page)) {
       no += 1;
       sheets.push({ id: `wall-mount-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
       return;
@@ -158,7 +156,7 @@ export function buildSheets(pages) {
 }
 
 /** Total of numbered pages, for "03 / 16" badges. */
-export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (page.wallMount ? 1 : SERIES_SHEETS), 0);
+export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (isSinglePage(page) ? 1 : SERIES_SHEETS), 0);
 
 export const padNo = (n) => String(n).padStart(2, '0');
 
@@ -175,11 +173,13 @@ export function getPageProducts(products, pageNumber, { includeInactive = false 
 }
 
 export function specValue(product, key, settings) {
+  if (key === 'warranty') return '3 Years';
+  if (key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') return '0.5C';
   const v = product.specs?.[key];
   return v != null && String(v).trim() !== '' ? String(v) : settings.missingValueText || 'Not Specified';
 }
 
-export const isSpecMissing = (product, key) => !String(product.specs?.[key] ?? '').trim();
+export const isSpecMissing = (product, key) => (key === 'warranty' || key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') ? false : !String(product.specs?.[key] ?? '').trim();
 
 export function missingSpecCount(product) {
   return SPEC_FIELDS.filter((f) => isSpecMissing(product, f.key)).length;

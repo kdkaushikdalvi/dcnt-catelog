@@ -74,9 +74,10 @@ input[type="range"] { accent-color: var(--color-navy-800); }
 }
 
 .interior-page [style*="rgba(4,22,44"] {
-  background: #EEF3F8 !important;
-  border-color: #D9E2EE !important;
-  box-shadow: none !important;
+  background: linear-gradient(135deg, #DCEBFA 0%, #F5F9FE 100%) !important;
+  color: #082B50 !important;
+  border-color: #8FB1D6 !important;
+  box-shadow: 0 5px 12px -8px rgba(8, 43, 80, 0.55) !important;
 }
 
 .interior-page [style*="rgba(255,255,255,0.14"] {
