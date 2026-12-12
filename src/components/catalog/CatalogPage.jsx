@@ -26,7 +26,7 @@ export default function CatalogPage({ sheet }) {
   if (sheet.kind === 'cover') content = <CoverPage cover={cover} settings={settings} pages={pages} products={products} />;
   else if (sheet.kind === 'index') content = <IndexPage pages={pages} products={products} settings={settings} />;
   else if (sheet.kind === 'about') content = <AboutPage settings={settings} />;
-  else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} />;
+  else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} part={sheet.part} />;
   else if (sheet.kind === 'home-storage') content = <HomeStoragePage settings={settings} />;
   else if (sheet.kind === 'home-view-villa') content = <HomeViewVillaPage settings={settings} />;
   else if (sheet.kind === 'home-view-apartment') content = <HomeViewApartmentPage settings={settings} />;

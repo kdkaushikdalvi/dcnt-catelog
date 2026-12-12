@@ -85,14 +85,14 @@ export default function DownloadButton() {
 
   return (
     <>
-      <div className="fixed right-6 top-6 z-50 flex flex-row-reverse items-center gap-2 print:hidden">
+      <div className="fixed right-6 bottom-16 z-50 flex flex-col-reverse items-center gap-2 print:hidden">
       <button
         type="button"
         onClick={clearCache}
         disabled={clearing || preparing}
         aria-label={clearing ? 'Refreshing' : 'Refresh'}
         title="Refresh"
-        className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-navy-950/90 text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        className="grid h-12 w-12 place-items-center rounded-full border border-white/30 shadow-lg transition cursor-pointer hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-70 bg-linear-to-br from-[#4A9BE8] to-[#1A5596] text-white shadow-[0_10px_20px_-8px_rgba(26,85,150,0.7)]"
       >
         {clearing ? <Loader2 size={20} className="animate-spin" /> : <RefreshCw size={20} />}
       </button>
@@ -102,7 +102,7 @@ export default function DownloadButton() {
         disabled={preparing}
         aria-label={preparing ? 'Preparing PDF' : 'Download PDF'}
         title={preparing ? (progress ? `Creating PDF… ${progress.done}/${progress.total}` : 'Preparing PDF…') : 'Download PDF'}
-        className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-navy-950/90 text-white shadow-lg backdrop-blur transition cursor-pointer hover:bg-navy-800 disabled:cursor-wait disabled:opacity-70"
+        className="grid h-12 w-12 place-items-center rounded-full border border-white/30 shadow-lg transition cursor-pointer hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-70 bg-linear-to-br from-[#FFD45C] to-[#FFB900] text-navy-950 shadow-[0_10px_20px_-8px_rgba(255,170,0,0.75)]"
       >
         {preparing ? <Loader2 size={20} className="animate-spin" /> : <Download size={20} strokeWidth={2.5} />}
       </button>

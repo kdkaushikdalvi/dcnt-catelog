@@ -89,7 +89,7 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
       aria-label="Scroll to top"
       title="Back to top"
       tabIndex={scrolled ? 0 : -1}
-      className={`fixed right-6 bottom-16 z-50 grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 bg-navy-950/90 text-brand-yellow shadow-lg backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:bg-navy-800 print:hidden ${scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+      className={`fixed right-6 bottom-44 z-50 grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/30 bg-linear-to-br from-[#FF9A3C] to-[#F26B0F] text-white shadow-[0_10px_20px_-8px_rgba(242,107,15,0.75)] hover:brightness-110 transition duration-200 hover:-translate-y-0.5 print:hidden ${scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
     >
       <ArrowUp size={20} strokeWidth={2.5} />
     </button>

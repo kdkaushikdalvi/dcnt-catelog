@@ -1,13 +1,26 @@
 import { BatteryCharging } from 'lucide-react';
 import { useImages } from '../../context/ImageContext';
-import { getPageProducts, pageTitle } from '../../utils/catalogRenderer';
+import { getPageProducts, isSinglePage, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { bundledBatteryImage } from '../../utils/assets';
 import { PageFooter, PageHeader } from './PageChrome';
 
-export default function OurProductsPage({ pages, products, settings }) {
+/** Split the product directory into three readable groups. */
+const isLowVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) < 100;
+const isMidVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) >= 100 && parseNumber(page.voltage) < 500;
+
+const PARTS = {
+  1: { label: 'Low Voltage Series', blurb: 'Lithium-ion battery packs for residential, telecom and small commercial storage.', match: isLowVoltage },
+  2: { label: 'High Voltage Series', blurb: 'High voltage battery systems for larger commercial and industrial applications.', match: isMidVoltage },
+  3: { label: 'Ultra High Voltage · Wall Mount · Rack', blurb: 'Specialized high-voltage strings, wall mount and rack battery systems.', match: (page) => !isLowVoltage(page) && !isMidVoltage(page) },
+};
+
+/** Product overview, split over two pages by content (see PARTS). */
+export default function OurProductsPage({ pages, products, settings, part = 1 }) {
   const { navy, yellow } = settings.colors;
   const { resolve } = useImages();
+  const { label, blurb, match } = PARTS[part] ?? PARTS[1];
   const series = [...pages]
+    .filter(match)
     .sort((a, b) => a.pageNumber - b.pageNumber)
     .map((page) => ({ page, title: pageTitle(page), models: getPageProducts(products, page.pageNumber) }));
 
@@ -15,30 +28,41 @@ export default function OurProductsPage({ pages, products, settings }) {
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
       <PageHeader settings={settings} label="Battery Energy Storage" badge="Our Products" />
 
-      <section style={{ position: 'relative', margin: '0 36px', minHeight: 175, flexShrink: 0, display: 'flex', alignItems: 'center', overflow: 'hidden', borderRadius: 20, padding: '24px 30px', color: '#FFFFFF', background: `radial-gradient(110% 100% at 85% 0%, #24589A 0%, ${navy} 50%, #041A33 100%)`, boxShadow: '0 26px 42px -26px rgba(8,43,80,0.6)' }}>
-        <div style={{ position: 'relative', maxWidth: 520 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: yellow }}>Belding Energy Storage</div>
-          <h1 style={{ margin: '7px 0 0', fontFamily: 'Montserrat, sans-serif', fontSize: 34, fontWeight: 800, lineHeight: 1.1, color: '#FFFFFF' }}>Our Products</h1>
-          <p style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.5, color: 'rgba(255,255,255,0.8)' }}>Lithium-ion battery systems across multiple voltage and capacity ranges.</p>
-          <div style={{ display: 'inline-flex', marginTop: 10, padding: '5px 9px', borderRadius: 999, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', color: yellow, fontSize: 8.5, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase' }}>Wall Mount Energy Storage</div>
+      {/* the "Our Products" header box only opens the first page */}
+      {part === 1 ? (
+        <section style={{ position: 'relative', margin: '0 36px', minHeight: 150, flexShrink: 0, display: 'flex', alignItems: 'center', overflow: 'hidden', padding: '20px 0 24px', color: navy, borderBottom: `4px solid ${yellow}` }}>
+          <div style={{ position: 'relative', maxWidth: 520 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: yellow }}>Belding Energy Storage</div>
+            <h1 style={{ margin: '7px 0 0', fontFamily: 'Montserrat, sans-serif', fontSize: 36, fontWeight: 800, lineHeight: 1.1, color: navy }}>Our Products</h1>
+            <p style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.5, color: '#52657A' }}>{blurb}</p>
+            <div style={{ display: 'inline-flex', marginTop: 10, padding: '4px 0', color: '#B87800', fontSize: 8.5, fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{label}</div>
+          </div>
+        </section>
+      ) : (
+        <div style={{ margin: '4px 36px 0', display: 'flex', alignItems: 'center', gap: 14 }}>
+          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: '#B57A00', whiteSpace: 'nowrap' }}>{label}</span>
+          <div style={{ flex: 1, height: 1, background: '#E1E8F1' }} />
         </div>
-      </section>
+      )}
 
-      <section style={{ margin: '18px 36px 0', flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: `repeat(${Math.ceil(series.length / 2)}, 1fr)`, gap: 12 }}>
+      <section style={{ margin: '14px 36px 0', flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: '1fr', gridTemplateRows: `repeat(${series.length}, 1fr)`, gap: 0 }}>
         {series.map(({ page, title, models }) => (
-          <article key={page.pageNumber} style={{ minWidth: 0, display: 'flex', flexDirection: 'column', padding: '10px 2px 4px', borderTop: '1px solid #E1E8F1' }}>
+          <article key={page.pageNumber} style={{ minWidth: 0, display: 'grid', gridTemplateColumns: '210px 1fr', alignItems: 'center', gap: 18, padding: '10px 0', borderBottom: '1px solid #D9E4EF' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
               <div style={{ width: 25, height: 25, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 8, color: yellow, background: navy }}>
                 <BatteryCharging size={14} strokeWidth={2.1} />
               </div>
-              <h2 style={{ flex: 1, minWidth: 0, margin: 0, fontFamily: 'Montserrat, sans-serif', fontSize: 15, lineHeight: 1.1, fontWeight: 800, color: navy }}>{title}</h2>
+              <div>
+                <div style={{ fontSize: 8, fontWeight: 800, letterSpacing: '0.16em', color: '#B87800' }}>SERIES {String(page.pageNumber).padStart(2, '0')}</div>
+                <h2 style={{ margin: '3px 0 0', fontFamily: 'Montserrat, sans-serif', fontSize: 15, lineHeight: 1.1, fontWeight: 800, color: navy }}>{title}</h2>
+              </div>
             </div>
-            <div style={{ flex: 1, minHeight: 0, marginTop: 5, display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 5 }}>
+            <div style={{ minHeight: 0, display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 10 }}>
               {models.map((model) => {
                 const image = resolve(model.image) || bundledBatteryImage(model.id);
                 return (
                   <figure key={model.id} style={{ flex: 1, minWidth: 0, margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
-                    {image && <img src={image} alt={model.name} style={{ flex: 1, minHeight: 0, width: '100%', maxHeight: 82, objectFit: 'contain', filter: 'drop-shadow(0 4px 5px rgba(8,43,80,0.2))' }} />}
+                    {image && <img src={image} alt={model.name} style={{ flex: 1, minHeight: 0, width: '100%', maxHeight: 150, objectFit: 'contain', filter: 'drop-shadow(0 4px 5px rgba(8,43,80,0.2))' }} />}
                     <figcaption style={{ maxWidth: '100%', overflow: 'hidden', padding: '2px 5px', borderRadius: 5, background: '#FFF5D9', color: '#7D5700', fontSize: 8, lineHeight: 1.2, fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{model.label || model.capacity}</figcaption>
                   </figure>
                 );

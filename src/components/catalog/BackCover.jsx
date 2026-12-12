@@ -1,6 +1,5 @@
 import BeldingLogo from '../BeldingLogo';
 import { bundledShape } from '../../utils/assets';
-import { byVoltage } from '../../utils/catalogRenderer';
 import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
 const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
@@ -9,8 +8,6 @@ const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.pn
 export default function BackCover({ cover, settings, pages = [], products = [] }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
-  const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
-  const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const hero = bundledShape('battery-tall');
   const rack = bundledShape('BLD-RACK-ANGLE');
   const year = cover.edition || new Date().getFullYear();
@@ -65,18 +62,6 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
         </div>
         <div style={{ marginTop: 12, fontSize: 12, fontWeight: 600, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)' }}>{cover.subtitle}</div>
 
-        {voltages.length > 0 && (
-          <div style={{ marginTop: 34, padding: '16px 22px', borderRadius: 16, background: 'linear-gradient(160deg, rgba(40,78,124,0.7) 0%, rgba(10,32,62,0.8) 100%)', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 18px 34px -18px rgba(0,0,0,0.7)' }}>
-            <div style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: '0.26em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
-              {voltages.length} Series · {modelCount} Models
-            </div>
-            <div style={{ marginTop: 10, display: 'flex', gap: 6, justifyContent: 'center' }}>
-              {voltages.map((v) => (
-                <span key={v} style={{ padding: '4px 9px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}>{v}</span>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* footer */}
