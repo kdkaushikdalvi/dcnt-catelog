@@ -3,7 +3,7 @@ import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
 import { SERIES_SHEETS, SPEC_SECTIONS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
-import { PerspectiveFloor, ReflectedImage } from './Scene3D';
+import { ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
 /** Title with the voltage split out so it can be set large. */
@@ -32,7 +32,7 @@ function HeroProduct({ product, settings, scale, maxWidth }) {
   return (
     <div style={{ flex: 1, minWidth: 0, maxWidth, height: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div style={{ width: `${s * 100}%`, height: `${s * 100}%` }}>
-        {src ? <ReflectedImage src={src} alt={product.name} /> : <BatteryImage product={product} settings={settings} />}
+        {src ? <ReflectedImage src={src} alt={product.name} reflection={0} /> : <BatteryImage product={product} settings={settings} />}
       </div>
     </div>
   );
@@ -44,7 +44,6 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
   const n = products.length;
   const { lead, rest } = splitTitle(page);
   const stats = [
-    { label: 'Models', value: String(n) },
     { label: 'Capacity', value: capacityRange(products) },
   ];
   const gap = Math.max(14, 40 - n * 6);
@@ -68,18 +67,14 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
           boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
       >
-        <div style={{ position: 'absolute', right: -10, top: -30, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 170, lineHeight: 1, letterSpacing: '-0.04em', color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.07)', whiteSpace: 'nowrap' }} aria-hidden>
-          {page.voltage}
-        </div>
         <div style={{ position: 'absolute', top: -120, left: 260, width: 70, height: 600, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
-        <PerspectiveFloor height={130} cell={36} glow={yellow} />
 
         {/* heading + stats, across the top */}
         <div style={{ position: 'absolute', left: 28, right: 28, top: 22, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
           <div>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Series {padNo(page.pageNumber - 1)}</div>
           {lead && (
-            <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.03em', color: yellow, textShadow: '0 1px 0 #D99A00, 0 2px 0 #C78C00, 0 3px 0 #B47F00, 0 4px 0 #9E6F00, 0 16px 26px rgba(0,0,0,0.45)' }}>
+            <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 0.95, letterSpacing: '-0.03em', color: yellow }}>
               {lead}
             </div>
           )}

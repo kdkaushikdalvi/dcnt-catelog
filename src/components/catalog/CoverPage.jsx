@@ -2,9 +2,7 @@ import BeldingLogo from '../BeldingLogo';
 import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.png';
 import { useImages } from '../../context/ImageContext';
 import { bundledCover } from '../../utils/assets';
-import { getIcon } from '../../utils/icons';
-import { byVoltage } from '../../utils/catalogRenderer';
-import { IconTile, PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
+import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
 const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
 
@@ -30,8 +28,6 @@ export default function CoverPage({ cover, settings, pages = [], products = [] }
 function DefaultCover({ cover, settings, pages, products }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
-  const voltages = [...new Set(pages.map((p) => p.voltage).filter(Boolean))].sort(byVoltage);
-  const modelCount = products.filter((p) => p.active && p.pageNumber).length;
   const edition = cover.edition || new Date().getFullYear();
 
   return (
@@ -85,41 +81,6 @@ function DefaultCover({ cover, settings, pages, products }) {
             <img src={coverMetalEnclosure} alt="Belding white metal enclosure battery" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.45))' }} />
           </div>
         </div>
-      </div>
-
-      {/* series range */}
-      {voltages.length > 0 && (
-        <div style={{ position: 'relative', margin: '0 52px', display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', whiteSpace: 'nowrap' }}>
-            {voltages.length} Series · {modelCount} Models
-          </span>
-          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.18)' }} />
-          <div style={{ display: 'flex', gap: 6 }}>
-            {voltages.map((v) => (
-              <span key={v} style={{ padding: '4px 9px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}>{v}</span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* highlight cards */}
-      <div style={{ position: 'relative', margin: '16px 52px 0', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-        {cover.highlights.slice(0, 4).map((h, i) => (
-          <div
-            key={i}
-            style={{
-              padding: '14px 14px 13px', borderRadius: 14,
-              background: 'linear-gradient(160deg, rgba(40,78,124,0.85) 0%, rgba(10,32,62,0.9) 100%)',
-              border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 14px 28px -14px rgba(0,0,0,0.6)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <IconTile Icon={getIcon(h.icon)} size={38} yellow={yellow} navy={navy} />
-              <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 20, fontWeight: 800, color: 'rgba(255,255,255,0.14)' }}>{String(i + 1).padStart(2, '0')}</span>
-            </div>
-            <div style={{ marginTop: 12, fontSize: 13, fontWeight: 700, lineHeight: 1.25 }}>{h.label}</div>
-          </div>
-        ))}
       </div>
 
       {/* footer */}

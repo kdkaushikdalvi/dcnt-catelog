@@ -1,6 +1,5 @@
 import { Building2, Factory, Network, PlugZap, ShieldCheck, Sun } from 'lucide-react';
 import { PageFooter, PageHeader } from './PageChrome';
-import { PerspectiveFloor } from './Scene3D';
 
 const USE_CASES = [
   { Icon: Sun, title: 'Renewable energy integration', text: 'Store surplus solar and wind generation, then dispatch it when renewable output falls or demand rises.' },
@@ -20,7 +19,6 @@ export default function ApplicationsPage({ settings }) {
 
       <section style={{ position: 'relative', margin: '0 36px', minHeight: 190, flexShrink: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', overflow: 'hidden', borderRadius: 22, padding: '28px 34px', color: '#FFFFFF', background: `radial-gradient(110% 130% at 90% 0%, #24589A 0%, ${navy} 52%, #041A33 100%)`, boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
         <div style={{ position: 'absolute', right: 20, top: 8, fontFamily: 'Montserrat, sans-serif', fontSize: 116, fontWeight: 800, lineHeight: 1, letterSpacing: '-0.06em', color: 'rgba(255,255,255,0.045)' }} aria-hidden>BESS</div>
-        <PerspectiveFloor height={90} cell={34} glow={yellow} />
         <div style={{ position: 'relative', maxWidth: 620 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: yellow }}>Flexible power. Practical impact.</div>
           <h1 style={{ margin: '10px 0 0', fontFamily: 'Montserrat, sans-serif', fontSize: 34, lineHeight: 1.12, fontWeight: 800, letterSpacing: '-0.025em' }}>Where to Use Belding<br />Energy Storage</h1>

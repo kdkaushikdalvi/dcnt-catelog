@@ -32,7 +32,6 @@ export default function OurProductsPage({ pages, products, settings }) {
                 <BatteryCharging size={14} strokeWidth={2.1} />
               </div>
               <h2 style={{ flex: 1, minWidth: 0, margin: 0, fontFamily: 'Montserrat, sans-serif', fontSize: 15, lineHeight: 1.1, fontWeight: 800, color: navy }}>{title}</h2>
-              <span style={{ flexShrink: 0, fontSize: 8, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#7B899A' }}>{models.length} {models.length === 1 ? 'model' : 'models'}</span>
             </div>
             <div style={{ flex: 1, minHeight: 0, marginTop: 5, display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 5 }}>
               {models.map((model) => {

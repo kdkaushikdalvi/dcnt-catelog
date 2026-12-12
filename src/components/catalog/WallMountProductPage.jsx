@@ -3,7 +3,7 @@ import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage } from '../../utils/assets';
 import { SPEC_SECTIONS, byVoltage, isSpecMissing, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
-import { PerspectiveFloor, ReflectedImage } from './Scene3D';
+import { ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
 /** "Wall Mount Battery" → lead "Wall Mount" (set large) + rest "Battery". */
@@ -31,7 +31,6 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
   const first = products[0];
   const image = first ? resolve(first.image) || bundledBatteryImage(first.id) : null;
   const stats = [
-    { label: 'Models', value: String(n) },
     { label: 'Voltage', value: voltageRange(products) },
     { label: 'Capacity', value: capacityRange(products) },
   ];
@@ -58,16 +57,12 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
           boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
       >
-        <div style={{ position: 'absolute', right: -10, top: -30, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 170, lineHeight: 1, letterSpacing: '-0.04em', color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.07)', whiteSpace: 'nowrap' }} aria-hidden>
-          WALL
-        </div>
         <div style={{ position: 'absolute', top: -120, left: 260, width: 70, height: 700, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
-        <PerspectiveFloor height={130} cell={36} glow={yellow} />
 
         {/* heading + stats */}
         <div style={{ position: 'absolute', left: 28, top: 24, width: 300 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>Wall Mount Series</div>
-          <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 46, lineHeight: 0.98, letterSpacing: '-0.03em', color: yellow, textShadow: '0 1px 0 #D99A00, 0 2px 0 #C78C00, 0 3px 0 #B47F00, 0 4px 0 #9E6F00, 0 16px 26px rgba(0,0,0,0.45)' }}>
+          <div style={{ marginTop: 6, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 46, lineHeight: 0.98, letterSpacing: '-0.03em', color: yellow }}>
             {lead}
           </div>
           {rest && <div style={{ marginTop: 8, fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 22, letterSpacing: '-0.01em' }}>{rest}</div>}

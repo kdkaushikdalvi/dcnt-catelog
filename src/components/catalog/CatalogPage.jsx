@@ -41,7 +41,7 @@ export default function CatalogPage({ sheet }) {
 
   return (
     <div
-      className="catalog-page"
+      className={`catalog-page ${sheet.kind !== 'cover' && sheet.kind !== 'back' ? 'interior-page' : ''}`}
       style={{
         position: 'relative', width: size.width, height: size.height, overflow: 'hidden', flexShrink: 0,
         background: settings.colors.background, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", color: '#14263D',

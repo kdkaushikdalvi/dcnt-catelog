@@ -60,3 +60,27 @@ body { @apply bg-slate-100 text-slate-800 antialiased; }
 @utility card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
 
 input[type="range"] { accent-color: var(--color-navy-800); }
+
+/* Keep the cover and back cover cinematic; use a calm light treatment inside. */
+.interior-page [style*="radial-gradient"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
+  color: #082B50 !important;
+  box-shadow: 0 14px 28px -24px rgba(8, 43, 80, 0.28) !important;
+}
+
+.interior-page [style*="radial-gradient"] * {
+  color: #082B50 !important;
+  text-shadow: none !important;
+}
+
+.interior-page [style*="rgba(4,22,44"] {
+  background: #EEF3F8 !important;
+  border-color: #D9E2EE !important;
+  box-shadow: none !important;
+}
+
+.interior-page [style*="rgba(255,255,255,0.14"] {
+  background: #F4F7FB !important;
+  border-color: #D9E2EE !important;
+  box-shadow: none !important;
+}
