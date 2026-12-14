@@ -135,7 +135,6 @@ export function buildSheets(pages) {
     { id: 'about', kind: 'about' },
     { id: 'our-products-1', kind: 'our-products', part: 1 },
     { id: 'our-products-2', kind: 'our-products', part: 2 },
-    { id: 'our-products-3', kind: 'our-products', part: 3 },
   ];
   const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;

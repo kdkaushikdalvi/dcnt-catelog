@@ -4,14 +4,13 @@ import { getPageProducts, isSinglePage, pageTitle, parseNumber } from '../../uti
 import { bundledBatteryImage } from '../../utils/assets';
 import { PageFooter, PageHeader } from './PageChrome';
 
-/** Split the product directory into three readable groups. */
+/** Split the product directory over two pages by voltage. */
 const isLowVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) < 100;
-const isMidVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) >= 100 && parseNumber(page.voltage) < 500;
+const isHighVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) >= 100;
 
 const PARTS = {
   1: { label: 'Low Voltage Series', blurb: 'Lithium-ion battery packs for residential, telecom and small commercial storage.', match: isLowVoltage },
-  2: { label: 'High Voltage Series', blurb: 'High voltage battery systems for larger commercial and industrial applications.', match: isMidVoltage },
-  3: { label: 'Ultra High Voltage Series', blurb: 'Specialized high-voltage battery strings.', match: (page) => !isSinglePage(page) && !isLowVoltage(page) && !isMidVoltage(page) },
+  2: { label: 'High Voltage Series', blurb: 'High voltage battery systems for larger commercial and industrial applications.', match: isHighVoltage },
 };
 
 /** Short caption prefix for wall mount / rack models shown inside their voltage series. */
