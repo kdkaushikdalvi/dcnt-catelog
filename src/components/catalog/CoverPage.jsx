@@ -44,33 +44,28 @@ function DefaultCover({ cover, settings, pages, products }) {
       <div style={{ position: 'absolute', top: -160, right: 140, width: 90, height: 900, transform: 'rotate(32deg)', background: `linear-gradient(180deg, ${yellow}40 0%, ${yellow}00 60%)` }} aria-hidden />
 
       {/* 3D floor under the hero */}
-      <PerspectiveFloor height={300} style={{ bottom: 205 }} />
+      <PerspectiveFloor height={300} style={{ bottom: 325 }} />
 
-      {/* top bar */}
-      <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '46px 52px 0' }}>
-        <BeldingLogo settings={brandSettings} variant="light" height={50} showTagline={false} />
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, textAlign: 'right', fontSize: 10.5, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
-          <div style={{ padding: '5px 14px', borderRadius: 999, color: yellow, background: 'rgba(3,19,38,0.88)', border: '1px solid rgba(255,185,0,0.55)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)', fontSize: 14, fontWeight: 800, letterSpacing: '0.1em' }}>Edition {edition}</div>
+      {/* top bar: logo on the left, catalog tab flush in the top-right corner */}
+      <div style={{ position: 'relative', height: 108, flexShrink: 0 }}>
+        <div style={{ position: 'absolute', left: 52, top: 46 }}>
+          <BeldingLogo settings={brandSettings} variant="light" height={44} showTagline={false} />
+        </div>
+        <div style={{ position: 'absolute', top: 0, right: 0, padding: '22px 52px 18px 30px', borderBottomLeftRadius: 14, background: 'rgba(2,12,26,0.9)', textAlign: 'right', textTransform: 'uppercase', fontFamily: 'Montserrat, sans-serif', lineHeight: 1 }}>
+          <div style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.3em', marginRight: '-0.3em', color: '#FFFFFF' }}>{cover.titleLine2}</div>
+          <div style={{ marginTop: 9, fontWeight: 700, fontSize: 11, letterSpacing: '0.3em', marginRight: '-0.3em', color: yellow }}>Edition {edition}</div>
         </div>
       </div>
 
       {/* title */}
       <div style={{ position: 'relative', padding: '70px 52px 0' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '6px 14px', borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-          <span style={{ width: 7, height: 7, borderRadius: 99, background: yellow, boxShadow: `0 0 10px ${yellow}` }} />
-          {cover.subtitle}
-        </div>
-        <h1 style={{ margin: '22px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 1.0, letterSpacing: '-0.02em', maxWidth: 620, textShadow: '0 1px 0 #0B2B52, 0 2px 0 #0A2849, 0 3px 0 #092441, 0 4px 0 #082038, 0 14px 30px rgba(0,0,0,0.45)' }}>
+        <h1 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 56, lineHeight: 1.0, letterSpacing: '-0.02em', maxWidth: 620, textShadow: '0 1px 0 #0B2B52, 0 2px 0 #0A2849, 0 3px 0 #092441, 0 4px 0 #082038, 0 14px 30px rgba(0,0,0,0.45)' }}>
           {cover.titleLine1}
         </h1>
-        <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ width: 54, height: 4, borderRadius: 2, background: yellow }} />
-          <span style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, fontSize: 22, letterSpacing: '0.32em', color: yellow }}>{cover.titleLine2}</span>
-        </div>
       </div>
 
       {/* hero: products on a lit podium */}
-      <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 18 }}>
+      <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 138 }}>
         <div style={{ position: 'relative', width: 700, height: '100%' }}>
           <Podium width={760} depth={150} thickness={28} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: -30 }} />
           {/* Products stand side by side on the podium's top face (bottom 58–208),
