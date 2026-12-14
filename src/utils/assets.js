@@ -26,13 +26,13 @@ const batteryByName = Object.fromEntries(
 /**
  * Shared product renders, used when no <productId>.png exists.
  * Keyed by the voltage code in the product ID (BLD-<code>-<capacity>).
- *   battery-slim    – long flat pack
+ *   battery-100     – long flat pack
  *   battery-compact – medium box
  *   battery-tall    – tall cube
  */
 const SERIES_IMAGE = {
-  128: 'battery-slim', // 12.8V
-  256: 'battery-slim', // 25.6V
+  128: 'battery-100', // 12.8V
+  256: 'battery-100', // 25.6V
   48: 'battery-compact', // 48V
   512: 'battery-compact', // 51.2V
   240: 'battery-tall', // 240V
@@ -49,10 +49,10 @@ export function bundledShape(name) {
 export function bundledBatteryImage(productId) {
   if (!productId) return null;
   if (batteryByName[productId]) return batteryByName[productId];
-  const capacity = productId.split('-').pop();
-  if (batteryByName[`battery-${capacity}`]) return batteryByName[`battery-${capacity}`];
   const code = productId.split('-')[1];
   // a category render, e.g. BLD-RACK.png for every BLD-RACK-… model
   if (batteryByName[`BLD-${code}`]) return batteryByName[`BLD-${code}`];
+  const capacity = productId.split('-').pop();
+  if (batteryByName[`battery-${capacity}`]) return batteryByName[`battery-${capacity}`];
   return batteryByName[SERIES_IMAGE[code]] ?? null;
 }
