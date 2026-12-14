@@ -1,6 +1,7 @@
 import BeldingLogo from '../BeldingLogo';
+import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.png';
 import { bundledShape } from '../../utils/assets';
-import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
+import { PerspectiveFloor, Podium } from './Scene3D';
 
 const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
 
@@ -8,7 +9,8 @@ const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.pn
 export default function BackCover({ cover, settings, pages = [], products = [] }) {
   const { navy, yellow } = settings.colors;
   const brandSettings = { ...settings, companyName: cover.brand || settings.companyName, tagline: cover.tagline };
-  const hero = bundledShape('battery-tall');
+  // same metal enclosure battery as the front cover
+  const hero = coverMetalEnclosure;
   const rack = bundledShape('BLD-RACK-ANGLE');
   const year = cover.edition || new Date().getFullYear();
 
@@ -38,7 +40,7 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
           <img src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" style={{ position: 'absolute', left: '6%', bottom: 52, width: '31%', height: '80%', objectFit: 'contain', filter: 'drop-shadow(0 12px 14px rgba(0,0,0,0.45))' }} />
           {hero && (
             <div style={{ position: 'absolute', left: '47%', right: '5%', bottom: 62, height: '68%' }}>
-              <ReflectedImage src={hero} alt="BELDING battery pack" reflection={0} />
+              <img src={hero} alt="Belding white metal enclosure battery" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.45))' }} />
             </div>
           )}
           {/* rack battery, front and centre on the podium */}
