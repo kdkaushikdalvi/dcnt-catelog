@@ -71,7 +71,6 @@ export const SPEC_SECTIONS = [
     id: 'performance', title: 'Performance and service life', icon: 'RefreshCw', sheet: 3,
     fields: [
       { key: 'cycleLife', label: 'Cycle life' },
-      { key: 'calendarLife', label: 'Calendar life' },
       { key: 'roundTripEfficiency', label: 'Round-trip efficiency' },
       { key: 'eolCriterion', label: 'End-of-life capacity criterion' },
       { key: 'recommendedDod', label: 'Recommended depth of discharge' },
@@ -173,7 +172,7 @@ export function getPageProducts(products, pageNumber, { includeInactive = false 
 }
 
 export function specValue(product, key, settings) {
-  if (key === 'warranty') return '3 Years';
+  if (key === 'warranty') return '3–4 Years';
   if (key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') return '0.5C';
   const v = product.specs?.[key];
   if (key === 'recommendedRate' && String(v).trim() === '0.5C / 0.5C') return '0.5C';
