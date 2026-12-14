@@ -39,6 +39,15 @@ export function Podium({ width = 560, depth = 120, thickness = 22, yellow = '#FF
   );
 }
 
+/** A product render standing on a cover podium, placed by its base (px within the hero). */
+export function HeroProduct({ src, alt, left, bottom, width, height, front = false }) {
+  return (
+    <div style={{ position: 'absolute', left, bottom, width, height, zIndex: front ? 2 : 1 }}>
+      <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,0.5))' }} />
+    </div>
+  );
+}
+
 /** A product render standing on the floor, with a faded mirror reflection. */
 export function ReflectedImage({ src, alt, reflection = 0.22, shadow = true }) {
   return (

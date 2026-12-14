@@ -2,7 +2,7 @@ import BeldingLogo from '../BeldingLogo';
 import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.png';
 import { useImages } from '../../context/ImageContext';
 import { bundledCover, bundledShape } from '../../utils/assets';
-import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
+import { HeroProduct, PerspectiveFloor, Podium } from './Scene3D';
 
 import WALL_MOUNT_IMAGE from '../../assets/batteries/BLD-WALL-512-100.png';
 const RACK_IMAGE = bundledShape('BLD-RACK-ANGLE');
@@ -72,21 +72,12 @@ function DefaultCover({ cover, settings, pages, products }) {
       {/* hero: products on a lit podium */}
       <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 18 }}>
         <div style={{ position: 'relative', width: 700, height: '100%' }}>
-          <Podium width={700} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: 0 }} />
-          {/* wall mount, standing tall at the back left */}
-          <div style={{ position: 'absolute', left: '13%', bottom: 76, width: '38%', height: '80%' }}>
-            <ReflectedImage src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" reflection={0} />
-          </div>
-          {/* white metal enclosure battery, in front on the right */}
-          <div style={{ position: 'absolute', left: '49%', bottom: 66, width: '38%', height: '52%' }}>
-            <img src={coverMetalEnclosure} alt="Belding white metal enclosure battery" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.45))' }} />
-          </div>
-          {/* rack battery, front and centre on the podium */}
-          {RACK_IMAGE && (
-            <div style={{ position: 'absolute', left: '27%', bottom: 34, width: '46%', height: '32%', zIndex: 2 }}>
-              <img src={RACK_IMAGE} alt="Belding rack battery" style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom', filter: 'drop-shadow(0 14px 16px rgba(0,0,0,0.5))' }} />
-            </div>
-          )}
+          <Podium width={760} depth={150} thickness={28} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: -30 }} />
+          {/* Products stand side by side on the podium's top face (bottom 58–208),
+              not overlapping, so each one shows in full. */}
+          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={0} bottom={112} width={220} height={300} />
+          {RACK_IMAGE && <HeroProduct src={RACK_IMAGE} alt="Belding rack battery" left={225} bottom={96} width={260} height={150} front />}
+          <HeroProduct src={coverMetalEnclosure} alt="Belding white metal enclosure battery" left={485} bottom={112} width={225} height={210} />
         </div>
       </div>
 
