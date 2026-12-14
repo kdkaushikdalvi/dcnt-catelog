@@ -11,8 +11,28 @@ const isMidVoltage = (page) => !isSinglePage(page) && parseNumber(page.voltage) 
 const PARTS = {
   1: { label: 'Low Voltage Series', blurb: 'Lithium-ion battery packs for residential, telecom and small commercial storage.', match: isLowVoltage },
   2: { label: 'High Voltage Series', blurb: 'High voltage battery systems for larger commercial and industrial applications.', match: isMidVoltage },
-  3: { label: 'Ultra High Voltage · Wall Mount · Rack', blurb: 'Specialized high-voltage strings, wall mount and rack battery systems.', match: (page) => !isLowVoltage(page) && !isMidVoltage(page) },
+  3: { label: 'Ultra High Voltage Series', blurb: 'Specialized high-voltage battery strings.', match: (page) => !isSinglePage(page) && !isLowVoltage(page) && !isMidVoltage(page) },
 };
+
+/** Short caption prefix for wall mount / rack models shown inside their voltage series. */
+const mountLabel = (page) => (page.wallMount ? 'Wall Mount' : 'Rack');
+
+/**
+ * A series' models, plus any wall mount / rack models of the same voltage,
+ * so those categories appear inside their battery series rather than as rows of their own.
+ */
+function seriesModels(pages, products, page) {
+  const voltage = parseNumber(page.voltage);
+  const extras = pages
+    .filter(isSinglePage)
+    .sort((a, b) => a.pageNumber - b.pageNumber)
+    .flatMap((single) => getPageProducts(products, single.pageNumber)
+      .filter((model) => parseNumber(model.voltage) === voltage)
+      .map((model) => ({ ...model, label: `${mountLabel(single)} ${model.capacity}` })));
+  // overview-only series (48V, 51.2V) show just their wall mount and rack models
+  const own = page.overviewOnly ? [] : getPageProducts(products, page.pageNumber);
+  return [...own, ...extras];
+}
 
 /** Product overview, split over two pages by content (see PARTS). */
 export default function OurProductsPage({ pages, products, settings, part = 1 }) {
@@ -22,7 +42,7 @@ export default function OurProductsPage({ pages, products, settings, part = 1 })
   const series = [...pages]
     .filter(match)
     .sort((a, b) => a.pageNumber - b.pageNumber)
-    .map((page) => ({ page, title: pageTitle(page), models: getPageProducts(products, page.pageNumber) }));
+    .map((page) => ({ page, title: pageTitle(page), models: seriesModels(pages, products, page) }));
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>

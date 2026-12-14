@@ -37,6 +37,7 @@
     {
       "pageNumber": 4,
       "voltage": "48V",
+      "overviewOnly": true,
       "capacities": [
         "100Ah",
         "200Ah"
@@ -51,6 +52,7 @@
     {
       "pageNumber": 5,
       "voltage": "51.2V",
+      "overviewOnly": true,
       "capacities": [
         "100Ah",
         "200Ah",

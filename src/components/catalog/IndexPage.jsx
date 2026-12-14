@@ -1,10 +1,10 @@
-import { buildSheets, getPageProducts, padNo, pageTitle } from '../../utils/catalogRenderer';
+import { buildSheets, getPageProducts, hasSeriesSheets, padNo, pageTitle } from '../../utils/catalogRenderer';
 import { capacityRange } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 
 /** Contents page: every series with its page range. */
 export default function IndexPage({ pages, products, settings }) {
-  const series = [...pages].sort((a, b) => a.pageNumber - b.pageNumber).map((page) => ({ page, list: getPageProducts(products, page.pageNumber) }));
+  const series = [...pages].filter(hasSeriesSheets).sort((a, b) => a.pageNumber - b.pageNumber).map((page) => ({ page, list: getPageProducts(products, page.pageNumber) }));
   const sheets = buildSheets(pages);
   const pagesOf = (pageNumber) => sheets.filter((s) => (s.kind === 'series' || s.kind === 'wall-mount') && s.pageNumber === pageNumber).map((s) => s.no);
 

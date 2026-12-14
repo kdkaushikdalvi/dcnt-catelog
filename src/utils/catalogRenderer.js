@@ -122,6 +122,12 @@ export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
 /** Categories laid out on one product page (image + table) instead of a 3-page series. */
 export const isSinglePage = (page) => Boolean(page.wallMount || page.rack);
 
+/**
+ * Series that get datasheet pages (tables). `overviewOnly` series (48V, 51.2V)
+ * only appear on Our Products, holding their wall mount and rack models.
+ */
+export const hasSeriesSheets = (page) => !isSinglePage(page) && !page.overviewOnly;
+
 export function buildSheets(pages) {
   const sheets = [
     { id: 'cover', kind: 'cover' },
@@ -134,11 +140,9 @@ export function buildSheets(pages) {
   const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
-    if (isSinglePage(page)) {
-      no += 1;
-      sheets.push({ id: `wall-mount-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
-      return;
-    }
+    // Wall mount / rack models and overview-only series appear on Our
+    // Products alone, so they get no datasheet pages of their own.
+    if (!hasSeriesSheets(page)) return;
     for (let part = 1; part <= SERIES_SHEETS; part += 1) {
       no += 1;
       sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
@@ -153,7 +157,7 @@ export function buildSheets(pages) {
 }
 
 /** Total of numbered pages, for "03 / 16" badges. */
-export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (isSinglePage(page) ? 1 : SERIES_SHEETS), 0);
+export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (hasSeriesSheets(page) ? SERIES_SHEETS : 0), 0);
 
 export const padNo = (n) => String(n).padStart(2, '0');
 
@@ -173,11 +177,11 @@ export function specValue(product, key, settings) {
   if (key === 'warranty') return '3 Years';
   if (key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') return '0.5C';
   const v = product.specs?.[key];
+  if (key === 'recommendedRate' && String(v).trim() === '0.5C / 0.5C') return '0.5C';
   return v != null && String(v).trim() !== '' ? String(v) : settings.missingValueText || 'Not Specified';
 }
 
 export const isSpecMissing = (product, key) => (key === 'warranty' || key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') ? false : !String(product.specs?.[key] ?? '').trim();
-  if (key === 'recommendedRate' && String(v).trim() === '0.5C / 0.5C') return '0.5C';
 
 export function missingSpecCount(product) {
   return SPEC_FIELDS.filter((f) => isSpecMissing(product, f.key)).length;
