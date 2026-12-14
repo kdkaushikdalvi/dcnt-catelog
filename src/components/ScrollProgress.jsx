@@ -1,17 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
+/** localStorage key for the last page the reader had in view. */
+const LAST_PAGE_KEY = 'belding-catalog:last-page';
+
 /**
  * Fixed footer that tracks how far the catalog has been scrolled: a progress
  * bar across the window, the page in view and the percentage read, plus a
  * floating button back to the top once the reader has scrolled down, and a
- * vertical page list on the right: click any number to jump to that page.
+ * vertical page list on the left: click any number to jump to that page.
+ * The page in view is remembered, so a reload opens straight at it.
  */
 export default function ScrollProgress({ scrollRef, sheetIds }) {
   const [progress, setProgress] = useState(0);
   const [current, setCurrent] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
+  // 'pending' until the saved page has been restored; nothing is saved before then
+  const restoredRef = useRef('pending');
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -30,10 +36,37 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
         if (sheet && sheet.getBoundingClientRect().top <= middle) index = i;
       });
       setCurrent(index);
+      if (restoredRef.current !== 'done') return;
+      try {
+        localStorage.setItem(LAST_PAGE_KEY, sheetIds[index]);
+      } catch {
+        /* storage unavailable: nothing to remember */
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // Once per load, jump straight to the page the reader last had in view.
+    // Page previews size themselves just after mount, so wait two frames for
+    // the layout to settle (a #page link in the URL takes priority).
+    let restoreFrame = 0;
+    if (restoredRef.current === 'pending') {
+      restoredRef.current = 'restoring';
+      restoreFrame = requestAnimationFrame(() => {
+        restoreFrame = requestAnimationFrame(() => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem(LAST_PAGE_KEY);
+          } catch {
+            /* storage unavailable */
+          }
+          const sheet = !window.location.hash && saved && sheetIds.includes(saved) ? document.getElementById(saved) : null;
+          if (sheet) el.scrollTop += sheet.getBoundingClientRect().top - el.getBoundingClientRect().top;
+          restoredRef.current = 'done';
+          update();
+        });
+      });
+    }
     update();
     el.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -41,6 +74,10 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
       el.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       if (frame) cancelAnimationFrame(frame);
+      if (restoreFrame) {
+        cancelAnimationFrame(restoreFrame);
+        if (restoredRef.current === 'restoring') restoredRef.current = 'pending';
+      }
     };
   }, [scrollRef, sheetIds]);
 

@@ -11,8 +11,6 @@ export const SPEC_SECTIONS = [
     id: 'identification', title: 'Product identification', icon: 'Tag', sheet: 1,
     fields: [
       { key: 'productName', label: 'Product name' },
-      { key: 'manufacturer', label: 'Manufacturer' },
-      { key: 'application', label: 'Application' },
       { key: 'nominalVoltage', label: 'Nominal voltage', emphasis: true },
       { key: 'ratedCapacity', label: 'Capacity', emphasis: true },
       { key: 'cellChemistry', label: 'Cell chemistry' },
@@ -26,9 +24,7 @@ export const SPEC_SECTIONS = [
       { key: 'operatingVoltageRange', label: 'Operating voltage range' },
       { key: 'maxChargeCurrent', label: 'Maximum continuous charge current' },
       { key: 'maxDischargeCurrent', label: 'Maximum continuous discharge current' },
-      { key: 'peakCurrent', label: 'Peak charge/discharge current and duration' },
       { key: 'recommendedRate', label: 'Recommended charge/discharge rate' },
-      { key: 'usableEnergy', label: 'Usable energy' },
       { key: 'maxPower', label: 'Maximum charge/discharge power' },
       { key: 'internalResistance', label: 'DC internal resistance' },
       { key: 'selfDischarge', label: 'Self-discharge' },
@@ -49,7 +45,7 @@ export const SPEC_SECTIONS = [
   {
     id: 'mechanical', title: 'Mechanical and installation data', icon: 'Ruler', sheet: 2,
     fields: [
-      { key: 'dimensions', label: 'Dimensions (L × W × H)' },
+      { key: 'dimensions', label: 'Dimensions (L × W × H) ±1 mm' },
       { key: 'weight', label: 'Weight' },
       { key: 'mountingMethod', label: 'Mounting method' },
       { key: 'installationOrientation', label: 'Installation orientation' },
@@ -92,7 +88,6 @@ export const SPEC_SECTIONS = [
       { key: 'safetyDataSheet', label: 'Safety data sheet' },
       { key: 'manual', label: 'Installation/operation manual' },
       { key: 'warranty', label: 'Warranty' },
-      { key: 'recyclingGuidance', label: 'Recycling guidance' },
     ],
   },
 ];
@@ -182,6 +177,7 @@ export function specValue(product, key, settings) {
 }
 
 export const isSpecMissing = (product, key) => (key === 'warranty' || key === 'maxChargeCurrent' || key === 'maxDischargeCurrent') ? false : !String(product.specs?.[key] ?? '').trim();
+  if (key === 'recommendedRate' && String(v).trim() === '0.5C / 0.5C') return '0.5C';
 
 export function missingSpecCount(product) {
   return SPEC_FIELDS.filter((f) => isSpecMissing(product, f.key)).length;
