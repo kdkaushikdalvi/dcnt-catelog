@@ -100,7 +100,7 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
     <nav
       ref={navRef}
       aria-label="Jump to page"
-      className="fixed left-6 top-6 bottom-16 z-40 flex flex-col justify-between gap-0.5 overflow-y-auto rounded-full border border-white/15 bg-navy-950/85 p-1.5 shadow-lg backdrop-blur scrollbar-none print:hidden"
+      className="fixed left-6 top-6 bottom-16 z-40 max-sm:hidden flex flex-col justify-between gap-0.5 overflow-y-auto rounded-full border border-white/15 bg-navy-950/85 p-1.5 shadow-lg backdrop-blur scrollbar-none print:hidden"
     >
       {sheetIds.map((id, i) => {
         const active = i === current;
@@ -126,7 +126,7 @@ export default function ScrollProgress({ scrollRef, sheetIds }) {
       aria-label="Scroll to top"
       title="Back to top"
       tabIndex={scrolled ? 0 : -1}
-      className={`fixed right-6 bottom-44 z-50 grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/30 bg-linear-to-br from-[#FF9A3C] to-[#F26B0F] text-white shadow-[0_10px_20px_-8px_rgba(242,107,15,0.75)] hover:brightness-110 transition duration-200 hover:-translate-y-0.5 print:hidden ${scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+      className={`fixed right-6 bottom-44 z-50 max-sm:hidden grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/30 bg-linear-to-br from-[#FF9A3C] to-[#F26B0F] text-white shadow-[0_10px_20px_-8px_rgba(242,107,15,0.75)] hover:brightness-110 transition duration-200 hover:-translate-y-0.5 print:hidden ${scrolled ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
     >
       <ArrowUp size={20} strokeWidth={2.5} />
     </button>

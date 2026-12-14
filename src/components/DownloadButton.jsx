@@ -85,7 +85,7 @@ export default function DownloadButton() {
 
   return (
     <>
-      <div className="fixed right-6 bottom-16 z-50 flex flex-col-reverse items-center gap-2 print:hidden">
+      <div className="fixed right-6 bottom-16 z-50 max-sm:hidden flex flex-col-reverse items-center gap-2 print:hidden">
       <button
         type="button"
         onClick={clearCache}
