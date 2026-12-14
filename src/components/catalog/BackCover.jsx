@@ -3,7 +3,7 @@ import coverMetalEnclosure from '../../assets/batteries/cover-metal-enclosure.pn
 import { bundledShape } from '../../utils/assets';
 import { PerspectiveFloor, Podium } from './Scene3D';
 
-const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
+import WALL_MOUNT_IMAGE from '../../assets/batteries/BLD-WALL-512-100.png';
 
 /** Closing page of the catalog. */
 export default function BackCover({ cover, settings, pages = [], products = [] }) {

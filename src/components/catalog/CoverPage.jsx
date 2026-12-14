@@ -4,7 +4,7 @@ import { useImages } from '../../context/ImageContext';
 import { bundledCover, bundledShape } from '../../utils/assets';
 import { PerspectiveFloor, Podium, ReflectedImage } from './Scene3D';
 
-const WALL_MOUNT_IMAGE = `${import.meta.env.BASE_URL}belding-energy-enclosure.png`;
+import WALL_MOUNT_IMAGE from '../../assets/batteries/BLD-WALL-512-100.png';
 const RACK_IMAGE = bundledShape('BLD-RACK-ANGLE');
 
 /**

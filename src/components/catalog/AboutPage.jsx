@@ -4,6 +4,9 @@ import { PageFooter, PageHeader } from './PageChrome';
 const INK = '#082B50';
 const MUTED = '#52657A';
 
+/** Shared style for the opening and closing quote marks, so both match. */
+const QUOTE_MARK = { fontFamily: 'Georgia, serif', fontStyle: 'normal', fontWeight: 700, fontSize: 20, lineHeight: 0, verticalAlign: '-0.25em' };
+
 /** Small uppercase label above a heading or block of text. */
 function Label({ children }) {
   return <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#B87800' }}>{children}</div>;
@@ -51,10 +54,16 @@ export default function AboutPage({ settings }) {
               >
                 <div style={{ position: 'relative', paddingLeft: 18 }}>
                   <div style={{ position: 'absolute', left: 0, top: 2, bottom: 2, width: 4, borderRadius: 4, background: yellow }} />
-                  <Label>{item.no} · Our</Label>
+                  <Label>Our</Label>
                   <div style={{ marginTop: 5, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '0.04em', textTransform: 'uppercase', color: navy }}>{item.word}</div>
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.75, color: MUTED }}>{item.text}</p>
+                <blockquote style={{ margin: 0 }}>
+                  <p style={{ margin: 0, fontFamily: 'Georgia, "Times New Roman", serif', fontStyle: 'italic', fontSize: 16, fontWeight: 400, lineHeight: 1.6, color: INK }}>
+                    <span aria-hidden style={{ ...QUOTE_MARK, color: yellow, marginRight: 3 }}>&ldquo;</span>
+                    {item.text}
+                    <span aria-hidden style={{ ...QUOTE_MARK, color: yellow, marginLeft: 3 }}>&rdquo;</span>
+                  </p>
+                </blockquote>
               </div>
             ))}
           </div>

@@ -45,7 +45,7 @@ export const SPEC_SECTIONS = [
   {
     id: 'mechanical', title: 'Mechanical and installation data', icon: 'Ruler', sheet: 2,
     fields: [
-      { key: 'dimensions', label: 'Dimensions (L × W × H) ±1 mm' },
+      { key: 'dimensions', label: 'Dimensions (L × W × H) (Tolerance: ±1 mm)' },
       { key: 'weight', label: 'Weight' },
       { key: 'mountingMethod', label: 'Mounting method' },
       { key: 'installationOrientation', label: 'Installation orientation' },

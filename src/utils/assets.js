@@ -23,25 +23,7 @@ const batteryByName = Object.fromEntries(
   Object.entries(batteryMods).map(([path, url]) => [path.split('/').pop().replace(/\.[^.]+$/, ''), url]),
 );
 
-/**
- * Shared product renders, used when no <productId>.png exists.
- * Keyed by the voltage code in the product ID (BLD-<code>-<capacity>).
- *   battery-100     – long flat pack
- *   battery-compact – medium box
- *   battery-tall    – tall cube
- */
-const SERIES_IMAGE = {
-  128: 'battery-100', // 12.8V
-  256: 'battery-100', // 25.6V
-  48: 'battery-compact', // 48V
-  512: 'battery-compact', // 51.2V
-  240: 'battery-tall', // 240V
-  348: 'battery-tall', // 348V
-  480: 'battery-tall', // 480V
-  672: 'battery-tall', // 672V
-};
-
-/** A shared render by name, e.g. 'battery-tall'. */
+/** A shared render by name, e.g. 'BLD-RACK-ANGLE'. */
 export function bundledShape(name) {
   return batteryByName[name] ?? null;
 }
@@ -50,9 +32,11 @@ export function bundledBatteryImage(productId) {
   if (!productId) return null;
   if (batteryByName[productId]) return batteryByName[productId];
   const code = productId.split('-')[1];
-  // a category render, e.g. BLD-RACK.png for every BLD-RACK-… model
+  // a category render for every BLD-<code>-… model: the full angled view
+  // (e.g. BLD-RACK-ANGLE.png) when there is one, else the front view (BLD-RACK.png)
+  if (batteryByName[`BLD-${code}-ANGLE`]) return batteryByName[`BLD-${code}-ANGLE`];
   if (batteryByName[`BLD-${code}`]) return batteryByName[`BLD-${code}`];
   const capacity = productId.split('-').pop();
   if (batteryByName[`battery-${capacity}`]) return batteryByName[`battery-${capacity}`];
-  return batteryByName[SERIES_IMAGE[code]] ?? null;
+  return null;
 }

@@ -5,7 +5,7 @@
  */
 
 /** Receding grid floor that gives a page its sense of depth. */
-export function PerspectiveFloor({ height = 260, color = 'rgba(255,255,255,0.16)', glow = '#FFB900', cell = 46, style }) {
+export function PerspectiveFloor({ height = 260, color = 'rgba(255,255,255,0.16)', cell = 46, style }) {
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height, perspective: 520, perspectiveOrigin: '50% 0%', overflow: 'hidden', pointerEvents: 'none', ...style }} aria-hidden>
       <div
@@ -18,9 +18,6 @@ export function PerspectiveFloor({ height = 260, color = 'rgba(255,255,255,0.16)
           maskImage: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
         }}
       />
-      {/* horizon glow */}
-      <div style={{ position: 'absolute', left: '10%', right: '10%', top: -1, height: 2, background: `linear-gradient(90deg, transparent, ${glow}, transparent)`, opacity: 0.85 }} />
-      <div style={{ position: 'absolute', left: '15%', right: '15%', top: -40, height: 80, background: `radial-gradient(ellipse at 50% 50%, ${glow}55 0%, transparent 70%)` }} />
     </div>
   );
 }
