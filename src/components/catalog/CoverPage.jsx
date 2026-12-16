@@ -47,24 +47,27 @@ function DefaultCover({ cover, settings, pages, products }) {
       {/* 3D floor under the hero */}
       <PerspectiveFloor height={300} style={{ bottom: 325 }} />
 
-      {/* top bar: logo on the left, catalog tab flush in the top-right corner */}
+      {/* top bar: logo on the left, catalog label on the right */}
       <div style={{ position: 'relative', height: 108, flexShrink: 0 }}>
         <div style={{ position: 'absolute', left: 52, top: 46 }}>
           <BeldingLogo settings={brandSettings} variant="light" height={44} showTagline={false} />
         </div>
-        {/* catalog tab: a solid yellow corner ribbon, title above, edition year below */}
-        <div
-          style={{
-            position: 'absolute', top: 0, right: 52, padding: '22px 22px 20px', textAlign: 'center',
-            background: yellow, color: navy, borderBottomLeftRadius: 4, borderBottomRightRadius: 4,
-            boxShadow: '0 16px 30px -14px rgba(0,0,0,0.55)',
-            textTransform: 'uppercase', fontFamily: 'Montserrat, sans-serif', lineHeight: 1,
-          }}
-        >
-          <div style={{ fontWeight: 800, fontSize: 10, letterSpacing: '0.3em', marginRight: '-0.3em', whiteSpace: 'nowrap' }}>{cover.titleLine2}</div>
-          <div style={{ width: 28, height: 2, background: navy, margin: '12px auto 10px' }} />
-          <div style={{ fontWeight: 600, fontSize: 8, letterSpacing: '0.4em', marginRight: '-0.4em', opacity: 0.75 }}>Edition</div>
-          <div style={{ marginTop: 4, fontWeight: 800, fontSize: 30, letterSpacing: '0.04em' }}>{edition}</div>
+        {/* catalog label: a yellow lead-in rule and light title, then the year in large gold-gradient type */}
+        <div style={{ position: 'absolute', top: 34, right: 52, textAlign: 'right', fontFamily: 'Montserrat, sans-serif', textTransform: 'uppercase', whiteSpace: 'nowrap', lineHeight: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12 }}>
+            <span style={{ width: 34, height: 2, borderRadius: 2, background: `linear-gradient(90deg, ${yellow}00 0%, ${yellow} 100%)` }} />
+            <span style={{ fontWeight: 300, fontSize: 15, letterSpacing: '0.38em', marginRight: '-0.38em', color: 'rgba(255,255,255,0.88)' }}>{cover.titleLine2}</span>
+          </div>
+          <div
+            style={{
+              marginTop: 8, fontWeight: 300, fontSize: 46, letterSpacing: '0.16em', marginRight: '-0.16em',
+              background: `linear-gradient(180deg, #FFE7A3 0%, ${yellow} 55%, #C98A12 100%)`,
+              WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+              filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.35))',
+            }}
+          >
+            {edition}
+          </div>
         </div>
       </div>
 
@@ -81,10 +84,11 @@ function DefaultCover({ cover, settings, pages, products }) {
           <Podium width={760} depth={150} thickness={28} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: -30 }} />
           {/* Products stand side by side on the podium's top face (bottom 58–208),
               not overlapping, so each one shows in full. */}
-          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={-10} bottom={112} width={175} height={245} />
-          {STACK_IMAGE && <HeroProduct src={STACK_IMAGE} alt="Belding rack mounted battery tower" left={170} bottom={112} width={190} height={310} />}
-          {RACK_IMAGE && <HeroProduct src={RACK_IMAGE} alt="Belding rack battery" left={365} bottom={96} width={190} height={110} front />}
-          <HeroProduct src={coverMetalEnclosure} alt="Belding white metal enclosure battery" left={560} bottom={112} width={160} height={160} />
+          {/* shortest to tallest, left to right: rack, enclosure, wall mount, tower */}
+          {RACK_IMAGE && <HeroProduct src={RACK_IMAGE} alt="Belding rack battery" left={-10} bottom={96} width={190} height={110} front />}
+          <HeroProduct src={coverMetalEnclosure} alt="Belding white metal enclosure battery" left={185} bottom={112} width={160} height={160} />
+          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={350} bottom={112} width={175} height={245} />
+          {STACK_IMAGE && <HeroProduct src={STACK_IMAGE} alt="Belding rack mounted battery tower" left={530} bottom={112} width={190} height={310} />}
         </div>
       </div>
 

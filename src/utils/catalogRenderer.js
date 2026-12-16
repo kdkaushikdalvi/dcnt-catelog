@@ -130,27 +130,46 @@ export const hasSeriesSheets = (page) => !isSinglePage(page) && !page.overviewOn
 /** Categories with one numbered catalog page of their own (image + spec table). */
 export const hasOwnPage = (page) => Boolean(page.rackMounted || page.cabinet);
 
-/** Numbered pages a category takes up. */
-const sheetCount = (page) => (hasSeriesSheets(page) ? SERIES_SHEETS + 1 : hasOwnPage(page) ? 1 : 0);
-
-export function buildSheets(pages) {
+/**
+ * The catalog in print order. With `products`, pages that would be empty are
+ * left out: a series or category with no active models, and a category's
+ * datasheet part where no model has any of that part's rows filled in.
+ */
+export function buildSheets(pages, products = null) {
+  const active = (page) => !products || products.some((p) => p.active && p.pageNumber === page.pageNumber);
+  const partHasRows = (page, part) => !products || SPEC_SECTIONS.some((s) => s.sheet === part
+    && s.fields.some((f) => products.some((p) => p.active && p.pageNumber === page.pageNumber && !isSpecMissing(p, f.key))));
   const sheets = [
     { id: 'cover', kind: 'cover' },
     { id: 'index', kind: 'index' },
     { id: 'about', kind: 'about' },
   ];
-  // Our Products: one page per battery series (wall mount / rack models sit inside theirs)
-  [...pages].filter((p) => !isSinglePage(p)).sort((a, b) => a.pageNumber - b.pageNumber).forEach((page, i) => {
-    sheets.push({ id: `our-products-${page.pageNumber}`, kind: 'our-products', pageNumber: page.pageNumber, first: i === 0 });
+  // Our Products: one page per battery series (wall mount / rack models sit inside theirs);
+  // neighbouring series with the same `ourProductsGroup` share a page
+  const groups = [];
+  [...pages].filter((p) => !isSinglePage(p) && (p.overviewOnly || active(p))).sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
+    const last = groups[groups.length - 1];
+    if (page.ourProductsGroup && last?.key === page.ourProductsGroup) last.pageNumbers.push(page.pageNumber);
+    else groups.push({ key: page.ourProductsGroup, pageNumbers: [page.pageNumber] });
+  });
+  groups.forEach(({ pageNumbers }, i) => {
+    sheets.push({ id: `our-products-${pageNumbers.join('-')}`, kind: 'our-products', pageNumbers, first: i === 0 });
   });
   const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
     // Wall mount / rack models and overview-only series appear on Our
     // Products alone, so they get no datasheet pages of their own.
+    if (!active(page)) return; // nothing to show: no page at all
     if (hasOwnPage(page)) {
+      // rack mounted battery / cabinet: an image page, then the datasheet parts (filled rows only)
       no += 1;
       sheets.push({ id: `category-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
+      for (let part = 1; part <= SERIES_SHEETS; part += 1) {
+        if (!partHasRows(page, part)) continue;
+        no += 1;
+        sheets.push({ id: `category-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no, hideEmpty: true });
+      }
       return;
     }
     if (!hasSeriesSheets(page)) return;
@@ -169,9 +188,29 @@ export function buildSheets(pages) {
 }
 
 /** Total of numbered pages, for "03 / 16" badges. */
-export const numberedPageCount = (pages) => pages.reduce((count, page) => count + sheetCount(page), 0);
+export const numberedPageCount = (pages, products = null) => buildSheets(pages, products).filter((s) => s.no).length;
 
 export const padNo = (n) => String(n).padStart(2, '0');
+
+/**
+ * Models that show the same picture are drawn once, captioned with all of
+ * them: the 240V 200Ah and 314Ah racks become one image labelled "200Ah / 314Ah".
+ * `items` are { product, src }; returns the same shape with merged products.
+ */
+export function mergeSameImage(items) {
+  const out = [];
+  items.forEach(({ product, src }) => {
+    const prev = out.find((o) => src && o.src === src);
+    if (!prev) { out.push({ product, src, list: [product] }); return; }
+    prev.list.push(product);
+    prev.product = {
+      ...prev.list[0],
+      id: prev.list.map((p) => p.id).join(' / '),
+      label: prev.list.map((p) => p.label || p.capacity).join(' / '),
+    };
+  });
+  return out.map(({ product, src }) => ({ product, src }));
+}
 
 export const pageTitle = (page) => page.title?.trim() || `${page.voltage} Battery Series`;
 

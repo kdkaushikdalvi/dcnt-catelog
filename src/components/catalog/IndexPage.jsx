@@ -4,9 +4,10 @@ import { PageFooter, PageHeader } from './PageChrome';
 
 /** Contents page: every series with its page range. */
 export default function IndexPage({ pages, products, settings }) {
-  const series = [...pages].filter((p) => hasSeriesSheets(p) || hasOwnPage(p)).sort((a, b) => a.pageNumber - b.pageNumber).map((page) => ({ page, list: getPageProducts(products, page.pageNumber) }));
-  const sheets = buildSheets(pages);
+  const sheets = buildSheets(pages, products);
   const pagesOf = (pageNumber) => sheets.filter((s) => (s.kind === 'series' || s.kind === 'wall-mount') && s.pageNumber === pageNumber).map((s) => s.no);
+  // series left out of the catalog (no active models) are left out of Contents too
+  const series = [...pages].filter((p) => (hasSeriesSheets(p) || hasOwnPage(p)) && pagesOf(p.pageNumber).length).sort((a, b) => a.pageNumber - b.pageNumber).map((page) => ({ page, list: getPageProducts(products, page.pageNumber) }));
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: '#FFFFFF', color: '#111111' }}>

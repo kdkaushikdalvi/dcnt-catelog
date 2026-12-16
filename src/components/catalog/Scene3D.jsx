@@ -51,7 +51,7 @@ export function HeroProduct({ src, alt, left, bottom, width, height, front = fal
 /** A product render standing on the floor, with a faded mirror reflection. */
 export function ReflectedImage({ src, alt, reflection = 0.22, shadow = true }) {
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
+    <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
       <img
         src={src}
         alt={alt}

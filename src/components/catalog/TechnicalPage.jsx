@@ -1,9 +1,10 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import BatteryImage from '../BatteryImage';
 import { useImages } from '../../context/ImageContext';
 import { bundledBatteryImage, bundledShape } from '../../utils/assets';
-import { SERIES_SHEETS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { SERIES_SHEETS, mergeSameImage, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { ReflectedImage } from './Scene3D';
-import { PageFooter, PageHeader } from './PageChrome';
+import { PageFooter, PageHeader, SectionTitle } from './PageChrome';
 
 /** Title with the voltage split out so it can be set large. */
 function splitTitle(page) {
@@ -24,16 +25,75 @@ export function capacityRange(products) {
   return lo === hi ? `${lo}Ah` : `${lo}–${hi}Ah`;
 }
 
-function HeroProduct({ product, settings, scale, maxWidth, override }) {
-  const { resolve } = useImages();
-  // an uploaded image wins; then the series render (page.assets); then the bundled default
-  const src = resolve(product.image) || override || bundledBatteryImage(product.id);
+/** Width ÷ height of each image once loaded (1 until then). */
+function useAspects(srcs) {
+  const [aspects, setAspects] = useState({});
+  const key = srcs.join('|');
+  useEffect(() => {
+    srcs.filter(Boolean).forEach((src) => {
+      const img = new Image();
+      img.onload = () => setAspects((a) => ({ ...a, [src]: img.naturalWidth / img.naturalHeight }));
+      img.src = src;
+    });
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return srcs.map((src) => aspects[src] ?? 1);
+}
+
+/** Size of the box the products sit in. */
+function useBoxSize() {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ w: 660, h: 600 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const update = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, size];
+}
+
+const PILL_SPACE = 44; // model pill under each picture, plus its gap
+
+/**
+ * Side by side or stacked: whichever shows the pictures larger. Wide packs
+ * (12.8V, 25.6V) stack one above the other; tall racks stand side by side.
+ */
+function chooseVertical(aspects, { w, h }, gap) {
+  const n = aspects.length;
+  if (n < 2) return false;
+  const area = (cellW, cellH) => aspects.reduce((sum, a) => {
+    const width = Math.min(cellW, Math.max(cellH, 0) * a);
+    return sum + (width * width) / a;
+  }, 0);
+  const row = area((w - gap * (n - 1)) / n, h - PILL_SPACE);
+  const column = area(w, (h - gap * (n - 1)) / n - PILL_SPACE);
+  return column > row;
+}
+
+function ModelPill({ product, navy, yellow }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{product.label || product.capacity}</span>
+      <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{product.id}</span>
+    </div>
+  );
+}
+
+/** One model: its picture, centred and as large as its cell allows, with its pill underneath. */
+function HeroProduct({ product, src, settings, scale, maxWidth }) {
+  const { navy, yellow } = settings.colors;
   const s = Math.min(1, scale * ((product.imageScale ?? 100) / 100));
   return (
-    <div style={{ flex: 1, minWidth: 0, maxWidth, height: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-      <div style={{ width: `${s * 100}%`, height: `${s * 100}%` }}>
-        {src ? <ReflectedImage src={src} alt={product.name} reflection={0} /> : <BatteryImage product={product} settings={settings} />}
+    <div style={{ flex: 1, minWidth: 0, minHeight: 0, maxWidth, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+      <div style={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ width: `${s * 100}%`, height: `${s * 100}%` }}>
+          {src ? <ReflectedImage src={src} alt={product.name} reflection={0} /> : <BatteryImage product={product} settings={settings} />}
+        </div>
       </div>
+      <ModelPill product={product} navy={navy} yellow={yellow} />
     </div>
   );
 }
@@ -47,9 +107,17 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
     { label: 'Capacity', value: capacityRange(products) },
   ];
   const gap = Math.max(14, 40 - n * 6);
-  const maxWidth = n === 1 ? 420 : n === 2 ? 300 : undefined;
+  const { resolve } = useImages();
   // a series can name its own render, e.g. the rack mounted tower for 672V
   const seriesImage = (page.assets ?? []).map(bundledShape).find(Boolean);
+  // an uploaded image wins; then the series render (page.assets); then the bundled default
+  // models sharing one picture are shown once, captioned with all of them
+  const items = mergeSameImage(products.map((p) => ({ product: p, src: resolve(p.image) || seriesImage || bundledBatteryImage(p.id) })));
+  const srcs = items.map((it) => it.src);
+  const aspects = useAspects(srcs);
+  const [boxRef, box] = useBoxSize();
+  const vertical = chooseVertical(aspects, box, gap);
+  const maxWidth = vertical ? undefined : n === 1 ? 460 : undefined;
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
@@ -59,6 +127,8 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
         badge={settings.showPageNumbers ? padNo(pageNo) : null}
         badgeTotal={totalPages ? padNo(totalPages) : null}
       />
+
+      <CenterTitle settings={settings} />
 
       {/* ---------- HERO STAGE ---------- */}
       <section
@@ -97,23 +167,11 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
             No active products are assigned to this page.
           </div>
         ) : (
-          <>
-            <div style={{ position: 'absolute', left: 28, right: 28, top: 190, bottom: 70, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
-              {products.map((p) => (
-                <HeroProduct key={p.id} product={p} settings={settings} maxWidth={maxWidth} override={seriesImage} scale={(page.imageScale ?? 100) / 100} />
-              ))}
-            </div>
-            <div style={{ position: 'absolute', left: 28, right: 28, bottom: 24, display: 'flex', justifyContent: 'center', gap }}>
-              {products.map((p) => (
-                <div key={p.id} style={{ flex: 1, minWidth: 0, maxWidth, display: 'flex', justifyContent: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
-                    <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{p.label || p.capacity}</span>
-                    <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
+          <div ref={boxRef} style={{ position: 'absolute', left: 28, right: 28, top: 190, bottom: 24, display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'stretch', justifyContent: 'center', gap }}>
+            {items.map(({ product: p, src }) => (
+              <HeroProduct key={p.id} product={p} src={src} settings={settings} maxWidth={maxWidth} scale={(page.imageScale ?? 100) / 100} />
+            ))}
+          </div>
         )}
       </section>
 
@@ -123,13 +181,12 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
   );
 }
 
+/** Centred section title over a product picture page: ── TECHNICAL SPECIFICATIONS ── */
+export function CenterTitle({ settings, children = 'Technical Specifications' }) {
+  return <SectionTitle settings={settings} title={children} style={{ margin: '0 36px 14px' }} />;
+}
+
 /** "Technical specifications" heading with the part marker. */
-export function SpecHeading({ navy, part }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 8 }}>
-      <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 14, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Technical Specifications</h2>
-      <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
-      <span style={{ fontSize: 9.5, fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8592A3' }}>Part {part} of {SERIES_SHEETS}</span>
-    </div>
-  );
+export function SpecHeading({ settings, part }) {
+  return <SectionTitle settings={settings} title="Technical Specifications" note={part ? `Part ${part} / ${SERIES_SHEETS}` : null} style={{ marginBottom: 12 }} />;
 }

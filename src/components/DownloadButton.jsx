@@ -23,7 +23,7 @@ const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => res
  * into a PDF, one catalog page per sheet, which downloads straight away.
  */
 export default function DownloadButton() {
-  const { pages, cover, settings } = useCatalog();
+  const { pages, products, cover, settings } = useCatalog();
   const [preparing, setPreparing] = useState(false);
   const [progress, setProgress] = useState(null);
   const [clearing, setClearing] = useState(false);
@@ -111,7 +111,7 @@ export default function DownloadButton() {
       {preparing &&
         createPortal(
           <div id="render-stage" aria-hidden>
-            {buildSheets(pages).map((sheet) => (
+            {buildSheets(pages, products).map((sheet) => (
               <div key={sheet.id} className="render-stage-sheet">
                 <CatalogPage sheet={sheet} />
               </div>

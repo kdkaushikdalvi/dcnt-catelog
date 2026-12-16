@@ -1,12 +1,17 @@
 import SpecificationTable from '../SpecificationTable';
-import { SPEC_SECTIONS, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
+import { SPEC_SECTIONS, isSpecMissing, padNo, pageSubtitle, pageTitle } from '../../utils/catalogRenderer';
 import { SpecHeading } from './TechnicalPage';
 import { PageFooter, PageHeader } from './PageChrome';
 
 /** Follow-on page of a series: its datasheet sections. */
-export default function DatasheetPage({ page, products, settings, part, pageNo, totalPages }) {
+export default function DatasheetPage({ page, products, settings, part, pageNo, totalPages, hideEmpty = false }) {
   const { navy, yellow } = settings.colors;
-  const sections = SPEC_SECTIONS.filter((s) => s.sheet === part);
+  // with hideEmpty, only rows at least one model has filled in (sections left empty are dropped)
+  const sections = SPEC_SECTIONS.filter((s) => s.sheet === part)
+    .map((s) => (hideEmpty ? { ...s, fields: s.fields.filter((f) => products.some((p) => !isSpecMissing(p, f.key))) } : s))
+    .filter((s) => s.fields.length > 0);
+  // many models (e.g. five rack mounted systems): narrow columns, so a tighter header
+  const compact = products.length > 3;
   const rowCount = sections.reduce((n, s) => n + s.fields.length, 0);
   // spread the rows over the page when a part has fewer of them
   const rowHeight = Math.min(34, Math.max(24, Math.floor(690 / Math.max(rowCount, 1))));
@@ -42,17 +47,17 @@ export default function DatasheetPage({ page, products, settings, part, pageNo, 
       </section>
 
       {/* specifications (part 2) */}
-      {products.length > 0 ? (
+      {products.length > 0 && sections.length > 0 ? (
         <section style={{ margin: '14px 36px 16px', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-          <SpecHeading navy={navy} part={part} />
+          <SpecHeading settings={settings} part={part} />
           {/* the table stretches to the footer, so short parts use the whole page */}
           <div style={{ flex: 1, minHeight: 0 }}>
-            <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={rowHeight} fill />
+            <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={rowHeight} fill compact={compact} fontSize={compact ? 12 : 13} firstColWidth={compact ? 34 : 44} />
           </div>
         </section>
       ) : (
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#8592A3', fontStyle: 'italic', fontSize: 14 }}>
-          No active products are assigned to this series.
+          {products.length ? 'No specifications listed for this part yet.' : 'No active products are assigned to this series.'}
         </div>
       )}
 

@@ -40,10 +40,11 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
           <Podium width={680} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: -40 }} />
           {/* Products stand side by side on the podium's top face (bottom 54–184),
               not overlapping, so each one shows in full. Same order as the front cover. */}
-          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={-25} bottom={100} width={150} height={210} />
-          {stack && <HeroProduct src={stack} alt="Belding rack mounted battery tower" left={130} bottom={100} width={160} height={262} />}
-          {rack && <HeroProduct src={rack} alt="Belding rack battery" left={295} bottom={86} width={170} height={100} front />}
-          {hero && <HeroProduct src={hero} alt="Belding white metal enclosure battery" left={470} bottom={100} width={160} height={150} />}
+          {/* shortest to tallest, left to right: rack, enclosure, wall mount, tower */}
+          {rack && <HeroProduct src={rack} alt="Belding rack battery" left={-25} bottom={86} width={170} height={100} front />}
+          {hero && <HeroProduct src={hero} alt="Belding white metal enclosure battery" left={150} bottom={100} width={160} height={150} />}
+          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={315} bottom={100} width={150} height={210} />
+          {stack && <HeroProduct src={stack} alt="Belding rack mounted battery tower" left={470} bottom={100} width={160} height={262} />}
         </div>
       </div>
 

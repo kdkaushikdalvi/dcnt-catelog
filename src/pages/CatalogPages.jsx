@@ -7,8 +7,8 @@ import { buildSheets } from '../utils/catalogRenderer';
 
 /** Every catalog page in print order, shown one below the other. */
 export default function CatalogPages() {
-  const { pages } = useCatalog();
-  const sheets = buildSheets(pages);
+  const { pages, products } = useCatalog();
+  const sheets = buildSheets(pages, products);
   const scrollRef = useRef(null);
   const idKey = sheets.map((sheet) => sheet.id).join('|');
   const sheetIds = useMemo(() => idKey.split('|'), [idKey]);

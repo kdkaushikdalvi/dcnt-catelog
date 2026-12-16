@@ -32,3 +32,35 @@ export function PageFooter({ settings }) {
     </footer>
   );
 }
+
+/**
+ * Centred section title on a navy pill, with fading rules on both sides:
+ * ──── [ ◆ TECHNICAL SPECIFICATIONS · PART 1 / 3 ] ────
+ * Used for "Our Products" and "Technical Specifications".
+ */
+export function SectionTitle({ settings, title, note, as: Tag = 'h2', style }) {
+  const { navy, yellow } = settings.colors;
+  const rule = (dir) => ({ flex: 1, height: 2, borderRadius: 2, background: `linear-gradient(${dir}, ${yellow}00 0%, ${yellow}AA 100%)` });
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexShrink: 0, ...style }}>
+      <div style={rule('90deg')} />
+      <div
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderRadius: 999, whiteSpace: 'nowrap',
+          background: `linear-gradient(135deg, #1F548F 0%, ${navy} 55%, #041A33 100%)`,
+          boxShadow: '0 12px 24px -14px rgba(8,43,80,0.7), inset 0 1px 0 rgba(255,255,255,0.18)',
+        }}
+      >
+        <span style={{ width: 7, height: 7, transform: 'rotate(45deg)', background: yellow, flexShrink: 0 }} />
+        <Tag style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 15, letterSpacing: '0.18em', marginRight: '-0.18em', textTransform: 'uppercase', color: '#FFFFFF', lineHeight: 1 }}>{title}</Tag>
+        {note && (
+          <>
+            <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.3)' }} />
+            <span style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: yellow, lineHeight: 1 }}>{note}</span>
+          </>
+        )}
+      </div>
+      <div style={rule('270deg')} />
+    </div>
+  );
+}
