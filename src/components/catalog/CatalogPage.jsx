@@ -26,7 +26,7 @@ export default function CatalogPage({ sheet }) {
   if (sheet.kind === 'cover') content = <CoverPage cover={cover} settings={settings} pages={pages} products={products} />;
   else if (sheet.kind === 'index') content = <IndexPage pages={pages} products={products} settings={settings} />;
   else if (sheet.kind === 'about') content = <AboutPage settings={settings} />;
-  else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} part={sheet.part} />;
+  else if (sheet.kind === 'our-products') content = <OurProductsPage pages={pages} products={products} settings={settings} pageNumber={sheet.pageNumber} first={sheet.first} />;
   else if (sheet.kind === 'home-storage') content = <HomeStoragePage settings={settings} />;
   else if (sheet.kind === 'home-view-villa') content = <HomeViewVillaPage settings={settings} />;
   else if (sheet.kind === 'home-view-apartment') content = <HomeViewApartmentPage settings={settings} />;
@@ -34,7 +34,8 @@ export default function CatalogPage({ sheet }) {
   else if (sheet.kind === 'back') content = <BackCover cover={cover} settings={settings} pages={pages} products={products} />;
   else if (page) {
     const list = getPageProducts(products, page.pageNumber);
-    content = sheet.part === 1
+    // part 0: the series' product image page; then its datasheet parts
+    content = sheet.part === 0
       ? <TechnicalPage page={page} products={list} settings={settings} pageNo={sheet.no} totalPages={total} />
       : <DatasheetPage page={page} products={list} settings={settings} part={sheet.part} pageNo={sheet.no} totalPages={total} />;
   }

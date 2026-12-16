@@ -25,7 +25,7 @@ export default function IndexPage({ pages, products, settings }) {
             const nums = pagesOf(page.pageNumber);
             const range = nums.length > 1 ? `${padNo(nums[0])}–${padNo(nums[nums.length - 1])}` : padNo(nums[0] ?? 0);
             return (
-              <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'baseline', gap: 14, padding: '13px 0', borderTop: i ? '1px solid #E5E5E5' : 'none' }}>
+              <div key={page.pageNumber} style={{ display: 'flex', alignItems: 'baseline', gap: 14, padding: '13px 0', borderTop: i ? '1px solid #E5E5E5' : 'none', borderBottom: i === series.length - 1 ? '1px solid #E5E5E5' : 'none' }}>
                 <span style={{ width: 26, flexShrink: 0, fontFamily: 'Montserrat, sans-serif', fontSize: 13, fontWeight: 700, color: '#999999' }}>{no}</span>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 17, fontWeight: 700, whiteSpace: 'nowrap' }}>{pageTitle(page)}</div>

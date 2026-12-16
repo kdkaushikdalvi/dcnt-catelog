@@ -12,6 +12,7 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
   // same metal enclosure battery as the front cover
   const hero = coverMetalEnclosure;
   const rack = bundledShape('BLD-RACK-ANGLE');
+  const stack = bundledShape('BLD-STACK');
   const year = cover.edition || new Date().getFullYear();
 
   return (
@@ -39,9 +40,10 @@ export default function BackCover({ cover, settings, pages = [], products = [] }
           <Podium width={680} depth={130} thickness={24} yellow={yellow} style={{ position: 'absolute', bottom: 0, left: -40 }} />
           {/* Products stand side by side on the podium's top face (bottom 54–184),
               not overlapping, so each one shows in full. Same order as the front cover. */}
-          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={-15} bottom={100} width={190} height={260} />
-          {rack && <HeroProduct src={rack} alt="Belding rack battery" left={180} bottom={86} width={240} height={140} front />}
-          {hero && <HeroProduct src={hero} alt="Belding white metal enclosure battery" left={420} bottom={100} width={200} height={185} />}
+          <HeroProduct src={WALL_MOUNT_IMAGE} alt="Belding wall mount energy storage battery" left={-25} bottom={100} width={150} height={210} />
+          {stack && <HeroProduct src={stack} alt="Belding rack mounted battery tower" left={130} bottom={100} width={160} height={262} />}
+          {rack && <HeroProduct src={rack} alt="Belding rack battery" left={295} bottom={86} width={170} height={100} front />}
+          {hero && <HeroProduct src={hero} alt="Belding white metal enclosure battery" left={470} bottom={100} width={160} height={150} />}
         </div>
       </div>
 

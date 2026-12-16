@@ -40,7 +40,8 @@
       "overviewOnly": true,
       "capacities": [
         "100Ah",
-        "200Ah"
+        "200Ah",
+        "314Ah"
       ],
       "datasheet": {
         "revision": "",
@@ -55,6 +56,7 @@
       "overviewOnly": true,
       "capacities": [
         "100Ah",
+        "150Ah",
         "200Ah",
         "314Ah"
       ],
@@ -171,6 +173,25 @@
       },
       "assets": [
         "BLD-STACK"
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "voltage": "",
+      "title": "Rack Mounted Cabinet",
+      "cabinet": true,
+      "eyebrow": "Rack Mounted Cabinet Series",
+      "capacities": [
+        "800Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      },
+      "assets": [
+        "BLD-CABINET"
       ]
     }
   ]

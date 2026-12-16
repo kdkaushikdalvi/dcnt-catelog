@@ -119,7 +119,7 @@ export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
  * series pages are numbered 01, 02, … in sequence.
  */
 /** Categories laid out on one product page (image + table) instead of a 3-page series. */
-export const isSinglePage = (page) => Boolean(page.wallMount || page.rack || page.rackMounted);
+export const isSinglePage = (page) => Boolean(page.wallMount || page.rack || page.rackMounted || page.cabinet);
 
 /**
  * Series that get datasheet pages (tables). `overviewOnly` series (48V, 51.2V)
@@ -128,19 +128,21 @@ export const isSinglePage = (page) => Boolean(page.wallMount || page.rack || pag
 export const hasSeriesSheets = (page) => !isSinglePage(page) && !page.overviewOnly;
 
 /** Categories with one numbered catalog page of their own (image + spec table). */
-export const hasOwnPage = (page) => Boolean(page.rackMounted);
+export const hasOwnPage = (page) => Boolean(page.rackMounted || page.cabinet);
 
 /** Numbered pages a category takes up. */
-const sheetCount = (page) => (hasSeriesSheets(page) ? SERIES_SHEETS : hasOwnPage(page) ? 1 : 0);
+const sheetCount = (page) => (hasSeriesSheets(page) ? SERIES_SHEETS + 1 : hasOwnPage(page) ? 1 : 0);
 
 export function buildSheets(pages) {
   const sheets = [
     { id: 'cover', kind: 'cover' },
     { id: 'index', kind: 'index' },
     { id: 'about', kind: 'about' },
-    { id: 'our-products-1', kind: 'our-products', part: 1 },
-    { id: 'our-products-2', kind: 'our-products', part: 2 },
   ];
+  // Our Products: one page per battery series (wall mount / rack models sit inside theirs)
+  [...pages].filter((p) => !isSinglePage(p)).sort((a, b) => a.pageNumber - b.pageNumber).forEach((page, i) => {
+    sheets.push({ id: `our-products-${page.pageNumber}`, kind: 'our-products', pageNumber: page.pageNumber, first: i === 0 });
+  });
   const homeStorage = { id: 'home-storage', kind: 'home-storage' };
   let no = 0;
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
@@ -152,7 +154,8 @@ export function buildSheets(pages) {
       return;
     }
     if (!hasSeriesSheets(page)) return;
-    for (let part = 1; part <= SERIES_SHEETS; part += 1) {
+    // part 0 is the product image page; the datasheet parts follow it
+    for (let part = 0; part <= SERIES_SHEETS; part += 1) {
       no += 1;
       sheets.push({ id: `series-${page.pageNumber}-${part}`, kind: 'series', pageNumber: page.pageNumber, part, no });
     }

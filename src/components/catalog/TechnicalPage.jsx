@@ -1,8 +1,7 @@
 import BatteryImage from '../BatteryImage';
-import SpecificationTable from '../SpecificationTable';
 import { useImages } from '../../context/ImageContext';
-import { bundledBatteryImage } from '../../utils/assets';
-import { SERIES_SHEETS, SPEC_SECTIONS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { bundledBatteryImage, bundledShape } from '../../utils/assets';
+import { SERIES_SHEETS, padNo, pageSubtitle, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { ReflectedImage } from './Scene3D';
 import { PageFooter, PageHeader } from './PageChrome';
 
@@ -25,9 +24,10 @@ export function capacityRange(products) {
   return lo === hi ? `${lo}Ah` : `${lo}–${hi}Ah`;
 }
 
-function HeroProduct({ product, settings, scale, maxWidth }) {
+function HeroProduct({ product, settings, scale, maxWidth, override }) {
   const { resolve } = useImages();
-  const src = resolve(product.image) || bundledBatteryImage(product.id);
+  // an uploaded image wins; then the series render (page.assets); then the bundled default
+  const src = resolve(product.image) || override || bundledBatteryImage(product.id);
   const s = Math.min(1, scale * ((product.imageScale ?? 100) / 100));
   return (
     <div style={{ flex: 1, minWidth: 0, maxWidth, height: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
@@ -38,7 +38,7 @@ function HeroProduct({ product, settings, scale, maxWidth }) {
   );
 }
 
-/** First page of a series: 3D product stage plus the first datasheet sections. */
+/** First page of a series: the product stage across the whole page; the specifications follow on the next pages. */
 export default function TechnicalPage({ page, products, settings, pageNo, totalPages }) {
   const { navy, yellow } = settings.colors;
   const n = products.length;
@@ -48,7 +48,8 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
   ];
   const gap = Math.max(14, 40 - n * 6);
   const maxWidth = n === 1 ? 420 : n === 2 ? 300 : undefined;
-  const sections = SPEC_SECTIONS.filter((s) => s.sheet === 1);
+  // a series can name its own render, e.g. the rack mounted tower for 672V
+  const seriesImage = (page.assets ?? []).map(bundledShape).find(Boolean);
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)' }}>
@@ -62,7 +63,7 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
       {/* ---------- HERO STAGE ---------- */}
       <section
         style={{
-          position: 'relative', margin: '0 36px', flex: 1, minHeight: 240, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
+          position: 'relative', margin: '0 36px 24px', flex: 1, minHeight: 240, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
           background: `radial-gradient(110% 100% at 85% 0%, #24589A 0%, ${navy} 50%, #041A33 100%)`,
           boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
@@ -97,12 +98,12 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
           </div>
         ) : (
           <>
-            <div style={{ position: 'absolute', left: 28, right: 28, top: 158, bottom: 56, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 28, right: 28, top: 190, bottom: 70, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap }}>
               {products.map((p) => (
-                <HeroProduct key={p.id} product={p} settings={settings} maxWidth={maxWidth} scale={(page.imageScale ?? 100) / 100} />
+                <HeroProduct key={p.id} product={p} settings={settings} maxWidth={maxWidth} override={seriesImage} scale={(page.imageScale ?? 100) / 100} />
               ))}
             </div>
-            <div style={{ position: 'absolute', left: 28, right: 28, bottom: 16, display: 'flex', justifyContent: 'center', gap }}>
+            <div style={{ position: 'absolute', left: 28, right: 28, bottom: 24, display: 'flex', justifyContent: 'center', gap }}>
               {products.map((p) => (
                 <div key={p.id} style={{ flex: 1, minWidth: 0, maxWidth, display: 'flex', justifyContent: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
@@ -116,13 +117,6 @@ export default function TechnicalPage({ page, products, settings, pageNo, totalP
         )}
       </section>
 
-      {/* ---------- SPECIFICATIONS (part 1) ---------- */}
-      {n > 0 && (
-        <section style={{ margin: '16px 36px 0', flexShrink: 0 }}>
-          <SpecHeading navy={navy} part={1} />
-          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={24} />
-        </section>
-      )}
 
       <PageFooter settings={settings} />
     </div>
