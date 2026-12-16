@@ -1,6 +1,6 @@
 import { BatteryCharging } from 'lucide-react';
 import { useImages } from '../../context/ImageContext';
-import { getPageProducts, isSinglePage, pageTitle, parseNumber } from '../../utils/catalogRenderer';
+import { getPageProducts, hasOwnPage, isSinglePage, pageTitle, parseNumber } from '../../utils/catalogRenderer';
 import { bundledBatteryImage } from '../../utils/assets';
 import { PageFooter, PageHeader } from './PageChrome';
 
@@ -23,7 +23,7 @@ const mountLabel = (page) => (page.wallMount ? 'Wall Mount' : 'Rack');
 function seriesModels(pages, products, page) {
   const voltage = parseNumber(page.voltage);
   const extras = pages
-    .filter(isSinglePage)
+    .filter((p) => isSinglePage(p) && !hasOwnPage(p)) // rack mounted models have a page of their own
     .sort((a, b) => a.pageNumber - b.pageNumber)
     .flatMap((single) => getPageProducts(products, single.pageNumber)
       .filter((model) => parseNumber(model.voltage) === voltage)

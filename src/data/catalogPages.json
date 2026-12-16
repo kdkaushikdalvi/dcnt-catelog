@@ -152,6 +152,26 @@
         "BLD-RACK-ANGLE",
         "BLD-RACK"
       ]
+    },
+    {
+      "pageNumber": 12,
+      "voltage": "",
+      "title": "Rack Mounted Battery",
+      "rackMounted": true,
+      "eyebrow": "Rack Mounted Battery Series",
+      "capacities": [
+        "200Ah",
+        "314Ah"
+      ],
+      "datasheet": {
+        "revision": "",
+        "approvedBy": "",
+        "approvalDate": "",
+        "status": ""
+      },
+      "assets": [
+        "BLD-STACK"
+      ]
     }
   ]
 }

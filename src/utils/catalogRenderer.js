@@ -119,13 +119,19 @@ export const SERIES_SHEETS = Math.max(...SPEC_SECTIONS.map((s) => s.sheet));
  * series pages are numbered 01, 02, … in sequence.
  */
 /** Categories laid out on one product page (image + table) instead of a 3-page series. */
-export const isSinglePage = (page) => Boolean(page.wallMount || page.rack);
+export const isSinglePage = (page) => Boolean(page.wallMount || page.rack || page.rackMounted);
 
 /**
  * Series that get datasheet pages (tables). `overviewOnly` series (48V, 51.2V)
  * only appear on Our Products, holding their wall mount and rack models.
  */
 export const hasSeriesSheets = (page) => !isSinglePage(page) && !page.overviewOnly;
+
+/** Categories with one numbered catalog page of their own (image + spec table). */
+export const hasOwnPage = (page) => Boolean(page.rackMounted);
+
+/** Numbered pages a category takes up. */
+const sheetCount = (page) => (hasSeriesSheets(page) ? SERIES_SHEETS : hasOwnPage(page) ? 1 : 0);
 
 export function buildSheets(pages) {
   const sheets = [
@@ -140,6 +146,11 @@ export function buildSheets(pages) {
   [...pages].sort((a, b) => a.pageNumber - b.pageNumber).forEach((page) => {
     // Wall mount / rack models and overview-only series appear on Our
     // Products alone, so they get no datasheet pages of their own.
+    if (hasOwnPage(page)) {
+      no += 1;
+      sheets.push({ id: `category-${page.pageNumber}`, kind: 'wall-mount', pageNumber: page.pageNumber, no });
+      return;
+    }
     if (!hasSeriesSheets(page)) return;
     for (let part = 1; part <= SERIES_SHEETS; part += 1) {
       no += 1;
@@ -155,7 +166,7 @@ export function buildSheets(pages) {
 }
 
 /** Total of numbered pages, for "03 / 16" badges. */
-export const numberedPageCount = (pages) => pages.reduce((count, page) => count + (hasSeriesSheets(page) ? SERIES_SHEETS : 0), 0);
+export const numberedPageCount = (pages) => pages.reduce((count, page) => count + sheetCount(page), 0);
 
 export const padNo = (n) => String(n).padStart(2, '0');
 

@@ -13,16 +13,19 @@ function formatDimensions(value) {
  * Datasheet table for one series: a column per model, the given sections as
  * banded groups. A row whose value is identical for every model is shown as
  * one merged cell so shared data reads once. With `fill`, the table stretches
- * to its container's height and the body rows share the extra space.
+ * to its container's height and the body rows share the extra space. `compact`
+ * shrinks the header, section bands and padding so many models fit on one page.
  */
-export default function SpecificationTable({ products, settings, sections, fontSize = 13, firstColWidth = 44, rowHeight = 24, fill = false }) {
+export default function SpecificationTable({ products, settings, sections, fontSize = 13, firstColWidth = 44, rowHeight = 24, fill = false, compact = false }) {
   const ink = '#111111';
   const { navy } = settings.colors;
   const n = products.length;
   const valueCol = n ? (100 - firstColWidth) / n : 0;
   const rule = '1px solid #E2E2E2';
   const colRule = '1px solid #D6D6D6';
-  const cell = { padding: '0 10px', height: rowHeight, verticalAlign: 'middle', lineHeight: 1.15 };
+  const pad = compact ? 6 : 10;
+  const headHeight = compact ? 40 : 58;
+  const cell = { padding: `0 ${pad}px`, height: rowHeight, verticalAlign: 'middle', lineHeight: 1.15 };
   const headSep = '1px solid rgba(255,255,255,0.18)';
   const missingText = settings.missingValueText || 'Not Specified';
 
@@ -54,20 +57,21 @@ export default function SpecificationTable({ products, settings, sections, fontS
         </colgroup>
         <thead>
           <tr style={{ position: 'relative', background: navy, color: '#FFFFFF' }}>
-            <th style={{ ...cell, height: 58, textAlign: 'left', paddingLeft: 18 }}>
+            <th style={{ ...cell, height: headHeight, textAlign: 'left', paddingLeft: 18 }}>
             </th>
             {products.map((p, j) => (
               <th
                 key={p.id}
                 style={{
-                  ...cell, height: 58, padding: '8px 10px 9px', textAlign: 'center', borderLeft: headSep,
+                  ...cell, height: headHeight, padding: compact ? '5px 4px' : '8px 10px 9px', textAlign: 'center', borderLeft: headSep,
                   background: j % 2 ? 'transparent' : 'rgba(255,255,255,0.05)',
                 }}
               >
-                <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 18, fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.01em' }}>{p.label || p.capacity}</div>
-                <span style={{ display: 'inline-block', marginTop: 6, padding: '2px 8px', borderRadius: 999, lineHeight: 1.2, background: '#FFFFFF', color: navy, fontSize: 10, fontWeight: 800, letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>
+                <div style={{ fontFamily: 'Montserrat, sans-serif', fontSize: compact ? 13 : 18, fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.01em' }}>{p.label || p.capacity}</div>
+                {/* long model codes don't fit narrow columns; compact tables show the label only */}
+                {!compact && <span style={{ display: 'inline-block', marginTop: 6, padding: '2px 8px', borderRadius: 999, lineHeight: 1.2, background: '#FFFFFF', color: navy, fontSize: 10, fontWeight: 800, letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>
                   {p.id}
-                </span>
+                </span>}
               </th>
             ))}
           </tr>
@@ -83,15 +87,15 @@ export default function SpecificationTable({ products, settings, sections, fontS
                 <td
                   colSpan={n + 1}
                   style={{
-                    height: 30, padding: '0 18px 0 15px', borderLeft: `3px solid ${ink}`,
+                    height: compact ? 21 : 30, padding: '0 18px 0 15px', borderLeft: `3px solid ${ink}`,
                     background: '#E6E6E6', borderTop: '1px solid #CFCFCF', borderBottom: '1px solid #CFCFCF',
                   }}
                 >
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-                    <span style={{ width: 21, height: 21, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: ink }}>
-                      <Icon size={13} color="#FFFFFF" strokeWidth={2.4} />
+                    <span style={{ width: compact ? 15 : 21, height: compact ? 15 : 21, borderRadius: compact ? 4 : 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: ink }}>
+                      <Icon size={compact ? 10 : 13} color="#FFFFFF" strokeWidth={2.4} />
                     </span>
-                    <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12.5, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: ink }}>{section.title}</span>
+                    <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: compact ? 10 : 12.5, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: ink }}>{section.title}</span>
                   </span>
                 </td>
               </tr>,
@@ -99,10 +103,10 @@ export default function SpecificationTable({ products, settings, sections, fontS
                 const values = products.map((p) => {
                   if (isSpecMissing(p, f.key)) return null;
                   const value = specValue(p, f.key, settings);
-                  return f.key === 'dimensions' ? formatDimensions(value) : value;
+                  return f.key === 'dimensions' && !compact ? formatDimensions(value) : value;
                 });
                 const merged = n > 1 && values.every((v) => v === values[0]);
-                const fieldCell = f.key === 'dimensions' ? { ...cell, height: Math.max(rowHeight, 56), paddingTop: 8, paddingBottom: 8, lineHeight: 1.4 } : cell;
+                const fieldCell = f.key === 'dimensions' && !compact ? { ...cell, height: Math.max(rowHeight, 56), paddingTop: 8, paddingBottom: 8, lineHeight: 1.4 } : cell;
                 const zebra = i % 2 ? '#F3F3F3' : '#FFFFFF';
                 return (
                   <tr key={`${section.id}-${f.key}`} style={{ background: zebra }}>
@@ -115,12 +119,12 @@ export default function SpecificationTable({ products, settings, sections, fontS
                       {f.label}
                     </td>
                     {merged ? (
-                      <td colSpan={n} style={{ ...fieldCell, textAlign: 'center', paddingLeft: 10, paddingRight: 10, borderBottom: rule }}>
+                      <td colSpan={n} style={{ ...fieldCell, textAlign: 'center', paddingLeft: pad, paddingRight: pad, borderBottom: rule }}>
                         {values[0] == null ? <Missing /> : <Value text={values[0]} emphasis={f.emphasis} />}
                       </td>
                     ) : (
                       values.map((v, j) => (
-                        <td key={products[j].id} style={{ ...fieldCell, textAlign: 'center', paddingLeft: 10, paddingRight: 10, borderBottom: rule, borderLeft: j ? rule : 'none' }}>
+                        <td key={products[j].id} style={{ ...fieldCell, textAlign: 'center', paddingLeft: pad, paddingRight: pad, borderBottom: rule, borderLeft: j ? rule : 'none' }}>
                           {v == null ? <Missing /> : <Value text={v} emphasis={f.emphasis} />}
                         </td>
                       ))

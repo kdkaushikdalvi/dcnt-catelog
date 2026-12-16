@@ -27,6 +27,8 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
   const { navy, yellow } = settings.colors;
   const { resolve } = useImages();
   const n = products.length;
+  // many models (e.g. the five rack mounted systems): a smaller stage and a tighter table so it fits one page
+  const compact = n > 3;
   const { lead, rest } = splitTitle(pageTitle(page));
   const first = products[0];
   // a category can list several bundled renders (page.assets); otherwise the first model's image
@@ -40,7 +42,7 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
 
   // Only the rows at least one model has filled in; sections left empty are dropped.
   const sections = SPEC_SECTIONS
-    .map((s) => ({ ...s, fields: s.fields.filter((f) => products.some((p) => !isSpecMissing(p, f.key))) }))
+    .map((s) => ({ ...s, fields: s.fields.filter((f) => (!compact || f.key !== 'productName') && products.some((p) => !isSpecMissing(p, f.key))) }))
     .filter((s) => s.fields.length > 0);
 
   return (
@@ -55,7 +57,7 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
       {/* ---------- HERO STAGE ---------- */}
       <section
         style={{
-          position: 'relative', margin: '0 36px', flex: 1, minHeight: 300, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
+          position: 'relative', margin: '0 36px', flex: 1, minHeight: compact ? 220 : 300, borderRadius: 22, overflow: 'hidden', color: '#FFFFFF',
           background: `radial-gradient(110% 100% at 85% 0%, #24589A 0%, ${navy} 50%, #041A33 100%)`,
           boxShadow: '0 30px 50px -28px rgba(8,43,80,0.65), inset 0 1px 0 rgba(255,255,255,0.12)',
         }}
@@ -63,14 +65,14 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
         <div style={{ position: 'absolute', top: -120, left: 260, width: 70, height: 700, transform: 'rotate(28deg)', background: `linear-gradient(180deg, ${yellow}30 0%, ${yellow}00 70%)` }} aria-hidden />
 
         {/* heading + stats */}
-        <div style={{ position: 'absolute', left: 28, top: 24, width: 300 }}>
+        <div style={{ position: 'absolute', left: 28, top: compact ? 18 : 24, width: 300 }}>
           <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{page.eyebrow || 'Wall Mount Series'}</div>
           {/* the title on two equal lines: "Rack" / "Battery", "Wall Mount" / "Battery" */}
-          <h1 style={{ margin: '8px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 42, lineHeight: 1.04, letterSpacing: '-0.025em', color: yellow }}>
+          <h1 style={{ margin: '8px 0 0', fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: compact ? 32 : 42, lineHeight: 1.04, letterSpacing: '-0.025em', color: yellow }}>
             {lead}
             {rest && <><br />{rest}</>}
           </h1>
-          <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ marginTop: compact ? 10 : 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {stats.map((s) => (
               <div key={s.label} style={{ padding: '8px 12px', borderRadius: 12, background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.16)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18)' }}>
                 <div style={{ fontSize: 8, fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{s.label}</div>
@@ -88,7 +90,7 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
         ) : (
           <>
             {image && (
-              <div style={{ position: 'absolute', left: 340, right: 40, top: 26, bottom: 58, display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div style={{ position: 'absolute', left: 340, right: 40, top: compact ? 14 : 26, bottom: compact ? 14 : 58, display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {images.map((src, i) => (
                   <div key={src} style={{ flex: 1, minHeight: 0 }}>
                     <ReflectedImage src={src} alt={`Belding ${pageTitle(page).toLowerCase()}, view ${i + 1}`} reflection={0} />
@@ -96,26 +98,26 @@ export default function WallMountProductPage({ page, products, settings, pageNo,
                 ))}
               </div>
             )}
-            <div style={{ position: 'absolute', left: 330, right: 24, bottom: 16, display: 'flex', justifyContent: 'center', gap: 10 }}>
+            {!compact && <div style={{ position: 'absolute', left: 330, right: 24, bottom: 16, display: 'flex', justifyContent: 'center', gap: 10 }}>
               {products.map((p) => (
                 <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 5px 4px 10px', borderRadius: 999, background: '#FFFFFF', border: '1px solid #C9D6E5', boxShadow: '0 6px 14px -10px rgba(8,43,80,0.45)', color: navy, whiteSpace: 'nowrap' }}>
                   <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 12, fontWeight: 800 }}>{p.label || p.capacity}</span>
                   <span style={{ padding: '1px 6px', borderRadius: 999, background: yellow, color: navy, fontSize: 8, fontWeight: 800, letterSpacing: '0.04em' }}>{p.id}</span>
                 </div>
               ))}
-            </div>
+            </div>}
           </>
         )}
       </section>
 
       {/* ---------- SPECIFICATIONS ---------- */}
       {n > 0 && sections.length > 0 && (
-        <section style={{ margin: '16px 36px 0', flexShrink: 0 }}>
+        <section style={{ margin: compact ? '12px 36px 0' : '16px 36px 0', flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 8 }}>
             <h2 style={{ margin: 0, fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 14, letterSpacing: '0.14em', textTransform: 'uppercase', color: navy }}>Technical Specifications</h2>
             <div style={{ flex: 1, height: 1, background: '#D9E2EE' }} />
           </div>
-          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={28} />
+          <SpecificationTable products={products} settings={settings} sections={sections} rowHeight={compact ? 18 : 28} fontSize={compact ? 10.5 : 13} firstColWidth={compact ? 36 : 44} compact={compact} />
         </section>
       )}
 
