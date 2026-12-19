@@ -55,7 +55,7 @@ export function ReflectedImage({ src, alt, reflection = 0.22, shadow = true }) {
       <img
         src={src}
         alt={alt}
-        style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', position: 'relative', zIndex: 1, filter: shadow ? 'drop-shadow(0 16px 18px rgba(0,0,0,0.45))' : 'none' }}
+        style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', position: 'relative', zIndex: 1, filter: shadow ? 'drop-shadow(0 16px 18px rgba(0,0,0,0.45)) var(--photo-filter, opacity(1))' : 'var(--photo-filter, none)' }}
       />
       {reflection > 0 && (
         <img

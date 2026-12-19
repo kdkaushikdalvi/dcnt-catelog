@@ -28,7 +28,7 @@ export default function BeldingLogo({ settings, variant = 'dark', height = 44, s
   if (src) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
-        <img src={src} alt={settings.companyName} style={{ height, width: 'auto', maxWidth: height * 6, objectFit: 'contain' }} />
+        <img data-logo src={src} alt={settings.companyName} style={{ height, width: 'auto', maxWidth: height * 6, objectFit: 'contain' }} />
         {showTagline && settings.tagline && (
           <span style={{ fontSize: height * 0.26, color: variant === 'light' ? yellow : '#4A5D73', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
             {settings.tagline}

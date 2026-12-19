@@ -85,3 +85,18 @@ input[type="range"] { accent-color: var(--color-navy-800); }
   border-color: #D9E2EE !important;
   box-shadow: none !important;
 }
+
+/*
+ * Dark theme (on-screen preview only; the PDF export stays light).
+ * Interior pages use many fixed inline colours, so they are flipped with an
+ * invert + hue-rotate filter that keeps hues (navy stays blue, yellow stays
+ * yellow). Photos and product renders get the same filter again, which undoes
+ * it, so they keep their real colours. Covers are already dark and are left
+ * alone. Images with their own inline filter append var(--photo-filter).
+ */
+.theme-dark body { background: #0B1626; }
+.theme-dark .catalog-scroll .interior-page {
+  --photo-filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) contrast(0.92);
+}
+.theme-dark .catalog-scroll .interior-page img:not([data-logo]) { filter: var(--photo-filter); }

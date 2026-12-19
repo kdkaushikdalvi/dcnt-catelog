@@ -65,7 +65,7 @@ function SeriesBlock({ page, models, settings, eyebrow, titleSize = 26 }) {
           return (
             <figure key={model.id} style={{ flex: 1, minWidth: 0, maxWidth: n === 1 ? 420 : undefined, margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
               {/* the picture is centred in its space and grows evenly up and down; captions stay in one row */}
-              {image && <img src={image} alt={model.name} style={{ flex: 1, minHeight: 0, width: '100%', objectFit: 'contain', objectPosition: 'center center', filter: 'drop-shadow(0 10px 12px rgba(8,43,80,0.22))' }} />}
+              {image && <img src={image} alt={model.name} style={{ flex: 1, minHeight: 0, width: '100%', objectFit: 'contain', objectPosition: 'center center', filter: 'drop-shadow(0 10px 12px rgba(8,43,80,0.22)) var(--photo-filter, opacity(1))' }} />}
               <figcaption style={{ maxWidth: '100%', overflow: 'hidden', padding: '5px 12px', borderRadius: 7, background: '#FFF5D9', color: '#7D5700', fontSize: 12, lineHeight: 1.2, fontWeight: 800, textAlign: 'center', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>{model.label || model.capacity}</figcaption>
             </figure>
           );
